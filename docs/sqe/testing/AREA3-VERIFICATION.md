@@ -41,8 +41,8 @@ Install `pip-audit` in the test interpreter. The audit records the Python distri
 
 ## Performance and recovery
 
-Follow the [predeclared k6 protocol](AREA3-PERFORMANCE-PROTOCOL.md). The recovery test injects a failure after the decision write but before commit, checks rollback of the same row and balance, restores normal behavior, then retries and checks that a duplicate decision leaves the same persisted state.
+Follow the [predeclared k6 protocol](AREA3-PERFORMANCE-PROTOCOL.md). The W1 recovery test (REC-001) injects a database failure before the insert, checks that nothing is written or published, then retries the same payload once. The W2 recovery test injects a failure after the decision write but before commit, checks rollback of the same row and balance, restores normal behavior, then retries and checks that a duplicate decision leaves the same persisted state.
 
 ```powershell
-python scripts/sqe/run_tests.py team tests.team.integration.test_decision_recovery --evidence-dir .venv/evidence/area3-recovery
+python scripts/sqe/run_tests.py team tests.team.integration.test_decision_recovery tests.team.integration.test_submission_recovery --evidence-dir .venv/evidence/area3-recovery
 ```
