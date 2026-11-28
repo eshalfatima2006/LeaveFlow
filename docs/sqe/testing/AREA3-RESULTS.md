@@ -94,7 +94,20 @@ The measured operation was `GET /api/requests/` using a team manager and 20 pers
 | 5 VUs | 1 | 649.88 | 10.22 | 0.00% | Latency limit missed |
 | 5 VUs | 2 | 261.00 | 16.38 | 0.00% | Both limits met |
 
-The first five-user run failed the p95 threshold with k6 exit code 99. Browser and audit work ran on the same development machine during the measurement window, so the source of the run-to-run latency variation remains undetermined. Repeat on an idle host and trace Django list serialization and per-row calculations before selecting an optimization. The latency threshold remains open under EC-09. [Performance issue #22](https://github.com/eshalfatima2006/LeaveFlow/issues/22)
+The first five-user run failed the p95 threshold with k6 exit code 99. Browser and audit work ran on the same development machine during the measurement window, so the source of the run-to-run latency variation remains undetermined. Repeat on an idle host and trace Django list serialization and per-row calculations before selecting an optimization. This list workload does not match EC-09, which specifies valid POST requests. [Performance issue #22](https://github.com/eshalfatima2006/LeaveFlow/issues/22)
+
+### EC-09 W1 submission workload (28 November 2026)
+
+The measured operation was a valid one-day W1 submission, `POST /api/requests/`. Each VU signed in as its own synthetic employee and requested a new working day on every iteration, so no submission overlapped another. Every run started from a fresh disposable database with the same initial data, ran 70 seconds at constant load, and used the same p95 ≤ 500 ms and < 1% budgets. Nothing else ran on the machine during the measurement. [Evidence](../evidence/area3-performance-submit-2026-11-28/README.md)
+
+| Workload | Repeat | p95 (ms) | Requests/s | Unexpected failures | Rows stored / successful submissions | Result |
+|---|---:|---:|---:|---:|---:|---|
+| 1 VU | 1 | 16.53 | 4.68 | 0.00% | 328 / 328 | Both limits met |
+| 1 VU | 2 | 15.23 | 4.69 | 0.00% | 329 / 329 | Both limits met |
+| 5 VUs | 1 | 34.26 | 22.51 | 0.00% | 1583 / 1583 | Both limits met |
+| 5 VUs | 2 | 33.64 | 22.53 | 0.00% | 1586 / 1586 | Both limits met |
+
+Every stored row was pending and the count matched the accepted submissions in each run. Limits of this evidence: one WSL machine, the single-process development server and SQLite; distinct employees per VU, so same-employee contention is not exercised (that is API-INT-002, #26). The list workload's 649.88 ms miss (#22) is a separate read measurement and stays open.
 
 The controlled W2 recovery test passed. It raises a dependency error after the decision write and before commit, verifies HTTP 500 and the original pending row and allowance, removes the fault, then approves the same record. A duplicate attempt returns 409 and preserves the first approval’s audit fields and one balance charge. This evidence applies to the disposable SQLite test profile.
 
@@ -104,4 +117,4 @@ The controlled W1 recovery test (REC-001, `tests/team/integration/test_submissio
 
 ## Release decision
 
-**Hold release.** EC-06 has browser flow evidence for UC-01, UC-02, UC-04 and UC-09 (20 of 30 flows; UC-07 and UC-08 not yet automated by their owners) and a verified request-form improvement, with serious accessibility findings still open on other screens. EC-08 has the required observed access checks, passive evidence, and dependency inventories, with runtime advisory triage open. EC-09 has four measured repeats and successful W1 and W2 recovery tests, with one latency miss and the W1 after-insert recovery gap open. See the [Area 3 verification guide](AREA3-VERIFICATION.md) for reproducible commands.
+**Hold release.** EC-06 has browser flow evidence for UC-01, UC-02, UC-04 and UC-09 (20 of 30 flows; UC-07 and UC-08 not yet automated by their owners) and a verified request-form improvement, with serious accessibility findings still open on other screens. EC-08 has the required observed access checks, passive evidence, and dependency inventories, with runtime advisory triage open. EC-09 has four W1 submission repeats within both budgets and successful W1 and W2 recovery tests; the list-read latency miss (#22) and the W1 after-insert recovery gap remain open. See the [Area 3 verification guide](AREA3-VERIFICATION.md) for reproducible commands.

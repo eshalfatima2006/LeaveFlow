@@ -9,3 +9,13 @@ Run all four repeats with the same checkout, machine, disposable backend, and un
 ```powershell
 python scripts/sqe/run_performance.py --k6 k6 --evidence-dir .venv/evidence/performance
 ```
+
+## W1 submission workload (EC-09, added 28 November 2026)
+
+EC-09 specifies valid POST requests, so a second workload measures `POST /api/requests/`. The same budgets, VU levels, repeats, duration and pause apply. Each VU signs in as its own synthetic employee (allowance 10) and submits a one-day request on a new working day each iteration, so every submission is valid and none overlaps. Because the workload writes rows, each run starts from a fresh disposable database with the same initial data, in its own process. After each run, the stored rows must equal the successful submissions and all be pending.
+
+```bash
+python scripts/sqe/run_performance_submit.py --k6 k6 --evidence-dir .venv/evidence/area3-performance-submit
+```
+
+A snap-installed k6 has a private `/tmp`, so the runner writes the raw summary into the evidence directory, masks the setup authorization and deletes the raw copy.
