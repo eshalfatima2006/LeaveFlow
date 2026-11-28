@@ -53,7 +53,7 @@
   ],
   "included_use_cases": [
     {"id": "INC-01", "title": "Sign in to the single-page app (token login, restore, invalid session)", "owner": "Member 3", "legacy_ids": ["E2E-UC03-05"], "status": "Exercised inside every B1 test; dedicated test planned"},
-    {"id": "INC-02", "title": "Administrator signs in to Django Admin (staff allowed, non-staff refused)", "owner": "Member 1 / Member 3", "legacy_ids": [], "status": "Blocked on D-1"}
+    {"id": "INC-02", "title": "Administrator signs in to Django Admin (staff allowed, non-staff refused)", "owner": "Member 1 / Member 3", "legacy_ids": [], "status": "Passed in Area 3 (tasks-and-access.spec.ts, 25 Nov 2026); conditional on D-1"}
   ],
   "observations": [
     {"id": "OBS-UC08-01", "uc": "UC-08", "title": "Leave-balance changelist identifies rows only as 'LeaveBalance object (n)', not by employee", "status": "Predicted from source (no __str__, no list_display); requires browser verification"},

@@ -167,9 +167,10 @@ Status as of 24 Nov 2026. Only executed evidence is reported here; everything el
 - **DT-003 — executed:** visibility table in the same file (all four manager/team rows and the admin bypass; the teamless-employee row had no earlier team test), with code table DT2 for the ordered decision guards.
 - **DT-004 — executed:** the nine feasible recipient rules, the decision branch (owner only) and refused calls (no event). The teamless row is a GAP-08 characterisation. Recipients are computed by the real `build_leave_event` from a real API call; Redis delivery is not exercised.
 - **DT-005 — executed:** all four rows with today−1/today/today+1, the no-request and earliest-start cases, and approval through W2, read from `GET /api/team/`.
-- **SEC-001:** partly executed (browser allow decisions TC-UC02-M/A2 and deny TC-UC02-E2; the dedicated ≥4-decision access suite is still planned).
+- **SEC-001:** executed (Area 3, 25 Nov 2026): the dedicated access suite `tests/team/browser/specs/tasks-and-access.spec.ts` passed four browser decisions, two allowed and two denied, each with a persisted-state check ([access matrix](../testing/AREA3-RESULTS.md#access-matrix)); the earlier UC-02 decisions TC-UC02-M/A2/E2 also remain.
+- **SEC-002/003, ACC-001/002, PERF-001, REC-001/002:** executed in Area 3 (25 and 28 November 2026); results, open findings and issue links in [AREA3-RESULTS](../testing/AREA3-RESULTS.md).
 
-**Not started:** UT-*, SEC-002/003, ACC-*, PERF-001, REC-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
+**Not started:** UT-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
 
 ## Browser use-case flow catalog (v0.2)
 
@@ -208,7 +209,7 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | TC-UC09-E1 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | TC-UC09-E2 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | INC-01 | Included (M3) | included | FR-W1-01 | BR-04 | Exercised inside every B1 test; dedicated test planned | E2E-UC03-05 |
-| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 (PROPOSED) | BR-04 | Blocked: D-1 | — |
+| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 (PROPOSED) | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`); conditional on D-1 | — |
 | OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Contract agreed 25 Nov 2026 (400, GAP-01); not written, baseline fails it (DEF-A2-01); still registered as fixme | — |
 | SUP-UC07-01 | UC-07 (M2) | supplementary | FR-NOTIF-01 (PROPOSED) | BR-05 | Blocked: D-2 | — |
 | SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02 (PROPOSED), FR-W2-02 | BR-04 | Blocked: D-1 | — |

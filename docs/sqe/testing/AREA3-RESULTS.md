@@ -98,7 +98,7 @@ The first five-user run failed the p95 threshold with k6 exit code 99. Browser a
 
 ### EC-09 W1 submission workload (28 November 2026)
 
-The measured operation was a valid one-day W1 submission, `POST /api/requests/`. Each VU signed in as its own synthetic employee and requested a new working day on every iteration, so no submission overlapped another. Every run started from a fresh disposable database with the same initial data, ran 70 seconds at constant load, and used the same p95 ≤ 500 ms and < 1% budgets. Nothing else ran on the machine during the measurement. [Evidence](../evidence/area3-performance-submit-2026-11-28/README.md)
+The measured operation was a valid one-day W1 submission, `POST /api/requests/`. Each VU signed in as its own synthetic employee and requested a new working day on every iteration, so no submission overlapped another. Every run started from a fresh disposable database with the same initial data, ran 70 seconds at constant load, and used the same p95 ≤ 500 ms and < 1% budgets. No other test workload was started during the measurement. [Evidence](../evidence/area3-performance-submit-2026-11-28/README.md)
 
 | Workload | Repeat | p95 (ms) | Requests/s | Unexpected failures | Rows stored / successful submissions | Result |
 |---|---:|---:|---:|---:|---:|---|

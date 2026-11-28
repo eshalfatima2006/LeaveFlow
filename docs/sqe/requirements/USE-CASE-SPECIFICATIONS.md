@@ -67,7 +67,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 
 - **Main flow:** a staff user signs in at `/admin/` and gets a session.
 - **Exception:** a non-staff user is refused with Django's staff-account message [S; P].
-- **Tests:** planned with UC-08/UC-09 (owners Member 1 and Member 3). Conditional on D-1.
+- **Tests:** passed in Area 3 (`tests/team/browser/specs/tasks-and-access.spec.ts`, 25 Nov 2026): a non-staff user is refused with no session, a staff user gets an HttpOnly, SameSite=Lax session. Reported separately, not counted in the 30 flows. Conditional on D-1.
 
 ---
 
