@@ -15,7 +15,7 @@ Each run directory contains the HTML report, `results.json`, `flow-coverage.{jso
 
 ## Review of the tests against the specification
 
-AI-assisted (Claude Code). Each test was checked against its flow in [USE-CASE-SPECIFICATIONS](../../../requirements/USE-CASE-SPECIFICATIONS.md) on five points:
+Reviewed by Member 2. Each test was checked against its flow in [USE-CASE-SPECIFICATIONS](../../../requirements/USE-CASE-SPECIFICATIONS.md) on five points:
 - the preconditions;
 - the steps;
 - persisted-state assertions, not only the UI;
