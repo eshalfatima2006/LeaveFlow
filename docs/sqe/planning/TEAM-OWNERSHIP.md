@@ -31,7 +31,7 @@ Catalog and flows: [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFI
 - each owner commits their own subsequent work from their own identity;
 - reviews are recorded on pull requests;
 - no history is rewritten and no co-author lines are added for attribution;
-- the owners of UC-01 (Member 1) and UC-02 (Member 2) must review, rerun and be able to explain the existing B1 tests, and record that review. *29 Nov 2026: both are now Member 2's, who reruns, reviews and records the review for UC-01 and UC-02.*
+- the owners of UC-01 (Member 1) and UC-02 (Member 2) must review, rerun and be able to explain the existing B1 tests, and record that review. *29 Nov 2026: both are now Member 2's. Rerun by Member 2 on 29 Nov 2026 (two runs, 10/10 each, development database unchanged) with an AI-assisted review of all ten tests against the specification; see [the rerun and review record](../evidence/browser/member2-review-2026-11-29/README.md). Member 2's own confirmation is recorded on the pull request.*
 
 ## RACI-style collaboration matrix
 

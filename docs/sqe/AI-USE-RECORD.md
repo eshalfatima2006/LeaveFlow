@@ -471,3 +471,11 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Changed:** a "Reallocation, 29 November 2026" section and updated rows in TEAM-OWNERSHIP; owners in `flows.json`, the RTM catalog, USE-CASE-SPECIFICATIONS, TEST-PLAN, BROWSER-USE-CASE-TESTING and the Area 3 documents. Earlier allocation notes are kept as history.
 - **Not changed:** tests, application code, evidence, Git history.
 - **Student review required:** all three members to confirm the record; Member 2 to rerun, review and record the review of UC-01 and UC-02.
+
+# Member 2: UC-01 and UC-02 owner rerun and review (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction. Member 2 ran the two browser runs herself from the commands given; the AI checked the evidence and prepared the review and records.
+- **Checked:** both runs 10/10 mandatory flows passed with OBJ-UC02-01 skipped, development-database metadata identical before and after, tested commit `a6b631b`, no tokens or session cookies in the evidence.
+- **Review:** all ten tests compared with the UC-01 and UC-02 specification (preconditions, steps, persisted-state assertions, no write on error, labelling of characterisations and observations). No defect; three optional strengthening points recorded in the evidence README; no test changed.
+- **Not changed:** tests, application code, earlier evidence.
+- **Student review required:** Member 2 to read the review, confirm or amend it on the pull request, and be able to explain all ten flows.
