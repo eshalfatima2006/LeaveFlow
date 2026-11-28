@@ -60,7 +60,7 @@ Evidence: [`docs/sqe/evidence/browser/b1/`](../evidence/browser/b1/) — `run-1/
 | b1/run-2 | 10 / 10 automated | OBJ-UC02-01 skipped (fixme) | 46.1 s | unchanged | 0 |
 | A2 regression (`run_tests.py team`) | 52 / 52 (in-memory profile) | — | — | unchanged | 0 |
 
-**Mandatory flow coverage: 10 of 30 executed and passed (33.3%).** UC-04, UC-07, UC-08 and UC-09 flows are registered but not yet automated.
+**Mandatory flow coverage: 10 of 30 executed and passed (33.3%) in B1.** *Update 28 Nov 2026: Area 3 automated UC-04 and UC-09, giving 20 of 30 (18 of 30 without the baseline characterisations TC-UC04-E2 and TC-UC09-A2); see [AREA3-RESULTS](AREA3-RESULTS.md). UC-07 and UC-08 are registered but not yet automated by their owners.*
 
 ## Runtime verification findings
 

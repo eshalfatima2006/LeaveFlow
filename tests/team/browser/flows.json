@@ -1,6 +1,6 @@
 {
-  "version": "v0.2-2026-11-24",
-  "basis": "PROPOSED catalog in docs/sqe/requirements/USE-CASE-SPECIFICATIONS.md (Lecture 16 p10: flows tested / flows specified). Django Admin (UC-08, UC-09) and notification services (UC-07) remain PENDING instructor decisions D-1/D-2. Owners are proposed (TEAM-OWNERSHIP.md).",
+  "version": "v0.3.1-2026-11-28",
+  "basis": "Catalog in docs/sqe/requirements/USE-CASE-SPECIFICATIONS.md. Owners follow the v0.2 allocation in TEAM-OWNERSHIP.md: UC-07 Member 2, UC-08 Member 1, UC-04 and UC-09 Member 3. Django Admin (UC-08, UC-09) and notification services (UC-07) remain PENDING instructor decisions D-1/D-2.",
   "counting_rules": [
     "Only the 30 mandatory flows below form the use-case flow-coverage denominator.",
     "Blocked regression objectives, supplementary checks and observations are reported separately and never raise or lower mandatory coverage.",
@@ -53,7 +53,7 @@
   ],
   "included_use_cases": [
     {"id": "INC-01", "title": "Sign in to the single-page app (token login, restore, invalid session)", "owner": "Member 3", "legacy_ids": ["E2E-UC03-05"], "status": "Exercised inside every B1 test; dedicated test planned"},
-    {"id": "INC-02", "title": "Administrator signs in to Django Admin (staff allowed, non-staff refused)", "owner": "Member 1 / Member 3", "legacy_ids": [], "status": "Blocked on D-1"}
+    {"id": "INC-02", "title": "Administrator signs in to Django Admin (staff allowed, non-staff refused)", "owner": "Member 1 / Member 3", "legacy_ids": [], "status": "Passed in Area 3 (tasks-and-access.spec.ts, 25 Nov 2026); conditional on D-1"}
   ],
   "observations": [
     {"id": "OBS-UC08-01", "uc": "UC-08", "title": "Leave-balance changelist identifies rows only as 'LeaveBalance object (n)', not by employee", "status": "Predicted from source (no __str__, no list_display); requires browser verification"},

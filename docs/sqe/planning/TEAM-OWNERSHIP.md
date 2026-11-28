@@ -1,5 +1,7 @@
 # Proposed ownership and peer review
 
+**28 November 2026 (Member 3).** The 25 November note on the Area 3 branch assigned UC-07 and UC-08 to Member 3; no separate record of that decision exists. Member 3 withdrew UC-07 and UC-08 from the Area 3 branch on 28 November 2026. The v0.2 allocation below applies: UC-07 belongs to Member 2 and UC-08 to Member 1, each automated and committed by its owner. Member 3 keeps UC-04 and UC-09 and the Area 3 work (authenticated Lighthouse and axe-core checks, the passive security assessment, k6 and controlled recovery). The isolated notification environment and admin helpers built on the branch remain available to the UC-07 and UC-08 owners. All three members still need to acknowledge the allocation.
+
 Version0.1, 22 November 2026; **allocation NOT CONFIRMED**. Three members are required. No existing project record inspected confirms the complete membership/roll numbers or their agreed areas; consequently this plan uses Member1/Member2/Member3 and A1/A2/A3, rather than treating the names in prompt.md as confirmed records. Students must fill names/rolls/section and acknowledge allocation before implementation ownership is reported as agreed. *v0.2 (24 Nov 2026): use-case allocation updated below; still PROPOSED until all three members acknowledge it.*
 
 | Area / proposed member | Accountable outputs | Cross-review | Agreement |
@@ -14,11 +16,11 @@ Version0.1, 22 November 2026; **allocation NOT CONFIRMED**. Three members are re
 
 Catalog and flows: [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md). Each member specifies, automates, explains and **commits** their own two use cases (5 flows each).
 
-| Member (area) | Use cases | Status 24 Nov 2026 | Shared responsibilities |
+| Member (area) | Use cases | Status 24 Nov 2026 (Member 3 updated 28 Nov) | Shared responsibilities |
 |---|---|---|---|
 | Member 1 (A1: white-box, mutation, Sonar, CI) | UC-01 Submit leave; UC-08 Maintain entitlement (conditional on D-1) | UC-01 5/5 automated and passed in B1; UC-08 not started | Admin fixtures for UC-08/UC-09 with Member 3; INC-02 with Member 3; fork CI and auto-release guard (JR-05) |
-| Member 2 (A2: API, functional, integration, generated tests) | UC-02 Decide pending request; UC-07 Receive notifications (conditional on D-2) | UC-02 5/5 automated and passed in B1; UC-07 not started | Isolated notification environment for UC-07 (with Member 3 support); RTM upkeep; same-record integration API-INT-001/002 |
-| Member 3 (A3: browser infrastructure, usability, security, performance, reliability) | UC-04 Review own record; UC-09 Change approving team (conditional on D-1) | Not started | Playwright harness owner (`tests/team/browser/`); INC-01; browser evidence conventions; admin fixtures with Member 1 |
+| Member 2 (A2: API, functional, integration, generated tests) | UC-02 Decide pending request; UC-07 Receive notifications (conditional on D-2) | UC-02 5/5 automated and passed in B1; UC-07 not started | Isolated notification environment for UC-07 (with Member 3 support; Member 3's `tests/team/browser/notifications.compose.yml` profile exists); RTM upkeep; same-record integration API-INT-001/002 |
+| Member 3 (A3: browser infrastructure, usability, security, performance, reliability) | UC-04 Review own record; UC-09 Change approving team (conditional on D-1) | UC-04 and UC-09 5/5 each automated and passed (Area 3, 25 Nov; see [results](../testing/AREA3-RESULTS.md)) | Playwright harness owner (`tests/team/browser/`); INC-01; browser evidence conventions; admin fixtures with Member 1 |
 
 **Attribution rule (assignment p5, "every member commits their own work").** As of 24 Nov 2026 every SQE commit in this repository is authored under a single identity, including the AI-assisted B1 automation of UC-01/UC-02. From now on:
 

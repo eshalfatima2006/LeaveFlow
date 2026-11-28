@@ -429,3 +429,29 @@ Students must review source safety/fixtures/assertions/evidence, retain prompts,
 - **Checked (Python 3.12.7 in a disposable virtualenv; CI uses 3.13):** `coverage run --branch -m pytest` 384 passed, 184 subtests; critical-module coverage 100% statement and branch for models, serializers, views and events; mutmut 296 killed, 3 survived, 299 total, no unresolved, threshold passed; Django runner team 384/384 and upstream 9/9; development database unchanged. SonarQube was not run locally. Hosted CI has not run on this revision yet.
 - **Not changed:** application code, existing tests, `ci.yml`.
 - **Student review required:** confirm the exclusions match the `load_tests` hooks, and check the hosted run after pushing.
+
+# Member 3 Area 3 AI-assisted verification
+
+**25 November 2026.** OpenAI Codex helped implement and verify the group’s agreed Member 3 work. The request was to complete the twenty UC-04, UC-07, UC-08, and UC-09 browser flows, Lighthouse and axe-core evaluation, passive ZAP and dependency assessment, and k6 and controlled recovery evidence. The original prompts and conversation are retained in the working session.
+
+Outputs include the browser tests and disposable-service profile, audit and performance runners, request-dialog accessibility repair, and an OTP release for the notification worker. Codex checked assertions against the application contracts and ran browser, accessibility, passive security, package audit, performance, recovery, and documentation verification. The notification image and request-dialog changes were driven by observed failures. The reports preserve failed measurements and distinguish measured outcomes from unresolved causes.
+
+Git and the authenticated GitHub CLI were verified as `ranahananshafique` before the branch and PR work. Member 3’s independent review and viva rerun remain to be recorded. [Area 3 verification results](testing/AREA3-RESULTS.md) · [Draft PR #20](https://github.com/eshalfatima2006/LeaveFlow/pull/20)
+
+# Member 3: UC-07 and UC-08 withdrawn from the Area 3 branch (28 November 2026)
+
+- **Date/tool:** 28 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 3's instruction, given on Member 2's computer and in a session that Member 2 had used earlier. AI-assisted editing; no human review is claimed.
+- **Changed:** deleted `uc07-receive-notifications.spec.ts` and `uc08-maintain-entitlement.spec.ts`; restored the v0.2 UC-07 (Member 2) and UC-08 (Member 1) rows, owner lines and `flows.json` entries word for word from the branch base `bd58815`; corrected the coverage to 20 of 30 (18 of 30 without the two baseline characterisations); rewrote the TEAM-OWNERSHIP, TEST-PLAN, AREA3-RESULTS, AREA3-VERIFICATION and evidence-README statements that claimed 20 Member 3 flows.
+- **Kept:** the notification test profile, fault middleware, admin helpers, screen audits, the worker Dockerfile fix (#19) and defect #24, all Area 3 infrastructure or findings; the raw evidence archive and `results.json`, unaltered as history; the 25 November AI-use entry above.
+- **Not changed:** application code and the remaining tests.
+- **Student review required:** Member 3 to confirm the wording; all three members to acknowledge the allocation.
+
+# Member 3: Area 3 completion work (28 November 2026)
+
+- **Date/tool:** 28 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 3's instruction, on Member 2's computer. AI-assisted implementation, execution and drafting; no human review is claimed.
+- **Merged** `origin/dev` (PRs #17 and #10); the only conflict, in this record, was resolved by keeping both sides.
+- **Added REC-001** (`tests/team/integration/test_submission_recovery.py`): failure before the insert writes and publishes nothing; the retry succeeds once. A one-off probe (not kept) found that a failure after the insert returns 500 but keeps the row, so the retry is refused as an overlap; recorded in AREA3-RESULTS as an open gap, no issue created.
+- **Ranked the accessibility findings** with proposed severities and risk links (pending shared triage).
+- **Added the EC-09 POST workload** (`run_performance_submit.py`, `submit-requests.js`) and ran it at `e60249d`: all four runs met both budgets (p95 15.23–34.26 ms, 0% unexpected failures, rows equal to successes). Two runner defects found in the first attempt were fixed in `e60249d` (one Django database per process; throughput metric); the failed attempt is not reported as a result.
+- **Checked:** pytest gate 385 passed and critical coverage 100%; mutmut 296/299 with no unresolved mutants; Django team suite 385/385 and upstream 9/9; development database unchanged. The browser suite was not rerun: the branch's locked browser packages are not installed on this machine.
+- **Student review required:** Member 3 to rerun and explain the new test and workload, raise the W1 after-insert issue if agreed, and confirm the proposed severities in triage.
