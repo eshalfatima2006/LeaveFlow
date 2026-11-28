@@ -471,3 +471,9 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Changed:** a "Reallocation, 29 November 2026" section and updated rows in TEAM-OWNERSHIP; owners in `flows.json`, the RTM catalog, USE-CASE-SPECIFICATIONS, TEST-PLAN, BROWSER-USE-CASE-TESTING and the Area 3 documents. Earlier allocation notes are kept as history.
 - **Not changed:** tests, application code, evidence, Git history.
 - **Student review required:** all three members to confirm the record; Member 2 to rerun, review and record the review of UC-01 and UC-02.
+
+# Member 2: UC-01 and UC-02 rerun and review records (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction.
+- **Use:** Member 2 ran the two browser runs and reviewed the ten tests. The AI checked the evidence files (results, development-database metadata, absence of tokens) and wrote up the evidence README, the TEAM-OWNERSHIP and BROWSER-USE-CASE-TESTING updates and the pull request text.
+- **Not changed:** tests, application code, earlier evidence.
