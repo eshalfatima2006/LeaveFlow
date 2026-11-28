@@ -138,7 +138,7 @@ def fixture(action, payload):
         return Team.objects.filter(pk=payload["id"]).delete()[0]
     if action == "delete-user":
         return User.objects.filter(pk=payload["id"]).delete()[0]
-    if action in {"notification-fault", "notification-state"}:
+    if action in {"notification-fault", "notification-state", "notification-replay"}:
         if not settings.REDIS_URL:
             raise SystemExit("The isolated notification profile is required.")
         run_dir = run_dir_from_environment()
@@ -151,6 +151,19 @@ def fixture(action, payload):
         stream = "leaveflow:events"
         group_name = "leaveflow-notifications"
         with Redis.from_url(settings.REDIS_URL, decode_responses=True) as client:
+            if action == "notification-replay":
+                event = next(
+                    (
+                        fields["payload"]
+                        for _, fields in client.xrange(stream)
+                        if json.loads(fields["payload"])["request"]["id"] == payload["id"]
+                    ),
+                    None,
+                )
+                if event is None:
+                    raise SystemExit("No notification event exists for the requested leave request.")
+                client.xadd(stream, {"payload": event})
+                return True
             events = [
                 (entry_id, json.loads(fields["payload"]))
                 for entry_id, fields in client.xrange(stream)

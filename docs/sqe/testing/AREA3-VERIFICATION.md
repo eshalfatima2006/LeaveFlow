@@ -1,6 +1,6 @@
 # Area 3 verification
 
-Member 3 owns the 10 browser flows for UC-04 and UC-09 (v0.2 allocation). UC-07 and UC-08 (both Member 1 since 29 November 2026) are automated by their owner; the notification profile and admin helpers below are shared infrastructure for them. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
+Member 3 owns the 10 browser flows for UC-04 and UC-09 (v0.2 allocation). UC-07 and UC-08 (both Member 1 since 29 November 2026) are implemented by their owner; the notification profile and admin helpers below are shared infrastructure for them. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
 
 ## Local setup and browser evidence
 

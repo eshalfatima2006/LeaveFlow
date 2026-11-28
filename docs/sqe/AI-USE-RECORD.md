@@ -477,3 +477,12 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction.
 - **Use:** Member 2 ran the two browser runs and reviewed the ten tests. The AI checked the evidence files (results, development-database metadata, absence of tokens) and wrote up the evidence README, the TEAM-OWNERSHIP and BROWSER-USE-CASE-TESTING updates and the pull request text.
 - **Not changed:** tests, application code, earlier evidence.
+
+# Member 1: UC-07 and UC-08 browser-flow implementation (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Codex at Member 1's instruction. AI-assisted implementation and documentation; student review and GitHub issue creation remain student-owned.
+- **Branch:** `feat/uc07-uc08-browser-flows`, based on the latest `origin/dev` at `4d4e420`. No push was performed.
+- **Changed:** added the five UC-07 Playwright flows, the five UC-08 Playwright flows, the `notification-replay` test fixture action for SUP-UC07-01, the small admin helper for creating an entitlement, and updated the ownership, requirements, RTM, test-plan and Area 3 verification records.
+- **Verification:** Playwright dependencies and Chromium were installed; static test discovery listed the new flows. A clean browser execution was attempted, but the local run did not complete: the harness reached the tests and API calls, then the Windows Playwright/web-server process hung after the request POST and had to be stopped. No pass counts, coverage, or defect claims are recorded from that attempt.
+- **Not changed:** application code, `backend/db.sqlite3`, `prompt.md`, or remote GitHub refs. The local pre-existing untracked artifacts were not staged.
+- **Student review required:** create and assign the two GitHub issues, start a fresh notification compose project, rerun the UC-07/UC-08 flows and the full suite, run the flow-coverage tool, inspect OBS-UC08-01 and SUP-UC07-01, then update the evidence status with real results before pushing.

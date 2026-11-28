@@ -67,8 +67,12 @@ export async function apiDecide(request: APIRequestContext, token: string, id: n
 // ---------- UI helpers (selectors are accessible names from the English locale) ----------
 export async function signIn(page: Page, user: FixtureUser) {
   await page.goto(FRONTEND_URL)
-  await page.getByLabel('Username').fill(user.username)
-  await page.getByLabel('Password').fill(user.password)
+  const username = page.getByLabel('Username')
+  const password = page.getByLabel('Password')
+  await expect(username).toBeVisible()
+  await expect(password).toBeEditable()
+  await username.fill(user.username)
+  await password.fill(user.password)
   await page.getByRole('button', { name: 'Enter the dashboard' }).click()
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
 }

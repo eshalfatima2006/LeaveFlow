@@ -193,16 +193,16 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | TC-UC04-A2 | UC-04 (M3) | alternative | FR-W2-05, FR-W2-06 | BR-03, BR-05 | Passed (Area 3) | — |
 | TC-UC04-E1 | UC-04 (M3) | exception | FR-W1-01 | BR-04 | Passed (Area 3) | E2E-UC04-05 |
 | TC-UC04-E2 | UC-04 (M3) | exception | FR-W2-01 | BR-04 | Passed (baseline characterisation) | E2E-UC04-04 |
-| TC-UC07-M | UC-07 (M1) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
-| TC-UC07-A1 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
-| TC-UC07-A2 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
-| TC-UC07-E1 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
-| TC-UC07-E2 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
-| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
-| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
-| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
-| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
-| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-M | UC-07 (M1) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
+| TC-UC07-A1 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
+| TC-UC07-A2 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
+| TC-UC07-E1 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
+| TC-UC07-E2 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
+| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Implemented locally; execution pending | `uc08-maintain-entitlement.spec.ts` |
+| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Implemented locally; execution pending | `uc08-maintain-entitlement.spec.ts` |
+| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Implemented locally; execution pending | `uc08-maintain-entitlement.spec.ts` |
+| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Implemented locally; execution pending | `uc08-maintain-entitlement.spec.ts` |
+| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Implemented locally; execution pending | `uc08-maintain-entitlement.spec.ts` |
 | TC-UC09-M | UC-09 (M3) | main | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | TC-UC09-A2 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (baseline characterisation) | — |
@@ -211,10 +211,10 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | INC-01 | Included (M3) | included | FR-W1-01 | BR-04 | Exercised inside every B1 test; dedicated test planned | E2E-UC03-05 |
 | INC-02 | Included (M1/M3) | included | FR-ADM-01/02 | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`) | — |
 | OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Contract agreed 25 Nov 2026 (400, GAP-01); not written, baseline fails it (DEF-A2-01); still registered as fixme | — |
-| SUP-UC07-01 | UC-07 (M1) | supplementary | FR-NOTIF-01 | BR-05 | Specified, not automated | — |
+| SUP-UC07-01 | UC-07 (M1) | supplementary | FR-NOTIF-01 | BR-05 | Implemented locally; execution pending | `uc07-receive-notifications.spec.ts` |
 | SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02, FR-W2-02 | BR-04 | Specified, not automated | — |
 
-Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 pass as baseline characterisations of current behaviour; they are reported, and the coverage without them is 18 of 30 (60.0%). UC-07 and UC-08 (10 flows) are not yet automated by their owners. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
+Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 pass as baseline characterisations of current behaviour; they are reported, and the coverage without them is 18 of 30 (60.0%). The ten UC-07 and UC-08 flows are now implemented locally but are not counted until a clean browser run produces results. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
 
 ## Rule coverage cross-check (planned only)
 
