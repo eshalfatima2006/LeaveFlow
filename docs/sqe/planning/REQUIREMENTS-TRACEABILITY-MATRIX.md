@@ -2,9 +2,11 @@
 
 Version0.1 — 22 November 2026. Preserve exactly the12 existing FR IDs and six BR IDs from [Phase1 requirements](../requirements/FUNCTIONAL-REQUIREMENTS.md) and [rules](../requirements/BUSINESS-RULES.md). **All IDs here are proposed test objectives/case families, not implemented scripts or executed results.** Parameterized objectives will be expanded into actual executable case IDs/manifests without overwriting these planning references. A planned row or empty test file never establishes tested coverage.
 
-> **v0.2 — 24 November 2026 (reconciliation).** Execution evidence now exists for A2.0 (foundation), A2.1 (API) and B1 (browser UC-01/UC-02); see [Execution status (v0.2)](#execution-status-v02). The use-case model follows the PROPOSED catalog in [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md). The canonical browser IDs are `TC-UCxx-{M,A1,A2,E1,E2}`. The v0.1 `E2E-UCxx-NN` rows are kept below as history with their disposition, and are not counted. The 12 FRs and six BRs are unchanged; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are PROPOSED and excluded from coverage until instructor decisions D-1/D-2.
+> **v0.2 — 24 November 2026 (reconciliation).** Execution evidence now exists for A2.0 (foundation), A2.1 (API) and B1 (browser UC-01/UC-02); see [Execution status (v0.2)](#execution-status-v02). The use-case model follows the PROPOSED catalog in [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md). The canonical browser IDs are `TC-UCxx-{M,A1,A2,E1,E2}`. The v0.1 `E2E-UCxx-NN` rows are kept below as history with their disposition, and are not counted. The 12 FRs and six BRs are unchanged; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are PROPOSED and excluded from coverage until instructor decisions D-1/D-2. *28 Nov 2026: D-1/D-2 decided in scope by the team; the three requirements are accepted ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).*
 
 ## Conventions, evidence and status
+
+**Area 3 execution, 25 November 2026 (corrected 28 November 2026).** Member 3 owns UC-04 and UC-09 (v0.2 allocation). Their 10 flows passed across the retained Playwright runs. UC-07 (Member 2) and UC-08 (Member 1) were drafted on the Area 3 branch and withdrawn on 28 November 2026 so that their owners automate them; their rows are restored to the v0.2 status. The original 10 UC-01 and UC-02 mandatory flows also passed. ACC-001/002, SEC-001/002/003, PERF-001 (list read, and the W1 submission workload added 28 November 2026), REC-001 (added 28 November 2026) and REC-002 have executed Area 3 evidence in the [results and defect links](../testing/AREA3-RESULTS.md). Ownership reallocated on 29 November 2026: UC-01 to Member 2 and UC-07 to Member 1 ([TEAM-OWNERSHIP](../planning/TEAM-OWNERSHIP.md#reallocation-29-november-2026)). D-1 and D-2 were decided in scope by the team on 28 November 2026 ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).
 
 UT=unit, API=HTTP, API-INT=integration, DT=decision table, ST=state, GEN=generator, E2E=browser flow, SEC=security, ACC=accessibility/task, PERF=load, REC=recovery, MUT=mutation, MCC=critical Boolean analysis, REG=regression. A catalog ID is defined once below, may be referenced by many requirements and can use several techniques. E2E-UCxx-01=main, -02/-03=alternatives, -04/-05=exceptions. These are30 planned flow slots, not a claim of30 passing tests; six accepted actor goals still require approval. *v0.2: E2E-UCxx-NN are superseded v0.1 IDs; canonical browser flow IDs are TC-UCxx-M/A1/A2/E1/E2, plus INC-01/02 (included use cases), OBJ-* (blocked objectives) and SUP-* (supplementary checks), defined in [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02).*
 
@@ -12,7 +14,7 @@ Evidence for each eventual implemented ID: future `docs/sqe/evidence/<area>/<run
 
 ## Forward trace: FR → planned checks → future evidence
 
-| Exact FR | Business rules | Product risks | Test objective | Unit ID | API ID | Use cases (v0.2; † conditional on D-1/D-2) | Decision/state and other objective IDs |
+| Exact FR | Business rules | Product risks | Test objective | Unit ID | API ID | Use cases (v0.2; † formerly conditional on D-1/D-2, decided in scope 28 Nov 2026) | Decision/state and other objective IDs |
 |---|---|---|---|---|---|---|---|
 | FR-W1-01 | BR-04, BR-05, BR-06 | PR-02 | Authenticate, reject invalid tokens and bind caller ownership | UT-W1-001 | API-W1-001 | UC-01, UC-02, INC-01 | DT-003, SEC-001, SEC-002, SEC-003, MUT-001, REG-001 |
 | FR-W1-02 | BR-06 | PR-06, PR-07 | Validate declared payload fields and defaults | UT-W1-002 | API-W1-002 | UC-01 | GEN-001, SEC-003, ACC-001, MUT-001, REG-001 |
@@ -119,22 +121,29 @@ Status as of 24 Nov 2026. Only executed evidence is reported here; everything el
 - **A2.1:** [A21-EXECUTION-MAPPING.md](../testing/A21-EXECUTION-MAPPING.md), evidence `docs/sqe/evidence/api/a21/final/` (API 40/40; team 52/52).
 - **B1:** [BROWSER-USE-CASE-TESTING.md](../testing/BROWSER-USE-CASE-TESTING.md), evidence `docs/sqe/evidence/browser/b1/` (10/10 UC-01/UC-02 flows; OBJ-UC02-01 skipped as blocked); re-run from committed sources at `73cfc93`: `docs/sqe/evidence/browser/b1-provenance-2026-11-24/` (10/10, 1 skipped).
 - **Regression at `73cfc93`:** `docs/sqe/evidence/regression/r5-2026-11-24/` — check exit 0, upstream 9/9, team 52/52.
+- **A2.2:** evidence `docs/sqe/evidence/integration/a22-2026-11-24/` (7/7 API-INT-001 integration tests).
+- **A2.3:** evidence `docs/sqe/evidence/structural/a23-2026-11-24/` (65 tests: 48 EP/BVA, 10 decision-table, 7 state-transition).
+- **A2.3 decision tables, part 2:** evidence `docs/sqe/evidence/structural/decision-tables-2026-11-25/` (42 tests: DT-002 14, DT-003 6, DT-004 13, DT-005 9).
+- **A2.4:** evidence `docs/sqe/evidence/generated/a24-2026-11-24/` (33 generated tests; the v2/v3 change demonstrations are recorded in the CHANGE documents).
+- **A2.4 generated inputs, extended:** evidence `docs/sqe/evidence/generated/inputs-2026-11-25/` (70 passed: 68 generated tests and 2 manifest checks); `change-1-note-length-2026-11-25/` and `change-2-sick-type-2026-11-25/` (demonstrations, one intended failure each).
+- **A2.4 contract:** evidence `docs/sqe/evidence/api/contract-2026-11-25/` (41 tests).
+- **PR #10 completion:** `docs/sqe/evidence/generated/completion-2026-11-25/` (129), `generated/change-{1,2,3}-*-final-2026-11-25/` (demonstrations), `integration/completion-2026-11-25/` (15), `concurrency/postgresql17-2026-11-25/` (5, PostgreSQL 17.12), `api/coverage-2026-11-25/` (coverage and observed cases), `regression/clean-checkout-2026-11-25/` (team 344/344, upstream 9/9 from a fresh clone and virtual environment).
 - **Upstream:** the nine `backend/leave/tests.py` tests are reported separately and earn no team credit.
 
-| FR | Executed API tests (A2.1) | Executed browser flows (B1) | Still planned |
-|---|---|---|---|
-| FR-W1-01 | API-W1-001.01–.05, .07 passed; .06 characterisation (manager/admin self-submission) | TC-UC01-* (sign-in steps), INC-01 via every B1 test | UT-W1-001 |
-| FR-W1-02 | API-W1-002.01–.05 passed | TC-UC01-M (valid fields) | UT-W1-002, GEN-001 |
-| FR-W1-03 | API-W1-003.01–.02 passed; .03/.04 characterisation (zero-day, past dates) | TC-UC01-A1 (preview/persisted agreement) | UT-W1-003, GEN-001 |
-| FR-W1-04 | API-W1-004.01–.04 passed | TC-UC01-E1 | UT-W1-004, DT-002, API-INT-002 |
-| FR-W1-05 | API-W1-005.01–.02 passed; .03 partly characterisation; .04/.05 characterisation (GAP-07, GAP-01) | TC-UC01-M (D = A), TC-UC01-E2 (D = A+1) | UT-W1-005, DT-001, MCC-001, API-INT-001 |
-| FR-W1-06 | API-W1-006.01 passed | TC-UC01-M | UT-W1-006, UT-EVT-001 (Redis disabled in profile) |
-| FR-W2-01 | API-W2-001.01, API-W2-002.04 passed | TC-UC02-A2 (admin sees all teams) | UT-W2-001, DT-003, DT-005 |
-| FR-W2-02 | API-W2-002.01–.07 passed | TC-UC02-E2 (self 403), TC-UC02-A2 | UT-W2-002, SEC-001 |
-| FR-W2-03 | API-W2-003.01–.03 passed (invalid values API-only) | TC-UC02-M/A1 (valid values) | UT-W2-003, GEN-001 |
-| FR-W2-04 | API-W2-004.01–.02 passed | TC-UC02-E1 (409, first decision preserved) | UT-W2-004, API-INT-002 |
-| FR-W2-05 | API-W2-002.02 + 005.01, 002.03 passed | TC-UC02-M | UT-W2-005, API-INT-001 (same-record + overdraw), OBJ-UC02-01 blocked |
-| FR-W2-06 | API-W2-006.01 passed | TC-UC02-A1 (no charge, dates released) | UT-W2-006 |
+| FR | Executed API tests (A2.1) | Executed browser flows (B1) | Executed structural/integration/generated (A2.2–A2.4) | Still planned |
+|---|---|---|---|---|
+| FR-W1-01 | API-W1-001.01–.05, .07 passed; .06 characterisation (manager/admin self-submission) | TC-UC01-* (sign-in steps), INC-01 via every B1 test | EP authentication: valid, no and wrong token (3); GEN-001 login (19, incl. media and methods) and missing/unknown token on the six secured operations (12) | UT-W1-001 |
+| FR-W1-02 | API-W1-002.01–.05 passed | TC-UC01-M (valid fields) | EP `leave_type` (6), `start_date` missing/non-date/null (3), `end_date` missing (1), `note` (4); BVA `note` 279/280/281 (3); GEN-001 W1 field cases (32) and media (4) | UT-W1-002 |
+| FR-W1-03 | API-W1-003.01–.02 passed; .03/.04 characterisation (zero-day, past dates) | TC-UC01-A1 (preview/persisted agreement) | EP `start_date` future/today and `end_date` same/after/before (5); BVA end = start−1/start/start+1 (3); DT1 R1 (DT-001/002 table); GEN-001 `end_date >= start_date` BVA (2) | UT-W1-003 |
+| FR-W1-04 | API-W1-004.01–.04 passed | TC-UC01-E1 | BVA overlap start/end boundaries (5); DT1 R2 and DT-002 table (14); GEN-001 overlap limits (5); API-INT-001.02 (rejection releases the dates), .08 (sequential repeat); API-INT-002.01/.02 characterisation (concurrent overlap, DEF-A2-02) | UT-W1-004 |
+| FR-W1-05 | API-W1-005.01–.02 passed; .03 partly characterisation; .04/.05 characterisation (GAP-07, GAP-01) | TC-UC01-M (D = A), TC-UC01-E2 (D = A+1) | BVA balance D = A−1/A/A+1 (3); GEN-001 balance limit (4); DT1 R3–R5 (DT-001; R3 characterisation GAP-07); API-INT-001.03 and .09 (EC-01 scenario) overdraw characterisation (GAP-01, DEF-A2-01) | UT-W1-005, MCC-001, API-INT-001 desired overdraw regression (contract agreed: 400, GAP-01; not written) |
+| FR-W1-06 | API-W1-006.01 passed | TC-UC01-M | ST-001 none→pending; API-INT-001.01/.02 (same k read back through W2); DT-004 submission recipients (10) and refused calls (1); event after commit (`test_event_publication.py`) | UT-W1-006, UT-EVT-001 (Redis disabled in profile) |
+| FR-W2-01 | API-W2-001.01, API-W2-002.04 passed | TC-UC02-A2 (admin sees all teams) | EP role manager of other team (404); DT2 R2; DT-003 visibility table (6); DT-005 upcoming leave (9); API-INT-001.01, .05 (list and scoped lookup) | UT-W2-001 |
+| FR-W2-02 | API-W2-002.01–.07 passed | TC-UC02-E2 (self 403), TC-UC02-A2 | EP role (4) and nonexistent request id; DT2 R1–R3, R5 (DT-003 authorization guards); GEN-001 W2 path `id` (5) and contexts (8 refusals, admin); API-INT-001.04 (self/role), .05 (cross-team) | UT-W2-002, SEC-001 |
+| FR-W2-03 | API-W2-003.01–.03 passed (invalid values API-only) | TC-UC02-M/A1 (valid values) | EP `status` (5); GEN-001 W2 `status` cases (8) | UT-W2-003 |
+| FR-W2-04 | API-W2-004.01–.02 passed | TC-UC02-E1 (409, first decision preserved) | EP already-decided request id; DT2 R4; ST-001 final-state rows (4 × 409); API-INT-001.06/.07 (re-decide after approval/rejection); API-INT-002.03/.04 (row lock: one 200, one 409) | UT-W2-004 |
+| FR-W2-05 | API-W2-002.02 + 005.01, 002.03 passed | TC-UC02-M | EP `status` approved; DT2 R5; ST-001 pending→approved; DT-004 approval recipient; DT-005 approval becomes upcoming leave; API-INT-001.01 (approve path), .03 (overdraw characterisation) | UT-W2-005, API-INT-001 desired overdraw regression and OBJ-UC02-01 (contract agreed: 400; not written) |
+| FR-W2-06 | API-W2-006.01 passed | TC-UC02-A1 (no charge, dates released) | EP `status` rejected; ST-001 pending→rejected; DT-004 rejection recipient; API-INT-001.02 (reject path), .07 | UT-W2-006 |
 
 **Requirements coverage (Lecture 18: requirements with at least one executed test).**
 
@@ -146,11 +155,22 @@ Status as of 24 Nov 2026. Only executed evidence is reported here; everything el
 **Objective families with executed evidence:**
 
 - API-W1-001…006 and API-W2-001…006 (A2.1 child IDs).
-- **ST-001 — executed at API level:** creation→pending, pending→approved/rejected, approved/rejected × {approve, reject} → 409, and pending × invalid value → 400 (`FinalStateTests`, `DecisionValueTests`, `AuthorizedDecisionTests`). This meets Lecture 15 "all transitions" for the API state table; browser-level ST is partial.
-- **DT-003:** partly executed (role × team visibility sets in API-W2-001.01).
-- **SEC-001:** partly executed (browser allow decisions TC-UC02-M/A2 and deny TC-UC02-E2; the dedicated ≥4-decision access suite is still planned).
+- **ST-001 — executed at API level:** creation→pending, pending→approved/rejected, approved/rejected × {approve, reject} → 409, and pending × invalid value → 400 (`FinalStateTests`, `DecisionValueTests`, `AuthorizedDecisionTests`). This meets Lecture 15 "all transitions" for the API state table; browser-level ST is partial. A2.3 adds the dedicated 7-row state table (`tests/team/structural/test_state_transition.py`).
+- **API-INT-002 — executed (A2.2) on disposable PostgreSQL 17:** 5 tests, API-INT-002.01–.05 (`tests/team/concurrency/`, run by `scripts/sqe/run_concurrency.py`; not part of the in-memory suite). .01/.02/.05 are characterisations of DEF-A2-02 and DEF-A2-01.
+- **API coverage — measured:** [API-COVERAGE.md](../testing/API-COVERAGE.md): TCL7 under the mapping stated there, 100% of the ten REST criteria. The target level is a pending team decision.
+- **Endpoint weaknesses:** [DEFECT-RECORDS.md](../defects/DEFECT-RECORDS.md), DEF-A2-01…06; DEF-A2-01 is issue [#25](https://github.com/eshalfatima2006/LeaveFlow/issues/25), DEF-A2-02 is issue [#26](https://github.com/eshalfatima2006/LeaveFlow/issues/26); 03–06 not filed (PENDING).
+- **API-INT-001 — executed (A2.2):** 9 integration tests, API-INT-001.01–.09 (`tests/team/integration/test_w1_w2_integration.py`). .03 is a characterisation of GAP-01 that passes on the baseline; the desired failing overapproval regression is no longer blocked by the contract (agreed 25 Nov 2026: 400 `{"detail": "Insufficient leave balance"}`) but is not written yet.
+- **GEN-001 — executed (A2.4, completed 25 Nov 2026):** 127 tests generated from the spec (19 login, 49 W1, 32 W2, 27 reads; 33 on 24 November, 68 earlier on 25 November). Inputs: body fields, trimmed note, path `id`, actor and record context, Authorization, request media, methods, and the balance and overlap limits. Exact status, error key, response schema and stored state are asserted. Manifest `tests/team/generated/generated_cases.json`, observed results in `api/coverage-2026-11-25/observed_cases.json`. Three constraint changes are demonstrated (`docs/sqe/openapi/README.md`). Some generated cases repeat classes of A2.1, A2.3 and the contract suite: count each class once at the API level.
+- **OpenAPI contract — executed (A2.4, part of GEN-001 "compare actual contract drift"):** 41 tests in `tests/team/api/test_openapi_contract.py`. Every documented (operation, status) pair of the seven operations is produced by a real call and its status, media type and body validated against the spec; a completeness test enforces this. Three baseline deviations are pinned as characterisations, not approved behaviour: 500 for a non-object JSON body on login and on W2, and 500 for W1 `end_date` 9999-12-31. **Defect issues: PENDING — student to file.**
+- **DT-001 — executed (A2.3):** code table DT1 rules R3–R5 (balance record × over-limit; the masked row R3 is a GAP-07 characterisation). **W2 half (27 Nov 2026):** `W2ApprovalBalanceTable` in `tests/team/structural/test_decision_table.py`, conditions approved × balance record × D ≤ available, 4 rules for 8 combinations: R1 rejecting an over-limit request (200, balance unchanged), R2 no balance record (GAP-07 characterisation), R4 approval to exactly 0 (allowance 4, 4 days → 200, balance 0) run in the default suite and pass. R3, a second approval that would overdraw (allowance 5, 4 approved, 4 pending), is the desired-rule regression for the agreed contract (400 `{"detail": "Insufficient leave balance"}`, request pending, `decided_by` null, balance 1). It loads only with `SQE_DESIRED_RULES=1` and **fails on the baseline** (200), issue [#25](https://github.com/eshalfatima2006/LeaveFlow/issues/25); it passed against a candidate fix in a throwaway clone. Concurrent submissions ([#26](https://github.com/eshalfatima2006/LeaveFlow/issues/26)) are a BR-02 rule, so their regression belongs to API-INT-002, not to DT-001. Evidence: `docs/sqe/evidence/structural/dt001-w2-2026-11-27/`.
+- **DT-002 — executed:** `tests/team/structural/test_decision_table_rules.py`, all 24 feasible combinations of the five overlap conditions: 12 through the API (one test each, plus the approved value of the all-true row) and 12 with pk exclusion at model level (one test). The other 8 are infeasible for ordered intervals. *(Corrects the 24 November entry, which called DT-002 executed on the strength of one rule and the BVA cases, and called pk exclusion unreachable; it is reachable through `clean()` on a saved row.)*
+- **DT-003 — executed:** visibility table in the same file (all four manager/team rows and the admin bypass; the teamless-employee row had no earlier team test), with code table DT2 for the ordered decision guards.
+- **DT-004 — executed:** the nine feasible recipient rules, the decision branch (owner only) and refused calls (no event). The teamless row is a GAP-08 characterisation. Recipients are computed by the real `build_leave_event` from a real API call; Redis delivery is not exercised.
+- **DT-005 — executed:** all four rows with today−1/today/today+1, the no-request and earliest-start cases, and approval through W2, read from `GET /api/team/`.
+- **SEC-001:** executed (Area 3, 25 Nov 2026): the dedicated access suite `tests/team/browser/specs/tasks-and-access.spec.ts` passed four browser decisions, two allowed and two denied, each with a persisted-state check ([access matrix](../testing/AREA3-RESULTS.md#access-matrix)); the earlier UC-02 decisions TC-UC02-M/A2/E2 also remain.
+- **SEC-002/003, ACC-001/002, PERF-001, REC-001/002:** executed in Area 3 (25 and 28 November 2026); results, open findings and issue links in [AREA3-RESULTS](../testing/AREA3-RESULTS.md); the W1 after-insert recovery gap is [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31).
 
-**Not started:** UT-*, API-INT-001/002, GEN-001, DT-001/002/004/005, SEC-002/003, ACC-*, PERF-001, REC-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
+**Not started:** UT-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
 
 ## Browser use-case flow catalog (v0.2)
 
@@ -158,43 +178,43 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 
 | ID | UC (owner) | Kind | FR | BR | Status (24 Nov 2026) | Legacy v0.1 ID |
 |---|---|---|---|---|---|---|
-| TC-UC01-M | UC-01 (M1) | main | FR-W1-01…06 | BR-01, BR-03, BR-04, BR-05, BR-06 | Passed (b1/run-1, run-2) | E2E-UC01-01 |
-| TC-UC01-A1 | UC-01 (M1) | alternative | FR-W1-03, FR-W1-06 | BR-01 | Passed | — |
-| TC-UC01-A2 | UC-01 (M1) | alternative | FR-W1-06 | BR-04 | Passed | E2E-UC04-03 |
-| TC-UC01-E1 | UC-01 (M1) | exception | FR-W1-04 | BR-02 | Passed | E2E-UC01-04 |
-| TC-UC01-E2 | UC-01 (M1) | exception | FR-W1-05 | BR-03, BR-01 | Passed | E2E-UC01-05 |
+| TC-UC01-M | UC-01 (M2) | main | FR-W1-01…06 | BR-01, BR-03, BR-04, BR-05, BR-06 | Passed (b1/run-1, run-2) | E2E-UC01-01 |
+| TC-UC01-A1 | UC-01 (M2) | alternative | FR-W1-03, FR-W1-06 | BR-01 | Passed | — |
+| TC-UC01-A2 | UC-01 (M2) | alternative | FR-W1-06 | BR-04 | Passed | E2E-UC04-03 |
+| TC-UC01-E1 | UC-01 (M2) | exception | FR-W1-04 | BR-02 | Passed | E2E-UC01-04 |
+| TC-UC01-E2 | UC-01 (M2) | exception | FR-W1-05 | BR-03, BR-01 | Passed | E2E-UC01-05 |
 | TC-UC02-M | UC-02 (M2) | main | FR-W2-01, FR-W2-02, FR-W2-04, FR-W2-05 | BR-03, BR-04, BR-05 | Passed | E2E-UC02-01 |
 | TC-UC02-A1 | UC-02 (M2) | alternative | FR-W2-06, FR-W1-04 | BR-02, BR-03, BR-05 | Passed | E2E-UC03-01 |
 | TC-UC02-A2 | UC-02 (M2) | alternative | FR-W2-01, FR-W2-02, FR-W2-05 | BR-04, BR-05 | Passed | E2E-UC02-03 |
 | TC-UC02-E1 | UC-02 (M2) | exception | FR-W2-04 | BR-05 | Passed (UI feedback recorded, OBS-UC02-01) | E2E-UC02-04 |
 | TC-UC02-E2 | UC-02 (M2) | exception | FR-W2-02 | BR-04 | Passed (UI feedback recorded) | E2E-UC02-05 |
-| TC-UC04-M | UC-04 (M3) | main | FR-W2-01, FR-W1-05 | BR-03, BR-04 | Specified, not automated | E2E-UC04-01 |
-| TC-UC04-A1 | UC-04 (M3) | alternative | FR-W2-01 | BR-04 | Specified, not automated | — |
-| TC-UC04-A2 | UC-04 (M3) | alternative | FR-W2-05, FR-W2-06 | BR-03, BR-05 | Specified, not automated | — |
-| TC-UC04-E1 | UC-04 (M3) | exception | FR-W1-01 | BR-04 | Specified, not automated | E2E-UC04-05 |
-| TC-UC04-E2 | UC-04 (M3) | exception | FR-W2-01 | BR-04 | Specified; expected result pending probe (GAP-15) | E2E-UC04-04 |
-| TC-UC07-M | UC-07 (M2) | main | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-A1 | UC-07 (M2) | alternative | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-A2 | UC-07 (M2) | alternative | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-E1 | UC-07 (M2) | exception | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-E2 | UC-07 (M2) | exception | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC09-M | UC-09 (M3) | main | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Blocked: D-1 | — |
-| TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Blocked: D-1 | — |
-| TC-UC09-A2 | UC-09 (M3) | alternative | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Blocked: D-1 | — |
-| TC-UC09-E1 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Blocked: D-1 | — |
-| TC-UC09-E2 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Blocked: D-1 | — |
+| TC-UC04-M | UC-04 (M3) | main | FR-W2-01, FR-W1-05 | BR-03, BR-04 | Passed (Area 3) | E2E-UC04-01 |
+| TC-UC04-A1 | UC-04 (M3) | alternative | FR-W2-01 | BR-04 | Passed (Area 3) | — |
+| TC-UC04-A2 | UC-04 (M3) | alternative | FR-W2-05, FR-W2-06 | BR-03, BR-05 | Passed (Area 3) | — |
+| TC-UC04-E1 | UC-04 (M3) | exception | FR-W1-01 | BR-04 | Passed (Area 3) | E2E-UC04-05 |
+| TC-UC04-E2 | UC-04 (M3) | exception | FR-W2-01 | BR-04 | Passed (baseline characterisation) | E2E-UC04-04 |
+| TC-UC07-M | UC-07 (M1) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-A1 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-A2 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-E1 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-E2 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC09-M | UC-09 (M3) | main | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-A2 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (baseline characterisation) | — |
+| TC-UC09-E1 | UC-09 (M3) | exception | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-E2 | UC-09 (M3) | exception | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | INC-01 | Included (M3) | included | FR-W1-01 | BR-04 | Exercised inside every B1 test; dedicated test planned | E2E-UC03-05 |
-| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 (PROPOSED) | BR-04 | Blocked: D-1 | — |
-| OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Blocked: approval-time error contract (GAP-01); registered as fixme | — |
-| SUP-UC07-01 | UC-07 (M2) | supplementary | FR-NOTIF-01 (PROPOSED) | BR-05 | Blocked: D-2 | — |
-| SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02 (PROPOSED), FR-W2-02 | BR-04 | Blocked: D-1 | — |
+| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`) | — |
+| OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Contract agreed 25 Nov 2026 (400, GAP-01); not written, baseline fails it (DEF-A2-01); still registered as fixme | — |
+| SUP-UC07-01 | UC-07 (M1) | supplementary | FR-NOTIF-01 | BR-05 | Specified, not automated | — |
+| SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02, FR-W2-02 | BR-04 | Specified, not automated | — |
 
-Mandatory flow coverage: **10 of 30 executed and passed (33.3%)**. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
+Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 pass as baseline characterisations of current behaviour; they are reported, and the coverage without them is 18 of 30 (60.0%). UC-07 and UC-08 (10 flows) are not yet automated by their owners. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
 
 ## Rule coverage cross-check (planned only)
 
@@ -211,7 +231,7 @@ Mandatory flow coverage: **10 of 30 executed and passed (33.3%)**. If OBJ-UC02-0
 
 ## Conditional UC ownership and flow mapping (v0.1, historical)
 
-> **Superseded on 24 Nov 2026.** Current catalog and ownership (PROPOSED): UC-01 Member 1, UC-02 Member 2, UC-04 Member 3, UC-07 Member 2, UC-08 Member 1, UC-09 Member 3; see [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02) and [TEAM-OWNERSHIP.md](TEAM-OWNERSHIP.md). The table below is the v0.1 record.
+> **Superseded on 24 Nov 2026.** Current catalog and ownership (reallocated 29 Nov 2026): UC-01 Member 2, UC-02 Member 2, UC-04 Member 3, UC-07 Member 1, UC-08 Member 1, UC-09 Member 3; see [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02) and [TEAM-OWNERSHIP.md](TEAM-OWNERSHIP.md). The table below is the v0.1 record.
 
 Use-case goals/alternatives/exceptions are taken from [Phase1 WORKFLOW-TRACE](../requirements/WORKFLOW-TRACE.md), not invented actions. All six are **candidates**; UC-04–06 supporting goals have particular distinctness risk; approve/reject separation also requires review. Proposed member assignments do not imply agreement.
 

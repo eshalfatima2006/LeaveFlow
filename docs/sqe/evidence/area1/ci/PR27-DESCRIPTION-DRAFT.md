@@ -6,6 +6,8 @@ inclusive to exclusive. An existing boundary test catches the regression:
 the API accepts a leave request touching an existing request's first day
 instead of rejecting it.
 
-This PR must stay open and unmerged. Once CI runs on the revised branch and
-the required check is enabled, the failing job and merge box will provide the
-blocked-PR evidence. The original business rule remains on the passing branch.
+This PR must stay open and unmerged. Hosted run [46077587405](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46077587405)
+failed the required `Area1 quality gate` while the other repository checks
+passed. The merge-box evidence is recorded in
+[`blocked-pr.md`](blocked-pr.md). The original business rule remains on the
+passing branch.

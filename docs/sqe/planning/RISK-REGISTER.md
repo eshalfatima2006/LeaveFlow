@@ -44,14 +44,16 @@ Each cell gives score and risk IDs initially placed there; rows likelihood, colu
 
 **Highest-priority product risks: PR-01 (25), then PR-02 (20).** The balance guard is absent where approvals change the derived total, while authorization failure could expose/change another user's records. Authorization guards are present, so PR-02 remains a failure hypothesis, not a breach allegation. EC-01/EC-02 explicitly block release on their agreed integrity/access assertions; WP-08/10/19/22 and M1 early investigations prioritize them. PR-03/PR-10 (both15) follow; their tie resolves by ID after equal score/impact/likelihood. JR-03 (20) is a separate scope/readiness blocker and cannot be buried by product ranking.
 
+**Area 3 defect links (29 Nov 2026):** PR-08 [#23](https://github.com/eshalfatima2006/LeaveFlow/issues/23); PR-09 [#21](https://github.com/eshalfatima2006/LeaveFlow/issues/21); PR-10 [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31); PR-12 [#19](https://github.com/eshalfatima2006/LeaveFlow/issues/19), [#24](https://github.com/eshalfatima2006/LeaveFlow/issues/24); JR-01/PR-03 [#22](https://github.com/eshalfatima2006/LeaveFlow/issues/22). Records: [DEFECT-RECORDS](../defects/DEFECT-RECORDS.md#area-3-defects-filed-by-member-3).
+
 ## Risk evidence, treatment and residual review
 
 All verification IDs below are **planned** objectives defined in [REQUIREMENTS-TRACEABILITY-MATRIX](REQUIREMENTS-TRACEABILITY-MATRIX.md), not implemented tests. All test/mitigation results remain NOT MEASURED. [ENTRY-EXIT-CRITERIA](ENTRY-EXIT-CRITERIA.md) defines release blockers. Default contingency is to preserve genuine evidence, keep unresolved outcomes explicit and avoid valuable-data mutations.
 
 ### PR-01 — Approval can overdraw employee allowance
 
-- **Evidence / classification:** S: `backend/leave/serializers.py:36–38` checks only submission; `backend/leave/views.py:81–86` saves approval with no balance check; `backend/leave/models.py:35–43` derives remaining from approved totals. Missing safeguard is statically confirmed, not a reproduced transaction.
-- **Mitigation:** Approve desired nonnegative rule/error contract, reproduce two nonoverlapping pending4-day requests against allowance5; retain original k values. Prioritize before broad automation (WP-08/10/22).
+- **Evidence / classification:** S: `backend/leave/serializers.py:36–38` checks only submission; `backend/leave/views.py:81–86` saves approval with no balance check; `backend/leave/models.py:35–43` derives remaining from approved totals. Missing safeguard is statically confirmed, not a reproduced transaction. *V (25–27 Nov 2026): reproduced as DEF-A2-01 ([#25](https://github.com/eshalfatima2006/LeaveFlow/issues/25)), independently confirmed by Muhammad Bilal on 27 Nov 2026; see [RCA 1](../defects/RCA-MAJOR-01-BALANCE-OVERDRAW.md).*
+- **Mitigation:** Approve desired nonnegative rule/error contract (agreed 25 Nov 2026: 400 `{"detail": "Insufficient leave balance"}`; GAP-01), reproduce two nonoverlapping pending4-day requests against allowance5; retain original k values. Prioritize before broad automation (WP-08/10/22).
 - **Planned verification:** API-INT-001, API-W2-005 and UT-W1-005: check second approval rejected under agreed desired policy, original row/audit unchanged and available1; characterize defective baseline separately; EC-01.
 - **Contingency:** Hold affected release; if reproduced, students triage genuine issue/fix with regression and fail-before/pass-after proof. Do not count characterization as desired-rule success.
 - **Residual risk:** NOT MEASURED; original L=5, I=5 remains the planning assessment until verified controls justify a recorded revision. Owner A2 proposes actual residual values/rationale; peer reviews evidence. Status OPEN, no control completion claimed.
@@ -66,7 +68,7 @@ All verification IDs below are **planned** objectives defined in [REQUIREMENTS-T
 
 ### PR-03 — Simultaneous submissions or distinct approvals break invariants
 
-- **Evidence / classification:** H/S: W1 query then create `backend/leave/serializers.py:31–42`; W2 selected-row lock `backend/leave/views.py:74–87` does not lock the shared employee balance across distinct requests. No race reproduced; SQLite results cannot establish PostgreSQL locks.
+- **Evidence / classification:** H/S: W1 query then create `backend/leave/serializers.py:31–42`; W2 selected-row lock `backend/leave/views.py:74–87` does not lock the shared employee balance across distinct requests. No race reproduced; SQLite results cannot establish PostgreSQL locks. *V (25–27 Nov 2026): the W1 race is reproduced on PostgreSQL 17.12 as DEF-A2-02 ([#26](https://github.com/eshalfatima2006/LeaveFlow/issues/26)), independently confirmed by Muhammad Bilal on 27 Nov 2026; see [RCA 2](../defects/RCA-MAJOR-02-CONCURRENT-SUBMISSIONS.md).*
 - **Mitigation:** Design synchronized independent-connection tests for overlap and same-k/distinct-k decisions, bounded barriers/timeouts, real disposable PostgreSQL and reviewed invariant oracle.
 - **Planned verification:** API-INT-002 and ST-001: record every response and final request/balance/audit counts; prove no unauthorized double transition or overdraw under desired rule; EC-03.
 - **Contingency:** Mark concurrency guarantee unverified/HOLD if DB unavailable; retain SQLite functional results separately. No assumed fix from wrapping one query in atomic.
@@ -122,7 +124,7 @@ All verification IDs below are **planned** objectives defined in [REQUIREMENTS-T
 
 ### PR-10 — Failure/retry leaves partial or duplicate request/decision state
 
-- **Evidence / classification:** S/H: W1 create then event `backend/leave/views.py:59–61`; W2 atomic save `backend/leave/views.py:74–87`; event callback failure swallowed `backend/leave/events.py:56–63`. Different commit boundaries require different expectations; no injected failure executed.
+- **Evidence / classification:** S/H: W1 create then event `backend/leave/views.py:59–61`; W2 atomic save `backend/leave/views.py:74–87`; event callback failure swallowed `backend/leave/events.py:56–63`. Different commit boundaries require different expectations; no injected failure executed. *28 Nov 2026: REC-001 (W1, failure before the insert) and REC-002 (W2, failure before commit) executed and pass; a W1 failure after the insert keeps the row and blocks the retry ([#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31)).*
 - **Mitigation:** Inject controlled prewrite failure at create/save seam, re-read untouched state, restore/retry; separately test committed write with lost response or Redis publish failure.
 - **Planned verification:** REC-001/002 plus API-INT-001: exactly one original/final record after valid retry, audit/balance consistency, no failed-attempt event or doubled charge; EC-03.
 - **Contingency:** Suspend repeated retries if commit state unknown; read back by captured identity/scenario before retry, preserve failure logs; do not reset development DB.
@@ -162,7 +164,7 @@ All verification IDs below are **planned** objectives defined in [REQUIREMENTS-T
 
 ### JR-03 — Coverage denominator/MCC infeasibility and six actor-goal UCs remain unapproved
 
-- **Evidence / classification:** Q: assignment p2 says all server-side business logic and two UCs/member; Phase1 COVERAGE-BOUNDARY and WORKFLOW-TRACE disclose missing-balance MCC masking and only3 strong actor goals. Detailed API coverage checklist is unspecified in PDF. *v0.2: the use-case catalog is PROPOSED (USE-CASE-SPECIFICATIONS.md). Instructor decision D-1 is a single point of failure for both UC-08 and UC-09 (fallback: reserve UC-06). The API checklist is no longer unspecified (Lecture 20 TCL criteria); denominator/MCC questions remain open.* *Critical module: PROPOSED in DR-001 (W1 validation chain) after the PR #2 review; instructor confirmation pending.*
+- **Evidence / classification:** Q: assignment p2 says all server-side business logic and two UCs/member; Phase1 COVERAGE-BOUNDARY and WORKFLOW-TRACE disclose missing-balance MCC masking and only3 strong actor goals. Detailed API coverage checklist is unspecified in PDF. *v0.2: the use-case catalog is PROPOSED (USE-CASE-SPECIFICATIONS.md). Instructor decision D-1 is a single point of failure for both UC-08 and UC-09 (fallback: reserve UC-06). 28 Nov 2026: D-1 and D-2 decided in scope by the team, which closes that dependency. The API checklist is no longer unspecified (Lecture 20 TCL criteria); denominator/MCC questions remain open.* *Critical module: PROPOSED in DR-001 (W1 validation chain) after the PR #2 review; instructor confirmation pending.*
 - **Mitigation:** Obtain instructor decisions on scope/critical module/infeasible rows/UC goals/API checklist; preserve counts and IDs; allocate WP-01/02/09/15 with review dependency.
 - **Planned verification:** Written actual approval/correction linked to denominator/UC specs; all six UCs and complete applicable MCC/derived MC/DC still required; EC-04/06.
 - **Contingency:** Escalate early, propose reviewed scope adjustment within LeaveFlow, continue independent tasks; no artificial goal inflation or silent denominator reduction.

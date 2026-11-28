@@ -20,7 +20,7 @@ For each package: E=(O+4M+P)/6; standard deviation SD=(P−O)/6. O assumes compa
 | WP-12 | EP/BVA generator, API consumption and two-constraint demo | A2 | 6 | 10 | 18 | 10.67 | 2.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-11 |
 | WP-13 | Decision tables and feasible/infeasible row tests | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
 | WP-14 | State transitions, repeated decisions and duplicates | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
-| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | In progress: 10/30 mandatory flows passed (B1, UC-01/UC-02); UC-07/08/09 blocked on D-1/D-2 | WP-10, WP-11 |
+| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | In progress: 20/30 mandatory flows passed (UC-01, UC-02, UC-04, UC-09); UC-07 and UC-08 to be automated by their owners (D-1/D-2 decided in scope, 28 Nov 2026) | WP-10, WP-11 |
 | WP-16 | Mutation tool, custom operators and survivor analysis | A1 | 6 | 11 | 20 | 11.67 | 2.33 | NOT MEASURED | NOT MEASURED | Not started | WP-08, WP-09 |
 | WP-17 | Strict PR CI gates and real blocked/fix PR evidence | A1 | 5 | 8 | 15 | 8.67 | 1.67 | NOT MEASURED | NOT MEASURED | Not started | WP-06, WP-12, WP-15, WP-16 |
 | WP-18 | Task/keyboard, Lighthouse/axe and before/after improvement | A3 | 5 | 8 | 14 | 8.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-15 |
@@ -28,7 +28,7 @@ For each package: E=(O+4M+P)/6; standard deviation SD=(P−O)/6. O assumes compa
 | WP-20 | k6 fixture protocol and four steady-state runs | A3 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Not started | WP-05, WP-10 |
 | WP-21 | Controlled write failure/restoration/retry and readback | A3 | 4 | 7 | 13 | 7.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-14 |
 | WP-22 | Genuine defect reporting, triage, fixes/retests and regression | Shared | 3 | 6 | 12 | 6.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-08, WP-10 |
-| WP-23 | Two verified major-defect RCAs, fishbones and Pareto | Shared | 4 | 7 | 14 | 7.67 | 1.67 | NOT MEASURED | NOT MEASURED | Blocked until major defects verified | WP-22 |
+| WP-23 | Two verified major-defect RCAs, fishbones and Pareto | Shared | 4 | 7 | 14 | 7.67 | 1.67 | NOT MEASURED | NOT MEASURED | Unblocked 27 Nov 2026: both major defects independently verified (#25, #26) | WP-22 |
 | WP-24 | Session actual-effort logs and weekly GQM/control reports | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not measured | WP-02, WP-03 |
 | WP-25 | Completion, residual risk and release/hold report | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-17, WP-18, WP-19, WP-20, WP-21, WP-23, WP-24 |
 | WP-26 | Final PDF/ZIP, source/evidence/link checks | Shared | 3 | 5 | 8 | 5.17 | 0.83 | NOT MEASURED | NOT MEASURED | Not started | WP-25 |

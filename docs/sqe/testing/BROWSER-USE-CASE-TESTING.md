@@ -17,7 +17,7 @@ Implemented and executed 23 November 2026 (Asia/Karachi). AI-assisted draft; stu
 The registry [`tests/team/browser/flows.json`](../../../tests/team/browser/flows.json) is the single source:
 
 - **30 mandatory flows** (6 use cases × main + 2 alternatives + 2 exceptions) — the only denominator for use-case flow coverage (Lecture 16 p10: flows tested ÷ total flows).
-- **Blocked regression objectives** — `OBJ-UC02-01` (approval exceeding remaining entitlement; blocked by the unapproved approval-time error contract, GAP-01). Visible in the run as a `fixme`/skipped test, never counted as a mandatory flow.
+- **Blocked regression objectives** — `OBJ-UC02-01` (approval exceeding remaining entitlement; error contract agreed 25 Nov 2026, 400, GAP-01; not written, and the baseline still approves). Visible in the run as a `fixme`/skipped test, never counted as a mandatory flow.
 - **Supplementary checks** — `SUP-UC09-01`, `SUP-UC07-01` (dedup). Separate.
 - **Observations** — `OBS-*`, never counted.
 
@@ -59,8 +59,10 @@ Evidence: [`docs/sqe/evidence/browser/b1/`](../evidence/browser/b1/) — `run-1/
 | b1/run-1 | 10 / 10 automated (UC-01 ×5, UC-02 ×5) | OBJ-UC02-01 skipped (fixme) | 46.3 s | unchanged | 0 |
 | b1/run-2 | 10 / 10 automated | OBJ-UC02-01 skipped (fixme) | 46.1 s | unchanged | 0 |
 | A2 regression (`run_tests.py team`) | 52 / 52 (in-memory profile) | — | — | unchanged | 0 |
+| [member2-review-2026-11-29/run-1](../evidence/browser/member2-review-2026-11-29/README.md) (owner rerun at `a6b631b`) | 10 / 10 (UC-01 ×5, UC-02 ×5) | OBJ-UC02-01 skipped (fixme) | 69.6 s | unchanged | 0 |
+| member2-review-2026-11-29/run-2 | 10 / 10 | OBJ-UC02-01 skipped (fixme) | 66.3 s | unchanged | 0 |
 
-**Mandatory flow coverage: 10 of 30 executed and passed (33.3%).** UC-04, UC-07, UC-08 and UC-09 flows are registered but not yet automated.
+**Mandatory flow coverage: 10 of 30 executed and passed (33.3%) in B1.** *Update 28 Nov 2026: Area 3 automated UC-04 and UC-09, giving 20 of 30 (18 of 30 without the baseline characterisations TC-UC04-E2 and TC-UC09-A2); see [AREA3-RESULTS](AREA3-RESULTS.md). UC-07 and UC-08 are registered but not yet automated by their owners.*
 
 ## Runtime verification findings
 
@@ -87,9 +89,9 @@ UC-04 runtime probes (session invalid on reload; `/api/requests/` 500 at login) 
 
 ## v0.2 reconciliation update (24 Nov 2026)
 
-- **Catalog and flows:** [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md) (PROPOSED; D-1/D-2 pending). The RTM catalog maps every v0.1 `E2E-UC*` ID to a TC flow or a disposition.
+- **Catalog and flows:** [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md) (D-1/D-2 decided in scope by the team, 28 Nov 2026). The RTM catalog maps every v0.1 `E2E-UC*` ID to a TC flow or a disposition.
 - **Registry:** `flows.json` is now version `v0.2-2026-11-24`. It adds `owner` and `legacy_ids` to each flow and registers the included use cases INC-01/INC-02 (outside the 30). Test titles and IDs are unchanged.
-- **Proposed ownership:** UC-01 Member 1, UC-02 Member 2 (both already automated in B1, under one commit identity — see TEAM-OWNERSHIP v0.2 attribution rule), UC-04 Member 3, UC-07 Member 2, UC-08 Member 1, UC-09 Member 3.
+- **Ownership (reallocated 29 Nov 2026):** UC-01 Member 2, UC-02 Member 2, UC-04 Member 3, UC-07 Member 1, UC-08 Member 1, UC-09 Member 3. UC-01 and UC-02 were both automated in B1 in Member 2's commit; see [TEAM-OWNERSHIP](../planning/TEAM-OWNERSHIP.md#reallocation-29-november-2026).
 - **Provenance re-run (closes audit finding X-18):** run-1 and run-2 executed with uncommitted sources at `b65ca6a`. The suite was re-run unchanged from committed sources at `73cfc93`, where the recorded git status lists only new evidence files and the untracked `prompt.md`, into [`b1-provenance-2026-11-24`](../evidence/browser/b1-provenance-2026-11-24/flow-coverage.md). Result: 10 passed, OBJ-UC02-01 skipped (blocked), exit 0, development-database metadata unchanged, no token values in the evidence. The earlier runs are kept unchanged.
 - **Regression at the same commit:** [`r5-2026-11-24`](../evidence/regression/r5-2026-11-24/team/result.json) — Django check exit 0, upstream 9/9, team 52/52 (in-memory profile).
 - **Two Playwright packages:** `tests/team/browser/` (team tests) and `scripts/sqe/baseline-browser/` (PR #1 baseline evidence on `setup/local-baseline`) both pin `@playwright/test` 1.49.1. They stay separate by design; see [REPOSITORY-STRUCTURE.md](../REPOSITORY-STRUCTURE.md).
