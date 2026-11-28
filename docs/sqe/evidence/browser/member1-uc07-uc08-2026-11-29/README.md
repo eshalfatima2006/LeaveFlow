@@ -14,6 +14,8 @@ The full Playwright browser suite was run against the disposable `sqe-browser-v1
 - TC-UC08-E1 specified text: `Questo campo è obbligatorio.`
 - No application code was changed. The mismatch is recorded for defect triage.
 
+The formal defect record and resolution choices are in [DEFECT-UC08-E1.md](DEFECT-UC08-E1.md).
+
 ## Observation
 
 OBS-UC08-01 recorded the entitlement changelist row as `LeaveBalance object (49)` for the synthetic row. The row uses Django's default model representation because `LeaveBalance` has no `__str__` or custom `list_display`.
