@@ -89,7 +89,8 @@ def main():
                 for repeat in (1, 2):
                     label = f"{vus}vu-run-{repeat}"
                     summary = output / f"{label}.json"
-                    raw_summary = Path(os.environ["SQE_BROWSER_RUN_DIR"]) / summary.name
+                    # Not the /tmp run directory: a snap-confined k6 has a private /tmp, so the summary would be lost.
+                    raw_summary = output / f"{label}.raw.json"
                     env = {
                         **os.environ, "SQE_K6_URL": url, "SQE_K6_VUS": str(vus),
                         "SQE_K6_USER": user["username"], "SQE_K6_PASSWORD": user["password"],
