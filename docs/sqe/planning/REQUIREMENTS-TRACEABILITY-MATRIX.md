@@ -6,7 +6,7 @@ Version0.1 — 22 November 2026. Preserve exactly the12 existing FR IDs and six 
 
 ## Conventions, evidence and status
 
-**Area 3 execution, 25 November 2026 (corrected 28 November 2026).** Member 3 owns UC-04 and UC-09 (v0.2 allocation). Their 10 flows passed across the retained Playwright runs. UC-07 (Member 2) and UC-08 (Member 1) were drafted on the Area 3 branch and withdrawn on 28 November 2026 so that their owners automate them; their rows are restored to the v0.2 status. The original 10 UC-01 and UC-02 mandatory flows also passed. ACC-001/002, SEC-001/002/003, PERF-001 (list read, and the W1 submission workload added 28 November 2026), REC-001 (added 28 November 2026) and REC-002 have executed Area 3 evidence in the [results and defect links](../testing/AREA3-RESULTS.md). D-1 and D-2 were decided in scope by the team on 28 November 2026 ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).
+**Area 3 execution, 25 November 2026 (corrected 28 November 2026).** Member 3 owns UC-04 and UC-09 (v0.2 allocation). Their 10 flows passed across the retained Playwright runs. UC-07 (Member 2) and UC-08 (Member 1) were drafted on the Area 3 branch and withdrawn on 28 November 2026 so that their owners automate them; their rows are restored to the v0.2 status. The original 10 UC-01 and UC-02 mandatory flows also passed. ACC-001/002, SEC-001/002/003, PERF-001 (list read, and the W1 submission workload added 28 November 2026), REC-001 (added 28 November 2026) and REC-002 have executed Area 3 evidence in the [results and defect links](../testing/AREA3-RESULTS.md). Ownership reallocated on 29 November 2026: UC-01 to Member 2 and UC-07 to Member 1 ([TEAM-OWNERSHIP](../planning/TEAM-OWNERSHIP.md#reallocation-29-november-2026)). D-1 and D-2 were decided in scope by the team on 28 November 2026 ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).
 
 UT=unit, API=HTTP, API-INT=integration, DT=decision table, ST=state, GEN=generator, E2E=browser flow, SEC=security, ACC=accessibility/task, PERF=load, REC=recovery, MUT=mutation, MCC=critical Boolean analysis, REG=regression. A catalog ID is defined once below, may be referenced by many requirements and can use several techniques. E2E-UCxx-01=main, -02/-03=alternatives, -04/-05=exceptions. These are30 planned flow slots, not a claim of30 passing tests; six accepted actor goals still require approval. *v0.2: E2E-UCxx-NN are superseded v0.1 IDs; canonical browser flow IDs are TC-UCxx-M/A1/A2/E1/E2, plus INC-01/02 (included use cases), OBJ-* (blocked objectives) and SUP-* (supplementary checks), defined in [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02).*
 
@@ -178,11 +178,11 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 
 | ID | UC (owner) | Kind | FR | BR | Status (24 Nov 2026) | Legacy v0.1 ID |
 |---|---|---|---|---|---|---|
-| TC-UC01-M | UC-01 (M1) | main | FR-W1-01…06 | BR-01, BR-03, BR-04, BR-05, BR-06 | Passed (b1/run-1, run-2) | E2E-UC01-01 |
-| TC-UC01-A1 | UC-01 (M1) | alternative | FR-W1-03, FR-W1-06 | BR-01 | Passed | — |
-| TC-UC01-A2 | UC-01 (M1) | alternative | FR-W1-06 | BR-04 | Passed | E2E-UC04-03 |
-| TC-UC01-E1 | UC-01 (M1) | exception | FR-W1-04 | BR-02 | Passed | E2E-UC01-04 |
-| TC-UC01-E2 | UC-01 (M1) | exception | FR-W1-05 | BR-03, BR-01 | Passed | E2E-UC01-05 |
+| TC-UC01-M | UC-01 (M2) | main | FR-W1-01…06 | BR-01, BR-03, BR-04, BR-05, BR-06 | Passed (b1/run-1, run-2) | E2E-UC01-01 |
+| TC-UC01-A1 | UC-01 (M2) | alternative | FR-W1-03, FR-W1-06 | BR-01 | Passed | — |
+| TC-UC01-A2 | UC-01 (M2) | alternative | FR-W1-06 | BR-04 | Passed | E2E-UC04-03 |
+| TC-UC01-E1 | UC-01 (M2) | exception | FR-W1-04 | BR-02 | Passed | E2E-UC01-04 |
+| TC-UC01-E2 | UC-01 (M2) | exception | FR-W1-05 | BR-03, BR-01 | Passed | E2E-UC01-05 |
 | TC-UC02-M | UC-02 (M2) | main | FR-W2-01, FR-W2-02, FR-W2-04, FR-W2-05 | BR-03, BR-04, BR-05 | Passed | E2E-UC02-01 |
 | TC-UC02-A1 | UC-02 (M2) | alternative | FR-W2-06, FR-W1-04 | BR-02, BR-03, BR-05 | Passed | E2E-UC03-01 |
 | TC-UC02-A2 | UC-02 (M2) | alternative | FR-W2-01, FR-W2-02, FR-W2-05 | BR-04, BR-05 | Passed | E2E-UC02-03 |
@@ -193,11 +193,11 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | TC-UC04-A2 | UC-04 (M3) | alternative | FR-W2-05, FR-W2-06 | BR-03, BR-05 | Passed (Area 3) | — |
 | TC-UC04-E1 | UC-04 (M3) | exception | FR-W1-01 | BR-04 | Passed (Area 3) | E2E-UC04-05 |
 | TC-UC04-E2 | UC-04 (M3) | exception | FR-W2-01 | BR-04 | Passed (baseline characterisation) | E2E-UC04-04 |
-| TC-UC07-M | UC-07 (M2) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
-| TC-UC07-A1 | UC-07 (M2) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
-| TC-UC07-A2 | UC-07 (M2) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
-| TC-UC07-E1 | UC-07 (M2) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
-| TC-UC07-E2 | UC-07 (M2) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC07-M | UC-07 (M1) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-A1 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-A2 | UC-07 (M1) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-E1 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
+| TC-UC07-E2 | UC-07 (M1) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 1) | — |
 | TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
 | TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
 | TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
@@ -211,7 +211,7 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | INC-01 | Included (M3) | included | FR-W1-01 | BR-04 | Exercised inside every B1 test; dedicated test planned | E2E-UC03-05 |
 | INC-02 | Included (M1/M3) | included | FR-ADM-01/02 | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`) | — |
 | OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Contract agreed 25 Nov 2026 (400, GAP-01); not written, baseline fails it (DEF-A2-01); still registered as fixme | — |
-| SUP-UC07-01 | UC-07 (M2) | supplementary | FR-NOTIF-01 | BR-05 | Specified, not automated | — |
+| SUP-UC07-01 | UC-07 (M1) | supplementary | FR-NOTIF-01 | BR-05 | Specified, not automated | — |
 | SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02, FR-W2-02 | BR-04 | Specified, not automated | — |
 
 Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 pass as baseline characterisations of current behaviour; they are reported, and the coverage without them is 18 of 30 (60.0%). UC-07 and UC-08 (10 flows) are not yet automated by their owners. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
@@ -231,7 +231,7 @@ Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02,
 
 ## Conditional UC ownership and flow mapping (v0.1, historical)
 
-> **Superseded on 24 Nov 2026.** Current catalog and ownership (PROPOSED): UC-01 Member 1, UC-02 Member 2, UC-04 Member 3, UC-07 Member 2, UC-08 Member 1, UC-09 Member 3; see [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02) and [TEAM-OWNERSHIP.md](TEAM-OWNERSHIP.md). The table below is the v0.1 record.
+> **Superseded on 24 Nov 2026.** Current catalog and ownership (reallocated 29 Nov 2026): UC-01 Member 2, UC-02 Member 2, UC-04 Member 3, UC-07 Member 1, UC-08 Member 1, UC-09 Member 3; see [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02) and [TEAM-OWNERSHIP.md](TEAM-OWNERSHIP.md). The table below is the v0.1 record.
 
 Use-case goals/alternatives/exceptions are taken from [Phase1 WORKFLOW-TRACE](../requirements/WORKFLOW-TRACE.md), not invented actions. All six are **candidates**; UC-04–06 supporting goals have particular distinctness risk; approve/reject separation also requires review. Proposed member assignments do not imply agreement.
 

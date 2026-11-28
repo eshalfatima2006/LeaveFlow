@@ -463,3 +463,11 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Changed:** the decision is recorded once in `USE-CASE-SPECIFICATIONS.md` (Status and approval) and the "conditional", "blocked: D-1/D-2" and "pending instructor" statuses in 16 documents and `flows.json` now point to it; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are marked accepted; UC-07 and UC-08 rows read "specified, not automated" with their owners; superseded wording is kept where it is history.
 - **Not changed:** tests, application code, evidence, and the ownership acknowledgement still pending in TEAM-OWNERSHIP.
 - **Student review required:** all three members to confirm the wording of the decision.
+
+# Member 2: use-case reallocation recorded (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction. AI-assisted editing; no human review is claimed.
+- **Decision recorded:** Member 2 reported that all three members, including Member 1, agreed to move UC-01 to Member 2 and UC-07 to Member 1, so that each member's two use cases match the commits made under their own identity (UC-01 and UC-02 are both in Member 2's commit `433a9e6`).
+- **Changed:** a "Reallocation, 29 November 2026" section and updated rows in TEAM-OWNERSHIP; owners in `flows.json`, the RTM catalog, USE-CASE-SPECIFICATIONS, TEST-PLAN, BROWSER-USE-CASE-TESTING and the Area 3 documents. Earlier allocation notes are kept as history.
+- **Not changed:** tests, application code, evidence, Git history.
+- **Student review required:** all three members to confirm the record; Member 2 to rerun, review and record the review of UC-01 and UC-02.
