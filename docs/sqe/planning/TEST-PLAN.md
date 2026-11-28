@@ -29,7 +29,7 @@ Future tool-version inventory should include `coverage --version`, `pytest --ver
 
 ## Isolated notification environment (UC-07)
 
-Status: **environment implemented by Member 3** (`tests/team/browser/notifications.compose.yml`, run steps in [AREA3-VERIFICATION](../testing/AREA3-VERIFICATION.md)); **UC-07 flows not yet automated by their owner (Member 2)**; D-2 decided in scope by the team on 28 Nov 2026. Hazards found on 24 Nov 2026:
+Status: **environment implemented by Member 3** (`tests/team/browser/notifications.compose.yml`, run steps in [AREA3-VERIFICATION](../testing/AREA3-VERIFICATION.md)); **UC-07 flows not yet automated by their owner (Member 1, reallocated 29 Nov 2026)**; D-2 decided in scope by the team on 28 Nov 2026. Hazards found on 24 Nov 2026:
 
 - **Seeding:** the backend image always runs `migrate && seed_demo` (`backend/Dockerfile:9`). `seed_demo` overwrites demo users and balances and deletes all leave requests.
 - **Persistent volumes:** `docker-compose.yml` declares named volumes `leaveflow_data` (PostgreSQL) and `leaveflow_redis`.

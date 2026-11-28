@@ -1,6 +1,6 @@
 {
   "version": "v0.3.1-2026-11-28",
-  "basis": "Catalog in docs/sqe/requirements/USE-CASE-SPECIFICATIONS.md. Owners follow the v0.2 allocation in TEAM-OWNERSHIP.md: UC-07 Member 2, UC-08 Member 1, UC-04 and UC-09 Member 3. Django Admin (UC-08, UC-09) and notification services (UC-07) are in scope: D-1/D-2 decided by the team on 28 Nov 2026.",
+  "basis": "Catalog in docs/sqe/requirements/USE-CASE-SPECIFICATIONS.md. Owners follow TEAM-OWNERSHIP.md (reallocated 29 Nov 2026): UC-01 and UC-02 Member 2, UC-07 and UC-08 Member 1, UC-04 and UC-09 Member 3. Django Admin (UC-08, UC-09) and notification services (UC-07) are in scope: D-1/D-2 decided by the team on 28 Nov 2026.",
   "counting_rules": [
     "Only the 30 mandatory flows below form the use-case flow-coverage denominator.",
     "Blocked regression objectives, supplementary checks and observations are reported separately and never raise or lower mandatory coverage.",
@@ -8,11 +8,11 @@
     "Included use cases (INC-*) are tested once and reported separately; legacy_ids record the v0.1 RTM IDs and are never reused."
   ],
   "mandatory_flows": [
-    {"id": "TC-UC01-M", "uc": "UC-01", "kind": "main", "title": "Employee submits a valid request at the allowance boundary (D = A)", "owner": "Member 1", "legacy_ids": ["E2E-UC01-01"]},
-    {"id": "TC-UC01-A1", "uc": "UC-01", "kind": "alternative", "title": "Employee revises the dates after the working-day preview", "owner": "Member 1", "legacy_ids": []},
-    {"id": "TC-UC01-A2", "uc": "UC-01", "kind": "alternative", "title": "Employee abandons the request before submitting", "owner": "Member 1", "legacy_ids": ["E2E-UC04-03"]},
-    {"id": "TC-UC01-E1", "uc": "UC-01", "kind": "exception", "title": "Overlap with an own active request (inclusive boundary), then corrected", "owner": "Member 1", "legacy_ids": ["E2E-UC01-04"]},
-    {"id": "TC-UC01-E2", "uc": "UC-01", "kind": "exception", "title": "Requested days exceed remaining entitlement (D = A + 1), then shortened", "owner": "Member 1", "legacy_ids": ["E2E-UC01-05"]},
+    {"id": "TC-UC01-M", "uc": "UC-01", "kind": "main", "title": "Employee submits a valid request at the allowance boundary (D = A)", "owner": "Member 2", "legacy_ids": ["E2E-UC01-01"]},
+    {"id": "TC-UC01-A1", "uc": "UC-01", "kind": "alternative", "title": "Employee revises the dates after the working-day preview", "owner": "Member 2", "legacy_ids": []},
+    {"id": "TC-UC01-A2", "uc": "UC-01", "kind": "alternative", "title": "Employee abandons the request before submitting", "owner": "Member 2", "legacy_ids": ["E2E-UC04-03"]},
+    {"id": "TC-UC01-E1", "uc": "UC-01", "kind": "exception", "title": "Overlap with an own active request (inclusive boundary), then corrected", "owner": "Member 2", "legacy_ids": ["E2E-UC01-04"]},
+    {"id": "TC-UC01-E2", "uc": "UC-01", "kind": "exception", "title": "Requested days exceed remaining entitlement (D = A + 1), then shortened", "owner": "Member 2", "legacy_ids": ["E2E-UC01-05"]},
 
     {"id": "TC-UC02-M", "uc": "UC-02", "kind": "main", "title": "Team manager approves pending request k (D = available)", "owner": "Member 2", "legacy_ids": ["E2E-UC02-01"]},
     {"id": "TC-UC02-A1", "uc": "UC-02", "kind": "alternative", "title": "Team manager rejects k: no charge, dates released", "owner": "Member 2", "legacy_ids": ["E2E-UC03-01"]},
@@ -26,11 +26,11 @@
     {"id": "TC-UC04-E1", "uc": "UC-04", "kind": "exception", "title": "Session no longer valid on reload (not signed in)", "owner": "Member 3", "legacy_ids": ["E2E-UC04-05"]},
     {"id": "TC-UC04-E2", "uc": "UC-04", "kind": "exception", "title": "Server error while loading requests (expected result set after runtime probe)", "owner": "Member 3", "legacy_ids": ["E2E-UC04-04"]},
 
-    {"id": "TC-UC07-M", "uc": "UC-07", "kind": "main", "title": "Employee receives a live decision alert (feed, dedup key, ack, gateway)", "owner": "Member 2", "legacy_ids": []},
-    {"id": "TC-UC07-A1", "uc": "UC-07", "kind": "alternative", "title": "Managers/admins receive a new-request alert; outsiders and requester do not", "owner": "Member 2", "legacy_ids": []},
-    {"id": "TC-UC07-A2", "uc": "UC-07", "kind": "alternative", "title": "Recipient offline during the event sees it from the stored feed", "owner": "Member 2", "legacy_ids": []},
-    {"id": "TC-UC07-E1", "uc": "UC-07", "kind": "exception", "title": "Notification gateway unavailable: rendered unavailable message, core app usable", "owner": "Member 2", "legacy_ids": []},
-    {"id": "TC-UC07-E2", "uc": "UC-07", "kind": "exception", "title": "Event publication fails during a decision: decision persists, no alert", "owner": "Member 2", "legacy_ids": []},
+    {"id": "TC-UC07-M", "uc": "UC-07", "kind": "main", "title": "Employee receives a live decision alert (feed, dedup key, ack, gateway)", "owner": "Member 1", "legacy_ids": []},
+    {"id": "TC-UC07-A1", "uc": "UC-07", "kind": "alternative", "title": "Managers/admins receive a new-request alert; outsiders and requester do not", "owner": "Member 1", "legacy_ids": []},
+    {"id": "TC-UC07-A2", "uc": "UC-07", "kind": "alternative", "title": "Recipient offline during the event sees it from the stored feed", "owner": "Member 1", "legacy_ids": []},
+    {"id": "TC-UC07-E1", "uc": "UC-07", "kind": "exception", "title": "Notification gateway unavailable: rendered unavailable message, core app usable", "owner": "Member 1", "legacy_ids": []},
+    {"id": "TC-UC07-E2", "uc": "UC-07", "kind": "exception", "title": "Event publication fails during a decision: decision persists, no alert", "owner": "Member 1", "legacy_ids": []},
 
     {"id": "TC-UC08-M", "uc": "UC-08", "kind": "main", "title": "Administrator changes an employee's entitlement", "owner": "Member 1", "legacy_ids": []},
     {"id": "TC-UC08-A1", "uc": "UC-08", "kind": "alternative", "title": "Administrator creates a missing entitlement record", "owner": "Member 1", "legacy_ids": []},
@@ -49,7 +49,7 @@
   ],
   "supplementary_checks": [
     {"id": "SUP-UC09-01", "uc": "UC-09", "title": "Former approver's in-flight decision after reassignment returns 404 and leaves k pending", "purpose": "Authorization/integration check of the reassignment postcondition (BR-04); not a mandatory flow", "owner": "Member 3"},
-    {"id": "SUP-UC07-01", "uc": "UC-07", "title": "Duplicate delivery of the same event leaves exactly one feed item", "purpose": "Dedup control (store NX key)", "owner": "Member 2"}
+    {"id": "SUP-UC07-01", "uc": "UC-07", "title": "Duplicate delivery of the same event leaves exactly one feed item", "purpose": "Dedup control (store NX key)", "owner": "Member 1"}
   ],
   "included_use_cases": [
     {"id": "INC-01", "title": "Sign in to the single-page app (token login, restore, invalid session)", "owner": "Member 3", "legacy_ids": ["E2E-UC03-05"], "status": "Exercised inside every B1 test; dedicated test planned"},
