@@ -1,0 +1,17 @@
+{
+  "taken_at": "2026-11-28T22:43:59.132Z",
+  "files": {
+    "db.sqlite3": {
+      "exists": false
+    },
+    "db.sqlite3-wal": {
+      "exists": false
+    },
+    "db.sqlite3-shm": {
+      "exists": false
+    },
+    "db.sqlite3-journal": {
+      "exists": false
+    }
+  }
+}

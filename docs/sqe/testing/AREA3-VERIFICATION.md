@@ -19,7 +19,7 @@ docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compos
 
 Use a fresh Redis project for each full browser run. It prevents consecutive harness databases with independent primary-key sequences from sharing notification feeds. Keep operational logs and test evidence in a fresh directory. Playwright includes the JSON and HTML reports and the development database fingerprints.
 
-When the UC-07 owner adds the flows, an isolated run also lets them verify the whole group’s pending count with `docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compose.yml exec -T redis redis-cli XINFO GROUPS leaveflow:events`. The browser cases verify delivery and acknowledgement of the specific stream entries they create.
+The Member 1 verification on 29 November 2026 used the isolated compose project `sqe-uc07-20261129`, loopback Redis port 16386, and evidence in [member1-uc07-uc08-2026-11-29](../evidence/browser/member1-uc07-uc08-2026-11-29/). UC-07 passed 5/5 mandatory flows plus SUP-UC07-01; UC-08 passed 4/5, with TC-UC08-E1 recording that the UI renders `Campo obbligatorio.` while the specification requires `Questo campo è obbligatorio.` The browser cases verify delivery and acknowledgement of the specific stream entries they create.
 
 ## Accessibility and usability
 

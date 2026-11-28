@@ -1,0 +1,111 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\playwright.config.ts",
+    "rootDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-setup.ts",
+    "globalTeardown": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/Laptop House/AppData/Local/Temp/leaveflow-sqe-browser-crx9_4hg/evidence-uc08obs/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "uc08-maintain-entitlement.spec.ts",
+      "file": "uc08-maintain-entitlement.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UC08-E2 duplicate entitlement is refused and the changelist count is unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 7679,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:49:43.243Z",
+                  "attachments": [
+                    {
+                      "name": "OBS-UC08-01-changelist.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJyb3dzIjogWwogICAgIlx0TGVhdmVCYWxhbmNlIG9iamVjdCAoNDkpIgogIF0KfQ=="
+                    },
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "965121e29623bec2027c-f3c184afd942575c6561",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 130,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T22:49:30.201Z",
+    "duration": 21842.57,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -22,6 +22,7 @@ from pathlib import Path
 import secrets
 import sys
 import tempfile
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
@@ -41,8 +42,20 @@ def setup_django():
     from tests.team.browser_safety import assert_browser_database, run_dir_from_environment
 
     run_dir_from_environment()
-    for name in ("POSTGRES_DB", "REDIS_URL"):
-        os.environ.pop(name, None)
+    # The browser profile may use only its disposable loopback Redis service
+    # for notification-flow tests. Never allow a remote or caller-selected
+    # Redis endpoint to leak into the harness process.
+    redis_url = os.environ.get("REDIS_URL", "")
+    parsed_redis = urlparse(redis_url) if redis_url else None
+    if not (
+        parsed_redis
+        and parsed_redis.scheme == "redis"
+        and parsed_redis.hostname in {"127.0.0.1", "localhost"}
+        and parsed_redis.port == 16386
+        and parsed_redis.path in {"", "/0"}
+    ):
+        os.environ.pop("REDIS_URL", None)
+    os.environ.pop("POSTGRES_DB", None)
     os.environ["DJANGO_SETTINGS_MODULE"] = "tests.team.browser_settings"
     import django
 
@@ -112,6 +125,11 @@ def fixture(action, payload):
             Session.objects.all().delete()
             User.objects.all().delete()
             Team.objects.all().delete()
+        # A fault fixture is intentionally scoped to one test. Clearing its
+        # marker during reset keeps a failed/retried test from poisoning the
+        # next test in the same disposable run.
+        run_dir = run_dir_from_environment()
+        (run_dir / "notification-publish-fault").unlink(missing_ok=True)
         return {"reset": True}
     if action == "sentinel":
         username = f"sqe-sentinel-{secrets.token_hex(4)}"

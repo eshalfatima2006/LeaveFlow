@@ -1,11 +1,8 @@
-import type { APIRequestContext } from '@playwright/test'
-
 import {
   expectAdminSaved, openEntitlement, openNewEntitlement, saveAdminForm, signInToAdmin,
 } from '../support/admin'
 import { BACKEND_URL } from '../support/harness'
-import {
-  apiDecide, apiSubmit, apiToken, createScenario, expect, readBalance, readRequests, signIn, test,
+import { attachJson, createScenario, expect, readBalance, readRequests, signIn, test,
   type FixtureUser,
 } from '../support/test'
 
@@ -14,14 +11,25 @@ const ADMIN_ERRORS = {
   empty: 'Questo campo è obbligatorio.',
 }
 
-async function submitDays(request: APIRequestContext, user: FixtureUser, start: string, end: string, note: string) {
-  const response = await apiSubmit(request, await apiToken(request, user), {
-    leave_type: 'vacation', start_date: start, end_date: end, note,
+async function token(user: FixtureUser) {
+  const response = await fetch(`${BACKEND_URL}/api/auth/login/`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: user.username, password: user.password }),
   })
-  return response
+  expect(response.status).toBe(200)
+  return (await response.json()).token as string
 }
 
-test('TC-UC08-M administrator changes an employee entitlement from 10 to 12 and W1 uses 12', async ({ page, request }) => {
+async function submitDays(user: FixtureUser, start: string, end: string, note: string) {
+  const response = await fetch(`${BACKEND_URL}/api/requests/`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Token ${await token(user)}` },
+    body: JSON.stringify({ leave_type: 'vacation', start_date: start, end_date: end, note }),
+  })
+  void response.body?.cancel().catch(() => {})
+  return { status: response.status }
+}
+
+test('TC-UC08-M administrator changes an employee entitlement from 10 to 12 and W1 uses 12', async ({ page }) => {
   const { users } = createScenario({
     teams: ['Orchid'],
     users: [
@@ -38,11 +46,11 @@ test('TC-UC08-M administrator changes an employee entitlement from 10 to 12 and 
 
   await signIn(page, users.employee)
   await expect(page.locator('.aside-balance strong')).toHaveText('12 / 12')
-  const accepted = await submitDays(request, users.employee, '2027-04-05', '2027-04-20', 'UC08-M twelve days')
-  expect(accepted.status()).toBe(201)
+  const accepted = await submitDays(users.employee, '2027-04-05', '2027-04-20', 'UC08-M twelve days')
+  expect(accepted.status).toBe(201)
 })
 
-test('TC-UC08-A1 administrator creates a missing entitlement and W1 refuses six days against five', async ({ page, request }) => {
+test('TC-UC08-A1 administrator creates a missing entitlement and W1 refuses six days against five', async ({ page }) => {
   const { users } = createScenario({
     teams: ['Orchid'],
     users: [
@@ -59,16 +67,12 @@ test('TC-UC08-A1 administrator creates a missing entitlement and W1 refuses six 
   expect(readBalance(users.employee.username)).toEqual({ allowance: 5, used: 0, available: 5 })
 
   const before = readRequests()
-  const refused = await submitDays(request, users.employee, '2027-04-05', '2027-04-12', 'UC08-A1 six days')
-  expect(refused.status()).toBe(400)
-  const after = await request.get(`${BACKEND_URL}/api/requests/`, {
-    headers: { Authorization: `Token ${await apiToken(request, users.employee)}` },
-  })
-  expect(after.status()).toBe(200)
-  expect(await after.json()).toHaveLength(before.length)
+  const refused = await submitDays(users.employee, '2027-04-05', '2027-04-12', 'UC08-A1 six days')
+  expect(refused.status).toBe(400)
+  expect(readRequests()).toHaveLength(before.length)
 })
 
-test('TC-UC08-A2 administrator can reduce entitlement below approved use without warning', async ({ page, request }) => {
+test('TC-UC08-A2 administrator can reduce entitlement below approved use without warning', async ({ page }) => {
   const { users } = createScenario({
     teams: ['Orchid'],
     users: [
@@ -77,16 +81,16 @@ test('TC-UC08-A2 administrator can reduce entitlement below approved use without
       { key: 'manager', role: 'manager', team: 'Orchid' },
     ],
   })
-  const created = await submitDays(request, users.employee, '2027-04-05', '2027-04-07', 'UC08-A2 approved history')
-  expect(created.status()).toBe(201)
-  const { id } = await created.json()
-  const decision = await apiDecide(request, await apiToken(request, users.manager), id, 'approved')
-  expect(decision.status()).toBe(200)
-  const afterDecision = await request.get(`${BACKEND_URL}/api/dashboard/`, {
-    headers: { Authorization: `Token ${await apiToken(request, users.employee)}` },
+  const created = await submitDays(users.employee, '2027-04-05', '2027-04-07', 'UC08-A2 approved history')
+  expect(created.status).toBe(201)
+  const id = readRequests().find((item) => item.note === 'UC08-A2 approved history')?.id
+  expect(id).toBeDefined()
+  const decision = await fetch(`${BACKEND_URL}/api/requests/${id}/decision/`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Token ${await token(users.manager)}` },
+    body: JSON.stringify({ status: 'approved' }),
   })
-  expect(afterDecision.status()).toBe(200)
-  expect((await afterDecision.json()).balance).toEqual({ allowance: 10, used: 3, available: 7 })
+  expect(decision.status).toBe(200)
+  expect(readBalance(users.employee.username)).toEqual({ allowance: 10, used: 3, available: 7 })
 
   await signInToAdmin(page, users.admin)
   await openEntitlement(page, users.employee)
@@ -123,7 +127,7 @@ test('TC-UC08-E1 invalid entitlements are rejected, zero is accepted, and errors
   expect(readBalance(users.employee.username)).toEqual({ allowance: 0, used: 0, available: 0 })
 })
 
-test('TC-UC08-E2 duplicate entitlement is refused and the changelist count is unchanged', async ({ page }) => {
+test('TC-UC08-E2 duplicate entitlement is refused and the changelist count is unchanged', async ({ page }, testInfo) => {
   const { users } = createScenario({
     users: [
       { key: 'admin', role: 'admin' },
@@ -140,4 +144,7 @@ test('TC-UC08-E2 duplicate entitlement is refused and the changelist count is un
   await expect(page.locator('.errorlist')).toBeVisible()
   await page.goto(`${BACKEND_URL}/admin/leave/leavebalance/`)
   expect(await page.locator('#result_list tbody tr').count()).toBe(before)
+  await attachJson(testInfo, 'OBS-UC08-01-changelist.json', {
+    rows: await page.locator('#result_list tbody tr').allInnerTexts(),
+  })
 })

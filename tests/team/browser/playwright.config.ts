@@ -54,7 +54,11 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: [
+  // On Windows, Playwright's shell-based web-server shutdown can leave the
+  // Django/Vite child process tree alive after a passing test. CI keeps the
+  // managed-server default; local runs may set SQE_EXTERNAL_SERVERS=1 and
+  // start the two servers explicitly so teardown is deterministic.
+  webServer: process.env.SQE_EXTERNAL_SERVERS === '1' ? [] : [
     {
       // reuseExistingServer:false makes the run fail if the port is taken, so a
       // developer's own server (and its database) can never be used by mistake.

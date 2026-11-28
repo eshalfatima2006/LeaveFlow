@@ -1,0 +1,296 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\playwright.config.ts",
+    "rootDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-setup.ts",
+    "globalTeardown": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/Laptop House/AppData/Local/Temp/leaveflow-sqe-browser-crx9_4hg/evidence-uc07json/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "uc07-receive-notifications.spec.ts",
+      "file": "uc07-receive-notifications.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UC07-M employee receives a live approval alert, acknowledgement and one feed item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 13028,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:42:31.221Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-279ab56cb0898ca06689",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "TC-UC07-A1 managers and admins receive a request alert while outsiders and requester do not",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 16909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:42:45.123Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-81270f8b0ca492c576f9",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "TC-UC07-A2 an offline employee sees the stored decision alert after signing in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 9123,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:43:02.061Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-75b380e7ac2893bd0c95",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "TC-UC07-E1 unavailable gateway shows the message while leave operations still work",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 5770,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:43:11.204Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "WwogICJlcnJvcjogRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IG5ldDo6RVJSX05FVFdPUktfQUNDRVNTX0RFTklFRCIsCiAgImVycm9yOiBGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogdGhlIHNlcnZlciByZXNwb25kZWQgd2l0aCBhIHN0YXR1cyBvZiA0MDEgKFVuYXV0aG9yaXplZCkiLAogICJlcnJvcjogRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IG5ldDo6RVJSX0ZBSUxFRCIKXQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-5883886146165b944902",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "TC-UC07-E2 publication failure preserves the decision and creates no feed item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 10013,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:43:16.987Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "WwogICJlcnJvcjogRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IG5ldDo6RVJSX05FVFdPUktfQUNDRVNTX0RFTklFRCIsCiAgImVycm9yOiBGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogdGhlIHNlcnZlciByZXNwb25kZWQgd2l0aCBhIHN0YXR1cyBvZiA0MDEgKFVuYXV0aG9yaXplZCkiCl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-7abb3c23aff37b405bd3",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 117,
+          "column": 1
+        },
+        {
+          "title": "SUP-UC07-01 duplicate delivery leaves one rendered feed item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 7336,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:43:27.012Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0413469272ea463b046-703da006ee5069588337",
+          "file": "uc07-receive-notifications.spec.ts",
+          "line": 135,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T22:42:19.254Z",
+    "duration": 75266.466,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

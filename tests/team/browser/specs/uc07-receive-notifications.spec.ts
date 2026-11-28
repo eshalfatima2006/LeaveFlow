@@ -11,6 +11,9 @@ async function notificationPanel(page: Page, title: string) {
 
 async function freshNotificationPage(browser: Browser, user: { id: number; username: string; password: string; display_name: string }) {
   const context = await browser.newContext()
+  // This context is created directly from the browser fixture, so it does not
+  // inherit the shared page fixture's English-locale init script.
+  await context.addInitScript(() => window.localStorage.setItem('leaveflow_locale', 'en'))
   const page = await context.newPage()
   const stream = page.waitForRequest(request => request.url() === `${NOTIFICATIONS_URL}/events`)
   await signIn(page, user)
@@ -47,7 +50,12 @@ test('TC-UC07-M employee receives a live approval alert, acknowledgement and one
     await notificationPanel(employee.page, 'Request approved')
     await expect.poll(() => fixture<any>('notification-state', { id }), { timeout: 15_000 }).toMatchObject({ unacknowledged: 0 })
     const state = fixture<any>('notification-state', { id })
-    expect(state.events).toHaveLength(1)
+    // The request creates a requested event and the manager decision creates
+    // an approved event; only the latter is delivered to this employee.
+    expect(state.events.map((event: any) => event.type)).toEqual([
+      'leave.requested',
+      'leave.approved',
+    ])
     expect(readRequest(id)).toMatchObject({ id, status: 'approved', decided_by: 'manager' })
   } finally {
     await employee.context.close()
@@ -118,7 +126,9 @@ test('TC-UC07-E2 publication failure preserves the decision and creates no feed 
   await expect(rowByNote(page, 'UC07-E2 publish failure').locator('.status')).toHaveText('Approved')
   expect(readRequest(id)).toMatchObject({ status: 'approved', decided_by: 'manager' })
   const state = fixture<any>('notification-state', { id })
-  expect(state.events).toEqual([])
+  // Submission occurred before the controlled fault, so its requested event
+  // remains. The failed approval must not add a second feed event.
+  expect(state.events.map((event: any) => event.type)).toEqual(['leave.requested'])
   expect(state.publish_errors).toBeGreaterThanOrEqual(1)
 })
 

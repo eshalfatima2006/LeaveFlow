@@ -1,0 +1,301 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\playwright.config.ts",
+    "rootDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-setup.ts",
+    "globalTeardown": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\support\\global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "C:/Users/Laptop House/AppData/Local/Temp/leaveflow-sqe-browser-crx9_4hg/evidence-uc08json/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/Laptop House/Documents/ChatGPT/SQE/tmp/LeaveFlow-review/tests/team/browser/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.49.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "uc08-maintain-entitlement.spec.ts",
+      "file": "uc08-maintain-entitlement.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UC08-M administrator changes an employee entitlement from 10 to 12 and W1 uses 12",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 9283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:44:08.372Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "WwogICJlcnJvcjogRmFpbGVkIHRvIGxvYWQgcmVzb3VyY2U6IG5ldDo6RVJSX05FVFdPUktfQUNDRVNTX0RFTklFRCIsCiAgImVycm9yOiBGYWlsZWQgdG8gbG9hZCByZXNvdXJjZTogdGhlIHNlcnZlciByZXNwb25kZWQgd2l0aCBhIHN0YXR1cyBvZiA0MDEgKFVuYXV0aG9yaXplZCkiCl0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "965121e29623bec2027c-d35d2b222f7e2ce02e88",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "TC-UC08-A1 administrator creates a missing entitlement and W1 refuses six days against five",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 10095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:44:18.429Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "965121e29623bec2027c-8219b1c51640d5d86405",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "TC-UC08-A2 administrator can reduce entitlement below approved use without warning",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "passed",
+                  "duration": 13475,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:44:28.540Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "965121e29623bec2027c-cb8bcf6ca71567610a33",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "TC-UC08-E1 invalid entitlements are rejected, zero is accepted, and errors do not write",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "status": "failed",
+                  "duration": 19227,
+                  "error": {
+                    "message": "Error: \u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.errorlist')\nExpected string: \u001b[32m\"\u001b[7mQuesto c\u001b[27mampo\u001b[7m è\u001b[27m obbligatorio.\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mC\u001b[27mampo obbligatorio.\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.errorlist')\u001b[22m\n\u001b[2m    13 × locator resolved to <ul class=\"errorlist\" id=\"id_allowance_error\">…</ul>\u001b[22m\n\u001b[2m       - unexpected value \"Campo obbligatorio.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.errorlist')\nExpected string: \u001b[32m\"\u001b[7mQuesto c\u001b[27mampo\u001b[7m è\u001b[27m obbligatorio.\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mC\u001b[27mampo obbligatorio.\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.errorlist')\u001b[22m\n\u001b[2m    13 × locator resolved to <ul class=\"errorlist\" id=\"id_allowance_error\">…</ul>\u001b[22m\n\u001b[2m       - unexpected value \"Campo obbligatorio.\"\u001b[22m\n\n    at C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\specs\\uc08-maintain-entitlement.spec.ts:121:44",
+                    "matcherResult": {
+                      "name": "toContainText",
+                      "expected": "Questo campo è obbligatorio.",
+                      "message": "\u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.errorlist')\nExpected string: \u001b[32m\"\u001b[7mQuesto c\u001b[27mampo\u001b[7m è\u001b[27m obbligatorio.\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mC\u001b[27mampo obbligatorio.\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.errorlist')\u001b[22m\n\u001b[2m    13 × locator resolved to <ul class=\"errorlist\" id=\"id_allowance_error\">…</ul>\u001b[22m\n\u001b[2m       - unexpected value \"Campo obbligatorio.\"\u001b[22m\n",
+                      "pass": false,
+                      "actual": "Campo obbligatorio.",
+                      "log": [
+                        "  - expect.toContainText with timeout 10000ms",
+                        "  - waiting for locator('.errorlist')",
+                        "    13 × locator resolved to <ul class=\"errorlist\" id=\"id_allowance_error\">…</ul>",
+                        "       - unexpected value \"Campo obbligatorio.\""
+                      ],
+                      "timeout": 10000
+                    },
+                    "location": {
+                      "file": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\specs\\uc08-maintain-entitlement.spec.ts",
+                      "column": 44,
+                      "line": 121
+                    },
+                    "snippet": "  119 |   await page.locator('#id_allowance').fill('')\n  120 |   await saveAdminForm(page)\n> 121 |   await expect(page.locator('.errorlist')).toContainText(ADMIN_ERRORS.empty)\n      |                                            ^\n  122 |   expect(readBalance(users.employee.username)).toEqual(original)\n  123 |\n  124 |   await page.locator('#id_allowance').fill('0')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\specs\\uc08-maintain-entitlement.spec.ts",
+                        "column": 44,
+                        "line": 121
+                      },
+                      "message": "Error: \u001b[31mTimed out 10000ms waiting for \u001b[39m\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nLocator: locator('.errorlist')\nExpected string: \u001b[32m\"\u001b[7mQuesto c\u001b[27mampo\u001b[7m è\u001b[27m obbligatorio.\"\u001b[39m\nReceived string: \u001b[31m\"\u001b[7mC\u001b[27mampo obbligatorio.\"\u001b[39m\nCall log:\n\u001b[2m  - expect.toContainText with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('.errorlist')\u001b[22m\n\u001b[2m    13 × locator resolved to <ul class=\"errorlist\" id=\"id_allowance_error\">…</ul>\u001b[22m\n\u001b[2m       - unexpected value \"Campo obbligatorio.\"\u001b[22m\n\n\n  119 |   await page.locator('#id_allowance').fill('')\n  120 |   await saveAdminForm(page)\n> 121 |   await expect(page.locator('.errorlist')).toContainText(ADMIN_ERRORS.empty)\n      |                                            ^\n  122 |   expect(readBalance(users.employee.username)).toEqual(original)\n  123 |\n  124 |   await page.locator('#id_allowance').fill('0')\n    at C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\specs\\uc08-maintain-entitlement.spec.ts:121:44"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:44:42.031Z",
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\Laptop House\\AppData\\Local\\Temp\\leaveflow-sqe-browser-crx9_4hg\\evidence-uc08json\\artifacts\\uc08-maintain-entitlement--a3dd3-ted-and-errors-do-not-write-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\Laptop House\\Documents\\ChatGPT\\SQE\\tmp\\LeaveFlow-review\\tests\\team\\browser\\specs\\uc08-maintain-entitlement.spec.ts",
+                    "column": 44,
+                    "line": 121
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "965121e29623bec2027c-bbf13770c16e4048c2ff",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "TC-UC08-E2 duplicate entitlement is refused and the changelist count is unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "status": "passed",
+                  "duration": 5271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-28T22:45:03.290Z",
+                  "attachments": [
+                    {
+                      "name": "browser-console.json",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "965121e29623bec2027c-f3c184afd942575c6561",
+          "file": "uc08-maintain-entitlement.spec.ts",
+          "line": 130,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-28T22:43:59.118Z",
+    "duration": 70492.532,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

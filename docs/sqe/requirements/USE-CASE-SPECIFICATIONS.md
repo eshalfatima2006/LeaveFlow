@@ -31,11 +31,11 @@ Version 0.2 — 24 November 2026. Supersedes the Phase 1 candidate table in [WOR
 | UC-01 | Employee submits a leave request | Member 2 | W1 | 5 | 5 | 5 ([b1/run-1](../evidence/browser/b1/run-1/flow-coverage.md), [run-2](../evidence/browser/b1/run-2/flow-coverage.md), [committed-source re-run](../evidence/browser/b1-provenance-2026-11-24/flow-coverage.md)) | In scope |
 | UC-02 | Manager/admin decides a pending request (approve or reject) | Member 2 | W2 | 5 (+1 blocked objective) | 5 | 5 (same runs) | In scope |
 | UC-04 | Employee reviews own leave record and remaining entitlement | Member 3 | W1/W2 outcome (read-only) | 5 | 5 | 5 | In scope |
-| UC-07 | Recipient receives leave notifications | Member 1 | W1/W2 events | 5 | 0 | 0 | In scope (D-2 decided) |
-| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 0 | 0 | In scope (D-1 decided) |
+| UC-07 | Recipient receives leave notifications | Member 1 | W1/W2 events | 5 | 5 | 5 ([member1 evidence](../evidence/browser/member1-uc07-uc08-2026-11-29/uc07/flow-coverage.md)) | In scope (D-2 decided) |
+| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 5 | 4 passed, 1 failed ([member1 evidence](../evidence/browser/member1-uc07-uc08-2026-11-29/uc08/flow-coverage.md)) | In scope (D-1 decided) |
 | UC-09 | Administrator changes an employee's approving team | Member 3 | Input to W2 authorization | 5 | 5 | 5 | In scope (D-1 decided) |
 
-**Mandatory flow coverage:** 20 of 30 executed and passed (66.7%): UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 are baseline characterisations; without them 18 of 30 (60.0%). Counting rules:
+**Mandatory flow coverage:** 29 of 30 executed and passed (96.7%): UC-01, UC-02, UC-04, UC-07, UC-08 and UC-09, with TC-UC08-E1 currently failing its exact-message assertion. Without the two baseline characterisations TC-UC04-E2 and TC-UC09-A2, 27 of 28 executed mandatory flows pass (96.4%). Counting rules:
 - **The 30 mandatory flows** (6 × 5) are the only denominator.
 - **OBJ-UC02-01** is a blocked regression objective. The approval-time error contract was agreed on 25 Nov 2026 (GAP-01). It joins the denominator (making 31) only if it is also specified as a UC-02 exception, which is not done.
 - **Included use cases** (INC-01, INC-02) are tested once and reported separately (Lecture 16 p16).
@@ -194,7 +194,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 | Trigger | A W1 submission or W2 decision commits |
 | Preconditions | An **isolated notification environment** exists (see [TEST-PLAN.md](../planning/TEST-PLAN.md#isolated-notification-environment-uc-07)). The recipient is signed in. A decision event for k is produced by the triggering actor through the API |
 | Requirements / rules | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06; BR-04, BR-05 |
-| Owner / status | Member 1 (reallocated 29 Nov 2026; environment support Member 3) / five Playwright flows implemented locally in `tests/team/browser/specs/uc07-receive-notifications.spec.ts`; clean execution is pending notification-profile verification |
+| Owner / status | Member 1 (reallocated 29 Nov 2026; environment support Member 3) / five Playwright flows implemented and passed; evidence: `docs/sqe/evidence/browser/member1-uc07-uc08-2026-11-29/uc07/` |
 
 **Main flow (TC-UC07-M):**
 1. The triggering manager approves k.
@@ -234,11 +234,11 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 | Trigger | Opening Django Admin "Leave balances" |
 | Preconditions | Staff admin X; employee E with allowance 10; employee E_nb without a balance |
 | Requirements / rules | FR-ADM-01 (PROPOSED), FR-W1-05; BR-03 |
-| Owner / status | Member 1 (admin fixtures shared with Member 3) / five Playwright flows implemented locally in `tests/team/browser/specs/uc08-maintain-entitlement.spec.ts`; clean execution is pending harness verification |
+| Owner / status | Member 1 (admin fixtures shared with Member 3) / five Playwright flows implemented; four passed and TC-UC08-E1 records an exact-message defect; evidence: `docs/sqe/evidence/browser/member1-uc07-uc08-2026-11-29/uc08/` |
 
 **Main flow (TC-UC08-M):**
 1. X opens Leave balances.
-2. X selects E's balance. Observation OBS-UC08-01 [P]: rows are labelled "LeaveBalance object (n)" because the model has no `__str__` and no `list_display`, so finding E needs browser verification.
+2. X selects E's balance. Observation OBS-UC08-01 [O]: the synthetic changelist row is labelled "LeaveBalance object (49)" because the model has no `__str__` and no `list_display`.
 3. X sets allowance 12.
 4. X saves.
 5. Django shows its success message [P exact text].
@@ -249,7 +249,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 - **A2 — reduce below approved use (TC-UC08-A2, characterisation).** Branches at step 3: allowance 2 with 3 approved days is saved without warning, and available becomes −1 [S]. The desired policy is undecided (GAP-05, BR-03).
 
 **Exception flows:**
-- **E1 — invalid entitlement value (TC-UC08-E1).** Branches at step 4: −1 → `Assicurati che questo valore sia maggiore o uguale a 0.`; empty → `Questo campo è obbligatorio.`; 0 accepted. The upper bound depends on the engine: 32767 on PostgreSQL, 2^63−1 on SQLite (Django `integer_field_range`) [S]. On error nothing is written.
+- **E1 — invalid entitlement value (TC-UC08-E1).** Branches at step 4: −1 → `Assicurati che questo valore sia maggiore o uguale a 0.`; empty is specified as `Questo campo è obbligatorio.` but the executed UI rendered `Campo obbligatorio.`; 0 accepted. The upper bound depends on the engine: 32767 on PostgreSQL, 2^63−1 on SQLite (Django `integer_field_range`) [O/S]. On error nothing is written.
 - **E2 — duplicate entitlement (TC-UC08-E2).** Branches at step 2: Add a second balance for E → a uniqueness error and an unchanged count [S; P exact text].
 
 **Postconditions:** the allowance changed (success) or is unchanged (error); W1 and the dashboards use the stored value.
