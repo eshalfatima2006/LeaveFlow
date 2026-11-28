@@ -1,6 +1,6 @@
 # Area 3 verification
 
-Member 3 owns the 20 remaining browser flows for UC-04, UC-07, UC-08, and UC-09 under the group’s confirmed split. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
+Member 3 owns the 10 browser flows for UC-04 and UC-09 (v0.2 allocation). UC-07 (Member 2) and UC-08 (Member 1) are automated by their owners; the notification profile and admin helpers below are shared infrastructure for them. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
 
 ## Local setup and browser evidence
 
@@ -19,7 +19,7 @@ docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compos
 
 Use a fresh Redis project for each full browser run. It prevents consecutive harness databases with independent primary-key sequences from sharing notification feeds. Keep operational logs and test evidence in a fresh directory. Playwright includes the JSON and HTML reports and the development database fingerprints.
 
-An isolated UC-07 run also lets you verify the whole group’s pending count with `docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compose.yml exec -T redis redis-cli XINFO GROUPS leaveflow:events`. The browser cases verify delivery and acknowledgement of the specific stream entries they create.
+When the UC-07 owner adds the flows, an isolated run also lets them verify the whole group’s pending count with `docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compose.yml exec -T redis redis-cli XINFO GROUPS leaveflow:events`. The browser cases verify delivery and acknowledgement of the specific stream entries they create.
 
 ## Accessibility and usability
 

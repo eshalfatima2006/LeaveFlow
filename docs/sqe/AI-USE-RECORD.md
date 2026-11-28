@@ -260,3 +260,11 @@ Students must review source safety/fixtures/assertions/evidence, retain prompts,
 Outputs include the browser tests and disposable-service profile, audit and performance runners, request-dialog accessibility repair, and an OTP release for the notification worker. Codex checked assertions against the application contracts and ran browser, accessibility, passive security, package audit, performance, recovery, and documentation verification. The notification image and request-dialog changes were driven by observed failures. The reports preserve failed measurements and distinguish measured outcomes from unresolved causes.
 
 Git and the authenticated GitHub CLI were verified as `ranahananshafique` before the branch and PR work. Member 3’s independent review and viva rerun remain to be recorded. [Area 3 verification results](testing/AREA3-RESULTS.md) · [Draft PR #20](https://github.com/eshalfatima2006/LeaveFlow/pull/20)
+
+# Member 3: UC-07 and UC-08 withdrawn from the Area 3 branch (28 November 2026)
+
+- **Date/tool:** 28 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 3's instruction, given on Member 2's computer and in a session that Member 2 had used earlier. AI-assisted editing; no human review is claimed.
+- **Changed:** deleted `uc07-receive-notifications.spec.ts` and `uc08-maintain-entitlement.spec.ts`; restored the v0.2 UC-07 (Member 2) and UC-08 (Member 1) rows, owner lines and `flows.json` entries word for word from the branch base `bd58815`; corrected the coverage to 20 of 30 (18 of 30 without the two baseline characterisations); rewrote the TEAM-OWNERSHIP, TEST-PLAN, AREA3-RESULTS, AREA3-VERIFICATION and evidence-README statements that claimed 20 Member 3 flows.
+- **Kept:** the notification test profile, fault middleware, admin helpers, screen audits, the worker Dockerfile fix (#19) and defect #24, all Area 3 infrastructure or findings; the raw evidence archive and `results.json`, unaltered as history; the 25 November AI-use entry above.
+- **Not changed:** application code and the remaining tests.
+- **Student review required:** Member 3 to confirm the wording; all three members to acknowledge the allocation.

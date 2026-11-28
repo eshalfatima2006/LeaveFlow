@@ -1,6 +1,6 @@
 # Area 3 raw verification evidence
 
-Download [raw-reports.zip](raw-reports.zip) for the Playwright HTML and JSON reports, the AxeBuilder and Lighthouse reports, the passive ZAP results, Python and npm dependency inventories and advisory outputs, k6 logs and native summaries, and Django recovery results. The [machine-readable summary](results.json) maps 30 unique mandatory flows to results and retains the original combined and isolated retest totals. The [interpretation and issue links](../../testing/AREA3-RESULTS.md) explain the open findings.
+Download [raw-reports.zip](raw-reports.zip) for the Playwright HTML and JSON reports, the AxeBuilder and Lighthouse reports, the passive ZAP results, Python and npm dependency inventories and advisory outputs, k6 logs and native summaries, and Django recovery results. The [machine-readable summary](results.json) maps 30 unique mandatory flows to results and retains the original combined and isolated retest totals. **Correction, 28 November 2026:** the UC-07 and UC-08 entries and archive folders record drafts later withdrawn from Member 3's scope; they are kept unaltered as history and are not counted. The archive is not modified, so its hash below still matches. The [interpretation and issue links](../../testing/AREA3-RESULTS.md) explain the open findings.
 
 | Archive path | Contents |
 |---|---|

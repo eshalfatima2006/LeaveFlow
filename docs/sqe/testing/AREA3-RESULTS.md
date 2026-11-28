@@ -1,36 +1,36 @@
 # Area 3 verification results
 
-Member 3 tested UC-04, UC-07, UC-08, and UC-09 under the group’s confirmed allocation. The tests use synthetic employees, disposable databases, loopback services, and the public application actions appropriate to each role. The evidence supports the Area 3 rubric and the local LeaveFlow demonstration. [Tracking issue #18](https://github.com/eshalfatima2006/LeaveFlow/issues/18) · [Area 3 PR #20](https://github.com/eshalfatima2006/LeaveFlow/pull/20)
+Member 3 tested UC-04 and UC-09, the two use cases allocated in v0.2. UC-07 (Member 2) and UC-08 (Member 1) were drafted on this branch and withdrawn on 28 November 2026 for their owners to automate; their earlier results are kept only in the raw evidence and are not counted here. The tests use synthetic employees, disposable databases, loopback services, and the public application actions appropriate to each role. The evidence supports the Area 3 rubric and the local LeaveFlow demonstration. [Tracking issue #18](https://github.com/eshalfatima2006/LeaveFlow/issues/18) · [Area 3 PR #20](https://github.com/eshalfatima2006/LeaveFlow/pull/20)
 
 ## Browser flows and usability
 
-The four new use cases exercise filtered leave history and session recovery, live and offline notifications, entitlement changes and form errors, and transfer of decision authority. Each mandatory flow has a stable ID and asserts its relevant persisted postcondition. The W1 usability task uses the keyboard to reach the leave type, dates, note, and submit button in order. It first verifies an explained date-order rejection and zero writes, then corrects the dates and confirms one pending row. The W2 usability task verifies that a manager sees the approval and that the same request and employee balance reflect the decision.
+The two use cases exercise filtered leave history and session recovery, and transfer of decision authority. Each mandatory flow has a stable ID and asserts its relevant persisted postcondition. The W1 usability task uses the keyboard to reach the leave type, dates, note, and submit button in order. It first verifies an explained date-order rejection and zero writes, then corrects the dates and confirms one pending row. The W2 usability task verifies that a manager sees the approval and that the same request and employee balance reflect the decision.
 
 | Browser cases | Passed |
 |---|---:|
-| UC-04, UC-08, and UC-09 | 15 / 15 |
-| UC-07, isolated Redis retest | 5 / 5 |
-| Member 3 assignment total | **20 / 20** |
+| UC-04 | 5 / 5 |
+| UC-09 | 5 / 5 |
+| Member 3 assignment total | **10 / 10** (TC-UC04-E2 and TC-UC09-A2 are baseline characterisations) |
 | Original UC-01 and UC-02 flows | 10 / 10 |
 
-The combined browser run reported 37 passes, four UC-07 failures, and one skipped overapproval objective outside the mandatory catalogue. Three UC-07 assertions had compared the global Redis pending count with zero. The fourth read the former fixture field while the readback helper was being updated. The isolated retest passed all five UC-07 cases and ended with zero group pending entries and seven entries read. Across the retained runs, all 30 unique mandatory flow IDs passed. The Django team regression passed 53 of 53 and the production frontend build passed. [Evidence index](../evidence/area3-2026-11-25/README.md)
+The combined browser run on 25 November passed all UC-04 and UC-09 cases and the original UC-01 and UC-02 flows. Its UC-07 failures and the separate UC-07 retest belong to the withdrawn drafts and are not counted. The Django team regression passed 53 of 53 and the production frontend build passed. [Evidence index](../evidence/area3-2026-11-25/README.md)
 
 ### Notification image defect
 
-The initial end-to-end run passed 17 of the 20 Area 3 cases. The live, new-request, and offline notification flows failed. Redis held 52 events and had no worker consumer group. The built worker image exited at startup when Mix tried to load dependencies through Hex, which was present only in the build stage.
+The defect was found while running the draft UC-07 flows in Member 3's isolated notification environment. The live, new-request, and offline notification flows failed. Redis held 52 events and had no worker consumer group. The built worker image exited at startup when Mix tried to load dependencies through Hex, which was present only in the build stage.
 
-The Dockerfile now assembles a self-contained OTP release. The rebuilt image started and created the consumer group with one consumer and zero pending entries. The end-to-end cases also verify recipients, persisted feeds, authorized live updates, and a controlled failure to publish after a committed approval. Add the isolated build-and-start smoke check to changes touching the notification packaging. Severity high, priority P1, risk PR-12. [Defect #19](https://github.com/eshalfatima2006/LeaveFlow/issues/19)
+The Dockerfile now assembles a self-contained OTP release. The rebuilt image started and created the consumer group with one consumer and zero pending entries. Add the isolated build-and-start smoke check to changes touching the notification packaging. Severity high, priority P1, risk PR-12. [Defect #19](https://github.com/eshalfatima2006/LeaveFlow/issues/19)
 
-The combined run also found five unrelated submission events pending with `invalid_recipients`. Django can produce an empty recipient list and the worker requires at least one recipient. The case assertions now verify only the matching stream entries, and the separate UC-07 run measures the whole group on a clean Redis instance. Decide the zero-recipient contract before changing the producer or consumer. Severity medium, priority P2, risk PR-12. [Defect #24](https://github.com/eshalfatima2006/LeaveFlow/issues/24)
+The combined run also found five unrelated submission events pending with `invalid_recipients`. Django can produce an empty recipient list and the worker requires at least one recipient. UC-07 tests should verify only the stream entries they create, or run on a clean Redis instance. Decide the zero-recipient contract before changing the producer or consumer. Severity medium, priority P2, risk PR-12. [Defect #24](https://github.com/eshalfatima2006/LeaveFlow/issues/24)
 
 ### Observed workflow limitations
 
 - **UC-04 loading feedback, medium severity, PR-08.** A failed requests read produces the same empty state as a successful response containing zero requests. The aggregated refresh rejects when one read fails, and the bootstrap handler clears authentication. The test records the misleading state, verifies unchanged rows, and proves the list recovers after sign-in. Preserve an authenticated session across a transient load failure and show a localized retryable error. [Defect #23](https://github.com/eshalfatima2006/LeaveFlow/issues/23)
-- **UC-08 reduced allowance, policy review under PR-01.** The admin form accepts a new allowance of two days for an employee who has already used three. The available balance becomes −1. The form validates the allowance field’s nonnegative range and the remaining balance is computed separately. The test characterizes the existing behavior. Agree on an administrative validation or warning policy before changing the entitlement rule.
+- **Handover to the UC-08 owner (Member 1), policy review under PR-01.** While drafting UC-08, Member 3 observed that the admin form accepts a new allowance of two days for an employee who has already used three, leaving an available balance of −1. This is not counted as Area 3 evidence; the UC-08 owner should verify it.
 
 ## Accessibility findings and repair
 
-Authenticated AxeBuilder scans and Lighthouse snapshots cover the request form, decision queue, employee records, notifications, and both admin forms. The report treats a rule surfaced by both tools on the same screen as one finding. The underlying raw reports retain the tool-specific nodes and results. [Lighthouse user-flow documentation](https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md)
+Authenticated AxeBuilder scans and Lighthouse snapshots cover the request form, decision queue, employee records, notifications, and both admin forms. The screen labels below name the use case each screen belongs to; screen audits are Area 3 usability work regardless of the use-case owner. The report treats a rule surfaced by both tools on the same screen as one finding. The underlying raw reports retain the tool-specific nodes and results. [Lighthouse user-flow documentation](https://github.com/GoogleChrome/lighthouse/blob/main/docs/user-flows.md)
 
 | Finding | Affected element and user impact | Disposition |
 |---|---|---|
@@ -98,4 +98,4 @@ The controlled W2 recovery test passed. It raises a dependency error after the d
 
 ## Release decision
 
-**Hold release.** EC-06 has complete browser flow evidence and a verified request-form improvement, with serious accessibility findings still open on other screens. EC-08 has the required observed access checks, passive evidence, and dependency inventories, with runtime advisory triage open. EC-09 has four measured repeats and a successful recovery test, with one latency miss. See the [Area 3 verification guide](AREA3-VERIFICATION.md) for reproducible commands.
+**Hold release.** EC-06 has browser flow evidence for UC-01, UC-02, UC-04 and UC-09 (20 of 30 flows; UC-07 and UC-08 not yet automated by their owners) and a verified request-form improvement, with serious accessibility findings still open on other screens. EC-08 has the required observed access checks, passive evidence, and dependency inventories, with runtime advisory triage open. EC-09 has four measured repeats and a successful recovery test, with one latency miss. See the [Area 3 verification guide](AREA3-VERIFICATION.md) for reproducible commands.
