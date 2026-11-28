@@ -65,7 +65,7 @@ def run_once(k6, output, label, vus):
             return {
                 "run": label, "vus": vus, "exit_code": result.returncode, "starting_rows": starting_rows,
                 "p95_ms": metrics.get("submit_latency", {}).get("p(95)"),
-                "requests_per_second": metrics.get("submit_latency", {}).get("count", 0) / 70 if metrics else None,
+                "requests_per_second": metrics.get("iterations", {}).get("rate"),
                 "unexpected_failure_percent": failure_rate * 100 if failure_rate is not None else None,
                 "successful_submissions": created,
                 "persisted_new_rows": len(rows) - starting_rows,
@@ -85,10 +85,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--k6", default="k6", help="Path to the k6 OSS executable")
     parser.add_argument("--evidence-dir", type=Path, required=True)
+    parser.add_argument("--single", nargs=2, metavar=("LABEL", "VUS"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     output = args.evidence_dir.resolve()
-    output.mkdir(parents=True, exist_ok=False)
     k6 = str(Path(args.k6).resolve()) if Path(args.k6).exists() else args.k6
+    if args.single:
+        # One run per process: Django keeps the first disposable database's settings for the life of a process.
+        label, vus = args.single
+        result = run_once(k6, output, label, int(vus))
+        (output / f"{label}-result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        return 0
+    output.mkdir(parents=True, exist_ok=False)
     os.environ.pop("SQE_ENABLE_NOTIFICATIONS", None)
     environment = {
         "started_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -105,7 +112,10 @@ def main():
     runs = []
     for vus in (1, 5):
         for repeat in (1, 2):
-            runs.append(run_once(k6, output, f"{vus}vu-run-{repeat}", vus))
+            label = f"{vus}vu-run-{repeat}"
+            subprocess.run([sys.executable, __file__, "--k6", k6, "--evidence-dir", str(output),
+                            "--single", label, str(vus)], cwd=ROOT, check=True)
+            runs.append(json.loads((output / f"{label}-result.json").read_text(encoding="utf-8")))
             (output / "results.json").write_text(json.dumps(runs, indent=2), encoding="utf-8")
     return int(any(
         run["exit_code"] or not run["rows_match_successes"] or not run["all_new_rows_pending"]
