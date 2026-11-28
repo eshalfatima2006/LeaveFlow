@@ -44,6 +44,8 @@ Each cell gives score and risk IDs initially placed there; rows likelihood, colu
 
 **Highest-priority product risks: PR-01 (25), then PR-02 (20).** The balance guard is absent where approvals change the derived total, while authorization failure could expose/change another user's records. Authorization guards are present, so PR-02 remains a failure hypothesis, not a breach allegation. EC-01/EC-02 explicitly block release on their agreed integrity/access assertions; WP-08/10/19/22 and M1 early investigations prioritize them. PR-03/PR-10 (both15) follow; their tie resolves by ID after equal score/impact/likelihood. JR-03 (20) is a separate scope/readiness blocker and cannot be buried by product ranking.
 
+**Area 3 defect links (29 Nov 2026):** PR-08 [#23](https://github.com/eshalfatima2006/LeaveFlow/issues/23); PR-09 [#21](https://github.com/eshalfatima2006/LeaveFlow/issues/21); PR-10 [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31); PR-12 [#19](https://github.com/eshalfatima2006/LeaveFlow/issues/19), [#24](https://github.com/eshalfatima2006/LeaveFlow/issues/24); JR-01/PR-03 [#22](https://github.com/eshalfatima2006/LeaveFlow/issues/22). Records: [DEFECT-RECORDS](../defects/DEFECT-RECORDS.md#area-3-defects-filed-by-member-3).
+
 ## Risk evidence, treatment and residual review
 
 All verification IDs below are **planned** objectives defined in [REQUIREMENTS-TRACEABILITY-MATRIX](REQUIREMENTS-TRACEABILITY-MATRIX.md), not implemented tests. All test/mitigation results remain NOT MEASURED. [ENTRY-EXIT-CRITERIA](ENTRY-EXIT-CRITERIA.md) defines release blockers. Default contingency is to preserve genuine evidence, keep unresolved outcomes explicit and avoid valuable-data mutations.
@@ -122,7 +124,7 @@ All verification IDs below are **planned** objectives defined in [REQUIREMENTS-T
 
 ### PR-10 — Failure/retry leaves partial or duplicate request/decision state
 
-- **Evidence / classification:** S/H: W1 create then event `backend/leave/views.py:59–61`; W2 atomic save `backend/leave/views.py:74–87`; event callback failure swallowed `backend/leave/events.py:56–63`. Different commit boundaries require different expectations; no injected failure executed.
+- **Evidence / classification:** S/H: W1 create then event `backend/leave/views.py:59–61`; W2 atomic save `backend/leave/views.py:74–87`; event callback failure swallowed `backend/leave/events.py:56–63`. Different commit boundaries require different expectations; no injected failure executed. *28 Nov 2026: REC-001 (W1, failure before the insert) and REC-002 (W2, failure before commit) executed and pass; a W1 failure after the insert keeps the row and blocks the retry ([#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31)).*
 - **Mitigation:** Inject controlled prewrite failure at create/save seam, re-read untouched state, restore/retry; separately test committed write with lost response or Redis publish failure.
 - **Planned verification:** REC-001/002 plus API-INT-001: exactly one original/final record after valid retry, audit/balance consistency, no failed-attempt event or doubled charge; EC-03.
 - **Contingency:** Suspend repeated retries if commit state unknown; read back by captured identity/scenario before retry, preserve failure logs; do not reset development DB.
