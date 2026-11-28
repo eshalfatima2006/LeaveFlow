@@ -445,3 +445,13 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Kept:** the notification test profile, fault middleware, admin helpers, screen audits, the worker Dockerfile fix (#19) and defect #24, all Area 3 infrastructure or findings; the raw evidence archive and `results.json`, unaltered as history; the 25 November AI-use entry above.
 - **Not changed:** application code and the remaining tests.
 - **Student review required:** Member 3 to confirm the wording; all three members to acknowledge the allocation.
+
+# Member 3: Area 3 completion work (28 November 2026)
+
+- **Date/tool:** 28 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 3's instruction, on Member 2's computer. AI-assisted implementation, execution and drafting; no human review is claimed.
+- **Merged** `origin/dev` (PRs #17 and #10); the only conflict, in this record, was resolved by keeping both sides.
+- **Added REC-001** (`tests/team/integration/test_submission_recovery.py`): failure before the insert writes and publishes nothing; the retry succeeds once. A one-off probe (not kept) found that a failure after the insert returns 500 but keeps the row, so the retry is refused as an overlap; recorded in AREA3-RESULTS as an open gap, no issue created.
+- **Ranked the accessibility findings** with proposed severities and risk links (pending shared triage).
+- **Added the EC-09 POST workload** (`run_performance_submit.py`, `submit-requests.js`) and ran it at `e60249d`: all four runs met both budgets (p95 15.23–34.26 ms, 0% unexpected failures, rows equal to successes). Two runner defects found in the first attempt were fixed in `e60249d` (one Django database per process; throughput metric); the failed attempt is not reported as a result.
+- **Checked:** pytest gate 385 passed and critical coverage 100%; mutmut 296/299 with no unresolved mutants; Django team suite 385/385 and upstream 9/9; development database unchanged. The browser suite was not rerun: the branch's locked browser packages are not installed on this machine.
+- **Student review required:** Member 3 to rerun and explain the new test and workload, raise the W1 after-insert issue if agreed, and confirm the proposed severities in triage.
