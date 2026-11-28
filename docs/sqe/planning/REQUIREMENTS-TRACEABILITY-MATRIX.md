@@ -168,7 +168,7 @@ Status as of 24 Nov 2026. Only executed evidence is reported here; everything el
 - **DT-004 — executed:** the nine feasible recipient rules, the decision branch (owner only) and refused calls (no event). The teamless row is a GAP-08 characterisation. Recipients are computed by the real `build_leave_event` from a real API call; Redis delivery is not exercised.
 - **DT-005 — executed:** all four rows with today−1/today/today+1, the no-request and earliest-start cases, and approval through W2, read from `GET /api/team/`.
 - **SEC-001:** executed (Area 3, 25 Nov 2026): the dedicated access suite `tests/team/browser/specs/tasks-and-access.spec.ts` passed four browser decisions, two allowed and two denied, each with a persisted-state check ([access matrix](../testing/AREA3-RESULTS.md#access-matrix)); the earlier UC-02 decisions TC-UC02-M/A2/E2 also remain.
-- **SEC-002/003, ACC-001/002, PERF-001, REC-001/002:** executed in Area 3 (25 and 28 November 2026); results, open findings and issue links in [AREA3-RESULTS](../testing/AREA3-RESULTS.md).
+- **SEC-002/003, ACC-001/002, PERF-001, REC-001/002:** executed in Area 3 (25 and 28 November 2026); results, open findings and issue links in [AREA3-RESULTS](../testing/AREA3-RESULTS.md); the W1 after-insert recovery gap is [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31).
 
 **Not started:** UT-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
 

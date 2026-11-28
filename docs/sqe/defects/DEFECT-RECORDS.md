@@ -57,3 +57,17 @@ Evidence: `docs/sqe/evidence/integration/completion-2026-11-25/` (01), `docs/sqe
 
 - Concurrent decisions on one request: one 200 and one 409, the winner's audit kept, charged once (API-INT-002.03/.04). Both deciders were observed waiting for the row lock, and both tests fail when `select_for_update` is removed in a throwaway copy.
 - Events are published only after commit, dropped on rollback, and a Redis failure does not undo a decision (`test_event_publication.py`, with a fake Redis client).
+
+## Area 3 defects (filed by Member 3)
+
+Filed on GitHub by Member 3 from the Area 3 runs; details, evidence and corrections are in [AREA3-RESULTS](../testing/AREA3-RESULTS.md). Severity and priority are the values proposed there and remain proposals until shared triage; where none was proposed the cell says so.
+
+| ID | Weakness | Severity / priority (proposed) | Risk | Found by | Status |
+|---|---|---|---|---|---|
+| DEF-A3-01 | Notification worker image exits before consuming Redis events | High / P1; fix in the Area 3 Dockerfile change | PR-12 | Draft UC-07 run, Redis group check | Fix merged (PR #20), issue open for verification, [#19](https://github.com/eshalfatima2006/LeaveFlow/issues/19) |
+| DEF-A3-02 | Dependencies flagged by pip-audit and npm audit | Not proposed; triage per ecosystem | PR-09 | Dependency audit | New, [#21](https://github.com/eshalfatima2006/LeaveFlow/issues/21) |
+| DEF-A3-03 | Five-user request-list p95 missed the 500 ms budget once (649.88 ms) | Not proposed; cause undetermined | JR-01, PR-03 | PERF-001 list workload | New, [#22](https://github.com/eshalfatima2006/LeaveFlow/issues/22) |
+| DEF-A3-04 | A failed request-list read shows the empty state and clears the session | Medium | PR-08 | TC-UC04-E2 (characterisation) | New, [#23](https://github.com/eshalfatima2006/LeaveFlow/issues/23) |
+| DEF-A3-05 | Zero-recipient notification events stay pending in the consumer group | Medium / P2 | PR-12 | Draft UC-07 run | New, [#24](https://github.com/eshalfatima2006/LeaveFlow/issues/24) |
+| DEF-A3-06 | A W1 failure after the insert returns 500 but keeps the request; the retry is refused | S3 / P2 | PR-10 | One-off probe beside REC-001 | New, [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31) |
+
