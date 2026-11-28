@@ -2,11 +2,11 @@
 
 Version0.1 — 22 November 2026. Preserve exactly the12 existing FR IDs and six BR IDs from [Phase1 requirements](../requirements/FUNCTIONAL-REQUIREMENTS.md) and [rules](../requirements/BUSINESS-RULES.md). **All IDs here are proposed test objectives/case families, not implemented scripts or executed results.** Parameterized objectives will be expanded into actual executable case IDs/manifests without overwriting these planning references. A planned row or empty test file never establishes tested coverage.
 
-> **v0.2 — 24 November 2026 (reconciliation).** Execution evidence now exists for A2.0 (foundation), A2.1 (API) and B1 (browser UC-01/UC-02); see [Execution status (v0.2)](#execution-status-v02). The use-case model follows the PROPOSED catalog in [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md). The canonical browser IDs are `TC-UCxx-{M,A1,A2,E1,E2}`. The v0.1 `E2E-UCxx-NN` rows are kept below as history with their disposition, and are not counted. The 12 FRs and six BRs are unchanged; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are PROPOSED and excluded from coverage until instructor decisions D-1/D-2.
+> **v0.2 — 24 November 2026 (reconciliation).** Execution evidence now exists for A2.0 (foundation), A2.1 (API) and B1 (browser UC-01/UC-02); see [Execution status (v0.2)](#execution-status-v02). The use-case model follows the PROPOSED catalog in [USE-CASE-SPECIFICATIONS.md](../requirements/USE-CASE-SPECIFICATIONS.md). The canonical browser IDs are `TC-UCxx-{M,A1,A2,E1,E2}`. The v0.1 `E2E-UCxx-NN` rows are kept below as history with their disposition, and are not counted. The 12 FRs and six BRs are unchanged; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are PROPOSED and excluded from coverage until instructor decisions D-1/D-2. *28 Nov 2026: D-1/D-2 decided in scope by the team; the three requirements are accepted ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).*
 
 ## Conventions, evidence and status
 
-**Area 3 execution, 25 November 2026 (corrected 28 November 2026).** Member 3 owns UC-04 and UC-09 (v0.2 allocation). Their 10 flows passed across the retained Playwright runs. UC-07 (Member 2) and UC-08 (Member 1) were drafted on the Area 3 branch and withdrawn on 28 November 2026 so that their owners automate them; their rows are restored to the v0.2 status. The original 10 UC-01 and UC-02 mandatory flows also passed. ACC-001/002, SEC-001/002/003, PERF-001 (list read, and the W1 submission workload added 28 November 2026), REC-001 (added 28 November 2026) and REC-002 have executed Area 3 evidence in the [results and defect links](../testing/AREA3-RESULTS.md). Conditions for D-1 and D-2 describe the separate instructor scope decision.
+**Area 3 execution, 25 November 2026 (corrected 28 November 2026).** Member 3 owns UC-04 and UC-09 (v0.2 allocation). Their 10 flows passed across the retained Playwright runs. UC-07 (Member 2) and UC-08 (Member 1) were drafted on the Area 3 branch and withdrawn on 28 November 2026 so that their owners automate them; their rows are restored to the v0.2 status. The original 10 UC-01 and UC-02 mandatory flows also passed. ACC-001/002, SEC-001/002/003, PERF-001 (list read, and the W1 submission workload added 28 November 2026), REC-001 (added 28 November 2026) and REC-002 have executed Area 3 evidence in the [results and defect links](../testing/AREA3-RESULTS.md). D-1 and D-2 were decided in scope by the team on 28 November 2026 ([scope decision](../requirements/USE-CASE-SPECIFICATIONS.md#status-and-approval)).
 
 UT=unit, API=HTTP, API-INT=integration, DT=decision table, ST=state, GEN=generator, E2E=browser flow, SEC=security, ACC=accessibility/task, PERF=load, REC=recovery, MUT=mutation, MCC=critical Boolean analysis, REG=regression. A catalog ID is defined once below, may be referenced by many requirements and can use several techniques. E2E-UCxx-01=main, -02/-03=alternatives, -04/-05=exceptions. These are30 planned flow slots, not a claim of30 passing tests; six accepted actor goals still require approval. *v0.2: E2E-UCxx-NN are superseded v0.1 IDs; canonical browser flow IDs are TC-UCxx-M/A1/A2/E1/E2, plus INC-01/02 (included use cases), OBJ-* (blocked objectives) and SUP-* (supplementary checks), defined in [Browser use-case flow catalog (v0.2)](#browser-use-case-flow-catalog-v02).*
 
@@ -14,7 +14,7 @@ Evidence for each eventual implemented ID: future `docs/sqe/evidence/<area>/<run
 
 ## Forward trace: FR → planned checks → future evidence
 
-| Exact FR | Business rules | Product risks | Test objective | Unit ID | API ID | Use cases (v0.2; † conditional on D-1/D-2) | Decision/state and other objective IDs |
+| Exact FR | Business rules | Product risks | Test objective | Unit ID | API ID | Use cases (v0.2; † formerly conditional on D-1/D-2, decided in scope 28 Nov 2026) | Decision/state and other objective IDs |
 |---|---|---|---|---|---|---|---|
 | FR-W1-01 | BR-04, BR-05, BR-06 | PR-02 | Authenticate, reject invalid tokens and bind caller ownership | UT-W1-001 | API-W1-001 | UC-01, UC-02, INC-01 | DT-003, SEC-001, SEC-002, SEC-003, MUT-001, REG-001 |
 | FR-W1-02 | BR-06 | PR-06, PR-07 | Validate declared payload fields and defaults | UT-W1-002 | API-W1-002 | UC-01 | GEN-001, SEC-003, ACC-001, MUT-001, REG-001 |
@@ -193,26 +193,26 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | TC-UC04-A2 | UC-04 (M3) | alternative | FR-W2-05, FR-W2-06 | BR-03, BR-05 | Passed (Area 3) | — |
 | TC-UC04-E1 | UC-04 (M3) | exception | FR-W1-01 | BR-04 | Passed (Area 3) | E2E-UC04-05 |
 | TC-UC04-E2 | UC-04 (M3) | exception | FR-W2-01 | BR-04 | Passed (baseline characterisation) | E2E-UC04-04 |
-| TC-UC07-M | UC-07 (M2) | main | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-A1 | UC-07 (M2) | alternative | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-A2 | UC-07 (M2) | alternative | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-E1 | UC-07 (M2) | exception | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC07-E2 | UC-07 (M2) | exception | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Blocked: D-2 + isolated environment | — |
-| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01 (PROPOSED), FR-W1-05 | BR-03 | Blocked: D-1 | — |
-| TC-UC09-M | UC-09 (M3) | main | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
-| TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
-| TC-UC09-A2 | UC-09 (M3) | alternative | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (baseline characterisation) | — |
-| TC-UC09-E1 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
-| TC-UC09-E2 | UC-09 (M3) | exception | FR-ADM-02 (PROPOSED), FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC07-M | UC-07 (M2) | main | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC07-A1 | UC-07 (M2) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC07-A2 | UC-07 (M2) | alternative | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC07-E1 | UC-07 (M2) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC07-E2 | UC-07 (M2) | exception | FR-NOTIF-01, FR-W1-06, FR-W2-05, FR-W2-06 | BR-04, BR-05 | Specified, not automated (owner Member 2) | — |
+| TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Specified, not automated (owner Member 1) | — |
+| TC-UC09-M | UC-09 (M3) | main | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-A2 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (baseline characterisation) | — |
+| TC-UC09-E1 | UC-09 (M3) | exception | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
+| TC-UC09-E2 | UC-09 (M3) | exception | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | INC-01 | Included (M3) | included | FR-W1-01 | BR-04 | Exercised inside every B1 test; dedicated test planned | E2E-UC03-05 |
-| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 (PROPOSED) | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`); conditional on D-1 | — |
+| INC-02 | Included (M1/M3) | included | FR-ADM-01/02 | BR-04 | Passed (Area 3, `tasks-and-access.spec.ts`) | — |
 | OBJ-UC02-01 | UC-02 (M2) | blocked objective | FR-W2-05 | BR-03 | Contract agreed 25 Nov 2026 (400, GAP-01); not written, baseline fails it (DEF-A2-01); still registered as fixme | — |
-| SUP-UC07-01 | UC-07 (M2) | supplementary | FR-NOTIF-01 (PROPOSED) | BR-05 | Blocked: D-2 | — |
-| SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02 (PROPOSED), FR-W2-02 | BR-04 | Blocked: D-1 | — |
+| SUP-UC07-01 | UC-07 (M2) | supplementary | FR-NOTIF-01 | BR-05 | Specified, not automated | — |
+| SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02, FR-W2-02 | BR-04 | Specified, not automated | — |
 
 Mandatory flow coverage: **20 of 30 executed and passed (66.7%)**: UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 pass as baseline characterisations of current behaviour; they are reported, and the coverage without them is 18 of 30 (60.0%). UC-07 and UC-08 (10 flows) are not yet automated by their owners. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
 

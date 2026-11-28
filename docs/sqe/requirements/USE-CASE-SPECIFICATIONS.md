@@ -1,17 +1,17 @@
-# Use-case specifications (v0.2, PROPOSED)
+# Use-case specifications (v0.2; scope decided 28 Nov 2026)
 
 Version 0.2 — 24 November 2026. Supersedes the Phase 1 candidate table in [WORKFLOW-TRACE.md](WORKFLOW-TRACE.md) (historical record retained there). Method: SE3002 Lecture 16 (use case = actor achieving a goal; main, alternative and exception flows; preconditions and postconditions become test checks; one test per flow; `<<include>>` for shared steps, `<<extend>>` for optional behaviour; coverage = flows tested ÷ flows specified).
 
 ## Status and approval
 
-- **This catalog is a PROPOSED baseline.** It has not been approved by the instructor.
-- **Approval dependencies:**
-  - **D-1:** whether the README-documented Django Admin screens count as MIS user interface. This decides UC-08 and UC-09.
-  - **D-2:** whether the notification services count as secondary actors in browser scope. This decides UC-07.
+- **Team scope decision, 28 November 2026.** The three members agreed that D-1 and D-2 are both **in scope**, on the basis of the project statement: the Django Admin screens are part of the delivered, README-documented MIS interface, and notifications are part of the W1/W2 outcome. UC-07, UC-08 and UC-09 are therefore required use cases, the six-use-case catalog below is the team's accepted baseline, and the reserve UC-06 is not needed. This is a team decision; no instructor approval is claimed.
+- **Decided questions (originally open):**
+  - **D-1:** whether the README-documented Django Admin screens count as MIS user interface. This decides UC-08 and UC-09. **Decided: in scope.**
+  - **D-2:** whether the notification services count as secondary actors in browser scope. This decides UC-07. **Decided: in scope.**
 - **Core workflows (unchanged):**
   - **W1:** an employee submits a leave request.
   - **W2:** a manager or administrator decides the **same persisted request** (same primary key).
-- **Requirements (unchanged):** the original FR-W1-01…06, FR-W2-01…06 and BR-01…06 keep their meaning. Supporting requirements FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are PROPOSED ([FUNCTIONAL-REQUIREMENTS.md](FUNCTIONAL-REQUIREMENTS.md#supporting-requirements-proposed)).
+- **Requirements (unchanged):** the original FR-W1-01…06, FR-W2-01…06 and BR-01…06 keep their meaning. Supporting requirements FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are accepted with the scope decision ([FUNCTIONAL-REQUIREMENTS.md](FUNCTIONAL-REQUIREMENTS.md#supporting-requirements-proposed)).
 
 **Evidence labels:**
 - **[O]** observed in an executed browser run;
@@ -31,9 +31,9 @@ Version 0.2 — 24 November 2026. Supersedes the Phase 1 candidate table in [WOR
 | UC-01 | Employee submits a leave request | Member 1 | W1 | 5 | 5 | 5 ([b1/run-1](../evidence/browser/b1/run-1/flow-coverage.md), [run-2](../evidence/browser/b1/run-2/flow-coverage.md), [committed-source re-run](../evidence/browser/b1-provenance-2026-11-24/flow-coverage.md)) | In scope |
 | UC-02 | Manager/admin decides a pending request (approve or reject) | Member 2 | W2 | 5 (+1 blocked objective) | 5 | 5 (same runs) | In scope |
 | UC-04 | Employee reviews own leave record and remaining entitlement | Member 3 | W1/W2 outcome (read-only) | 5 | 5 | 5 | In scope |
-| UC-07 | Recipient receives leave notifications | Member 2 | W1/W2 events | 5 | 0 | 0 | **Conditional on D-2** |
-| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 0 | 0 | **Conditional on D-1** |
-| UC-09 | Administrator changes an employee's approving team | Member 3 | Input to W2 authorization | 5 | 5 | 5 | **Conditional on D-1** |
+| UC-07 | Recipient receives leave notifications | Member 2 | W1/W2 events | 5 | 0 | 0 | In scope (D-2 decided) |
+| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 0 | 0 | In scope (D-1 decided) |
+| UC-09 | Administrator changes an employee's approving team | Member 3 | Input to W2 authorization | 5 | 5 | 5 | In scope (D-1 decided) |
 
 **Mandatory flow coverage:** 20 of 30 executed and passed (66.7%): UC-01, UC-02, UC-04 and UC-09. TC-UC04-E2 and TC-UC09-A2 are baseline characterisations; without them 18 of 30 (60.0%). Counting rules:
 - **The 30 mandatory flows** (6 × 5) are the only denominator.
@@ -67,7 +67,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 
 - **Main flow:** a staff user signs in at `/admin/` and gets a session.
 - **Exception:** a non-staff user is refused with Django's staff-account message [S; P].
-- **Tests:** passed in Area 3 (`tests/team/browser/specs/tasks-and-access.spec.ts`, 25 Nov 2026): a non-staff user is refused with no session, a staff user gets an HttpOnly, SameSite=Lax session. Reported separately, not counted in the 30 flows. Conditional on D-1.
+- **Tests:** passed in Area 3 (`tests/team/browser/specs/tasks-and-access.spec.ts`, 25 Nov 2026): a non-staff user is refused with no session, a staff user gets an HttpOnly, SameSite=Lax session. Reported separately, not counted in the 30 flows.
 
 ---
 
@@ -185,7 +185,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 
 ---
 
-## UC-07 — Receive leave notifications (CONDITIONAL on D-2)
+## UC-07 — Receive leave notifications
 
 | Field | Specification |
 |---|---|
@@ -194,7 +194,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 | Trigger | A W1 submission or W2 decision commits |
 | Preconditions | An **isolated notification environment** exists (see [TEST-PLAN.md](../planning/TEST-PLAN.md#isolated-notification-environment-uc-07)). The recipient is signed in. A decision event for k is produced by the triggering actor through the API |
 | Requirements / rules | FR-NOTIF-01 (PROPOSED), FR-W1-06, FR-W2-05, FR-W2-06; BR-04, BR-05 |
-| Owner / status | Member 2 (environment support Member 3) / specified, **not automated; blocked on D-2 and the environment** |
+| Owner / status | Member 2 (environment support Member 3) / specified, **not automated**; the isolated environment is available (`tests/team/browser/notifications.compose.yml`) |
 
 **Main flow (TC-UC07-M):**
 1. The triggering manager approves k.
@@ -225,7 +225,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 
 ---
 
-## UC-08 — Maintain employee leave entitlement (CONDITIONAL on D-1)
+## UC-08 — Maintain employee leave entitlement
 
 | Field | Specification |
 |---|---|
@@ -260,7 +260,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 
 ---
 
-## UC-09 — Change an employee's approving team (CONDITIONAL on D-1)
+## UC-09 — Change an employee's approving team
 
 | Field | Specification |
 |---|---|

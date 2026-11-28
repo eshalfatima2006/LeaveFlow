@@ -2,7 +2,7 @@
 
 Baseline: `bada9a03ecec53ef6945827230e3594d825da87a`; analysis 21 November 2026. **12 independently verifiable requirements, six per workflow.** These specify implemented baseline behavior unless explicitly labelled desired. References are repository-relative baseline line ranges; pinned links and acceptance oracles are in [TEST-BASIS.md](TEST-BASIS.md). BR definitions and input classes are in [BUSINESS-RULES.md](BUSINESS-RULES.md). Applicable test levels are plans, not completed tests.
 
-> **v0.2 (24 Nov 2026):** the 12 workflow requirements below are unchanged. Three **PROPOSED** supporting requirements for the conditional use cases UC-07, UC-08 and UC-09 are at the end ([Supporting requirements](#supporting-requirements-proposed)). They are not counted as accepted requirements until instructor decisions D-1/D-2 are recorded. Executed tests for the 12 FRs are mapped in [A21-EXECUTION-MAPPING.md](../testing/A21-EXECUTION-MAPPING.md) and the [RTM](../planning/REQUIREMENTS-TRACEABILITY-MATRIX.md).
+> **v0.2 (24 Nov 2026):** the 12 workflow requirements below are unchanged. Three supporting requirements for UC-07, UC-08 and UC-09 are at the end ([Supporting requirements](#supporting-requirements-proposed)). *28 Nov 2026: accepted with the team's scope decision on D-1/D-2.* Executed tests for the 12 FRs are mapped in [A21-EXECUTION-MAPPING.md](../testing/A21-EXECUTION-MAPPING.md) and the [RTM](../planning/REQUIREMENTS-TRACEABILITY-MATRIX.md).
 
 ## FR-W1-01 — Authenticate and bind ownership
 
@@ -126,7 +126,7 @@ Baseline: `bada9a03ecec53ef6945827230e3594d825da87a`; analysis 21 November 2026.
 
 ## Supporting requirements (PROPOSED)
 
-Status: **PROPOSED, not accepted.** These requirements support the conditional use cases UC-07, UC-08 and UC-09 ([USE-CASE-SPECIFICATIONS.md](USE-CASE-SPECIFICATIONS.md)). They describe **existing baseline behaviour**: no production feature is implied. They become accepted only after instructor decisions D-1 (Django Admin screens) and D-2 (notification services) are recorded. Until then they are not counted in the "12 FRs" total or in requirements-coverage metrics.
+Status: **ACCEPTED by the team, 28 Nov 2026** (D-1 and D-2 decided in scope; [scope decision](USE-CASE-SPECIFICATIONS.md#status-and-approval)). *Originally PROPOSED, not accepted.* These requirements support UC-07, UC-08 and UC-09 ([USE-CASE-SPECIFICATIONS.md](USE-CASE-SPECIFICATIONS.md)). They describe **existing baseline behaviour**: no production feature is implied. They were to become accepted once D-1 (Django Admin screens) and D-2 (notification services) were decided; both now are. The "12 FRs" total keeps its meaning for the core workflows; requirements-coverage metrics now include these three.
 
 ### FR-ADM-01 — Maintain employee leave entitlement (UC-08)
 
@@ -147,7 +147,7 @@ Status: **PROPOSED, not accepted.** These requirements support the conditional u
 - **Business rules / use cases:** BR-03, BR-04 / UC-08.
 - **Evidence:** `backend/leave/admin.py:14`; `backend/leave/models.py:29–43`; installed Django model/form validators.
 - **Testing approach:** browser use-case tests TC-UC08-M/A1/A2/E1/E2 with database readback; BVA −1/0/1 and the engine-dependent maximum (PostgreSQL profile needed for 32767/32768).
-- **Approval:** PROPOSED — depends on D-1.
+- **Approval:** ACCEPTED (D-1 decided in scope, 28 Nov 2026).
 
 ### FR-ADM-02 — Change an employee's approving team or role (UC-09)
 
@@ -169,7 +169,7 @@ Status: **PROPOSED, not accepted.** These requirements support the conditional u
 - **Evidence:** `backend/leave/admin.py:7–10`; `backend/leave/views.py:46–51,75–80`; Django `ModelAdmin.changeform_view`.
 - **Testing approach:** browser use-case tests TC-UC09-* plus SUP-UC09-01 (former approver receives 404) with API/database readback.
 - **Known limitation (not a requirement):** no audit trail of the change; notifications already produced keep their original recipients (TEST-BASIS GAP-11).
-- **Approval:** PROPOSED — depends on D-1.
+- **Approval:** ACCEPTED (D-1 decided in scope, 28 Nov 2026).
 
 ### FR-NOTIF-01 — Deliver leave notifications (UC-07)
 
@@ -193,4 +193,4 @@ Status: **PROPOSED, not accepted.** These requirements support the conditional u
 - **Evidence:** `backend/leave/events.py:18–63`; `notification_worker/lib/leave_flow_worker/{domain,store,worker}.ex`; `notifications/src/{app,store}.ts`; `frontend/src/NotificationCenter.vue:32–58`.
 - **Testing approach:** browser use-case tests TC-UC07-* in an isolated notification environment, with feed/stream readback; SUP-UC07-01 for dedup.
 - **Known limitation (not a requirement):** a failed publish is logged and never retried (`events.py:57–61`, TEST-BASIS GAP-14).
-- **Approval:** PROPOSED — depends on D-2.
+- **Approval:** ACCEPTED (D-2 decided in scope, 28 Nov 2026).

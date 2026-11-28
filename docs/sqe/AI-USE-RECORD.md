@@ -455,3 +455,11 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Added the EC-09 POST workload** (`run_performance_submit.py`, `submit-requests.js`) and ran it at `e60249d`: all four runs met both budgets (p95 15.23–34.26 ms, 0% unexpected failures, rows equal to successes). Two runner defects found in the first attempt were fixed in `e60249d` (one Django database per process; throughput metric); the failed attempt is not reported as a result.
 - **Checked:** pytest gate 385 passed and critical coverage 100%; mutmut 296/299 with no unresolved mutants; Django team suite 385/385 and upstream 9/9; development database unchanged. The browser suite was not rerun: the branch's locked browser packages are not installed on this machine.
 - **Student review required:** Member 3 to rerun and explain the new test and workload, raise the W1 after-insert issue if agreed, and confirm the proposed severities in triage.
+
+# Member 3: team scope decision on D-1 and D-2 recorded (28 November 2026)
+
+- **Date/tool:** 28 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 3's instruction, on Member 2's computer. AI-assisted editing; no human review is claimed.
+- **Decision recorded:** Member 3 reported that the three members agreed D-1 (Django Admin screens) and D-2 (notification services) are in scope on the basis of the project statement. No instructor approval is claimed.
+- **Changed:** the decision is recorded once in `USE-CASE-SPECIFICATIONS.md` (Status and approval) and the "conditional", "blocked: D-1/D-2" and "pending instructor" statuses in 16 documents and `flows.json` now point to it; FR-ADM-01, FR-ADM-02 and FR-NOTIF-01 are marked accepted; UC-07 and UC-08 rows read "specified, not automated" with their owners; superseded wording is kept where it is history.
+- **Not changed:** tests, application code, evidence, and the ownership acknowledgement still pending in TEAM-OWNERSHIP.
+- **Student review required:** all three members to confirm the wording of the decision.
