@@ -9,10 +9,10 @@ deliberately failing CI example.
 - Pull request: [PR #27](https://github.com/eshalfatima2006/LeaveFlow/pull/27)
 - Base branch: `dev`
 - Head branch: `evidence/blocked-quality-gate`
-- Failing commit: `b9fdcac260137974841e803d021a045d0f6c9201`
-- Workflow run: [CI run 46077587405](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46077587405)
+- Failing commit: `fe120b0dc9bec84f42b0dcaf26c8324ac1a54224`
+- Workflow run: [CI run 46202753050](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46202753050)
 - Failed check: `Area1 quality gate`
-- Merge-box evidence: [merge-box.png](merge-box.png)
+- Merge-box evidence: [merge-box.md](merge-box.md)
 
 The branch contains a deliberate inclusive-overlap regression: `start_date__lte`
 becomes `start_date__lt` in `LeaveRequest.clean`. A request touching an

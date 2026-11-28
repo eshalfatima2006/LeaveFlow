@@ -39,6 +39,6 @@ the final evidence:
 
 Record the PR URLs, commit SHAs, check summaries, and before/after result in
 the final report. PR #27 carries the revised inclusive-overlap regression. Its
-hosted [run 46077587405](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46077587405)
-failed `Area1 quality gate`; the merge-box screenshot is recorded in
-`blocked-pr.md` after the branch was updated with `dev`.
+hosted [run 46202753050](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46202753050)
+failed `Area1 quality gate`; the conflict-free blocked merge state is recorded
+in `merge-box.md` after the branch was updated with `dev`.
