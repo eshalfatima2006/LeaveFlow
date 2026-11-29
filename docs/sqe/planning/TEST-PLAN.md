@@ -21,7 +21,7 @@ Highest risks PR-01/PR-02 receive first fixtures, unit/API assertions, defect re
 | Database | SQLite local development recorded; settings.py:81–98 has optional PostgreSQL env switch | v0.2: disposable profiles in use — `sqe-memory-v1` (in-memory SQLite, A2.0/A2.1) and `sqe-browser-v1` (temporary-file SQLite, B1); the development database is never a target. PostgreSQL profile still required for row-lock and engine-dependent limits |
 | Browser | v0.2: **verified** Playwright 1.49.1 with Chromium 131.0.6778.33 (headless shell), en-GB, Europe/Rome, 1280×720 default viewport (B1; PR #1 BL-UI-04 used 1440×900) | Upgrade only with lock-file review; record versions per run |
 | Sonar/coverage/mutation/API/browser/a11y/security/k6 | Availability and versions NOT VERIFIED (v0.2: browser verified, see the Browser row; Django test runner verified in A2.0/A2.1; the others remain NOT VERIFIED) | Record version output or installed package metadata, configuration hash and commands; do not equate a tool named in prompt with configured infrastructure |
-| Notifications | Optional Redis + Elixir worker +TS gateway | See [Isolated notification environment (UC-07)](#isolated-notification-environment-uc-07); environment profile built by Member 3 (Area 3); UC-07 flows not yet automated by their owner |
+| Notifications | Optional Redis + Elixir worker + TS gateway | See [Isolated notification environment (UC-07)](#isolated-notification-environment-uc-07); profile built by Member 3 (Area 3); UC-07 flows are implemented and verified 5/5 by Member 1 |
 | CI | Existing source inspected; remote protection/configuration not verified | Record runner/tool versions, actual required checks and tested SHA when students configure gates |
 | Django Admin session (UC-08/UC-09; D-1 decided in scope) | Built in Area 3: admin sign-in and form helpers in `tests/team/browser/support/admin.ts`; INC-02 passed | Staff synthetic users in the disposable browser database; session login through `/admin/`; Italian admin messages (`LANGUAGE_CODE=it-it`) |
 
@@ -29,7 +29,7 @@ Future tool-version inventory should include `coverage --version`, `pytest --ver
 
 ## Isolated notification environment (UC-07)
 
-Status: **environment implemented by Member 3** (`tests/team/browser/notifications.compose.yml`, run steps in [AREA3-VERIFICATION](../testing/AREA3-VERIFICATION.md)); **UC-07 flows not yet automated by their owner (Member 1, reallocated 29 Nov 2026)**; D-2 decided in scope by the team on 28 Nov 2026. Hazards found on 24 Nov 2026:
+Status: **environment implemented by Member 3** (`tests/team/browser/notifications.compose.yml`, run steps in [AREA3-VERIFICATION](../testing/AREA3-VERIFICATION.md)); **UC-07 and UC-08 flows implemented and verified 5/5 each by Member 1**; D-2 decided in scope by the team on 28 Nov 2026. Hazards found on 24 Nov 2026:
 
 - **Seeding:** the backend image always runs `migrate && seed_demo` (`backend/Dockerfile:9`). `seed_demo` overwrites demo users and balances and deletes all leave requests.
 - **Persistent volumes:** `docker-compose.yml` declares named volumes `leaveflow_data` (PostgreSQL) and `leaveflow_redis`.

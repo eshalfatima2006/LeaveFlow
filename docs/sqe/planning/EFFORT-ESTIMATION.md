@@ -20,7 +20,7 @@ For each package: E=(O+4M+P)/6; standard deviation SD=(P−O)/6. O assumes compa
 | WP-12 | EP/BVA generator, API consumption and two-constraint demo | A2 | 6 | 10 | 18 | 10.67 | 2.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-11 |
 | WP-13 | Decision tables and feasible/infeasible row tests | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
 | WP-14 | State transitions, repeated decisions and duplicates | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
-| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | In progress: 20/30 mandatory flows passed (UC-01, UC-02, UC-04, UC-09); UC-07 and UC-08 to be automated by their owners (D-1/D-2 decided in scope, 28 Nov 2026) | WP-10, WP-11 |
+| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | 30/30 mandatory flows executed and passed; 27/30 without TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2 characterisations | WP-10, WP-11 |
 | WP-16 | Mutation tool, custom operators and survivor analysis | A1 | 6 | 11 | 20 | 11.67 | 2.33 | NOT MEASURED | NOT MEASURED | Not started | WP-08, WP-09 |
 | WP-17 | Strict PR CI gates and real blocked/fix PR evidence | A1 | 5 | 8 | 15 | 8.67 | 1.67 | NOT MEASURED | NOT MEASURED | Not started | WP-06, WP-12, WP-15, WP-16 |
 | WP-18 | Task/keyboard, Lighthouse/axe and before/after improvement | A3 | 5 | 8 | 14 | 8.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-15 |

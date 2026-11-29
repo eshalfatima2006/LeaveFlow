@@ -16,6 +16,11 @@ export async function openEntitlement(page: Page, employee: FixtureUser) {
   await expect(page.locator('#id_user')).toHaveValue(String(employee.id))
 }
 
+export async function openNewEntitlement(page: Page) {
+  await page.goto(`${BACKEND_URL}/admin/leave/leavebalance/add/`)
+  await expect(page.locator('#id_user')).toBeVisible()
+}
+
 export async function openEmployee(page: Page, employee: FixtureUser) {
   await page.goto(`${BACKEND_URL}/admin/leave/user/${employee.id}/change/`)
   await expect(page.locator('#id_username')).toHaveValue(employee.username)

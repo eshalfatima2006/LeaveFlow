@@ -10,7 +10,7 @@ Implemented and executed 23 November 2026 (Asia/Karachi). AI-assisted draft; stu
 |---|---|---|
 | **TC-UC09-E2** (refined) | *Employee record removed while the reassignment form is open.* Admin opens E's change form; the employee is deleted (second administrator / fixture); admin saves the new team. Expected: Django Admin redirects to the admin index with the warning `user con ID "<id>" non esiste. Probabilmente è stato cancellato?`; no user is recreated and no team is written. This is an exception inside the administrator's own reassignment journey (replaces the generic non-staff login, which moves to the included admin sign-in). | `django/contrib/admin/options.py` `_get_obj_does_not_exist_redirect` (1783–1794) and the POST branch (1831); Italian catalogue `contrib/admin/locale/it/.../django.po:251–253` |
 | **SUP-UC09-01** (kept) | Former approver's in-flight decision after reassignment → 404, k stays pending. Kept as a supplementary authorization/integration check of the reassignment postcondition (BR-04), **outside** the mandatory flow count. | `backend/leave/views.py:46–51,75–78` |
-| **OBS-UC08-01** (kept) | Leave-balance changelist rows are expected to read `LeaveBalance object (n)`, not the employee, so an administrator cannot identify whose entitlement to edit. **Predicted from source; requires browser verification** in the UC-08 probe. | `backend/leave/admin.py:14` (no ModelAdmin), `models.py:29–43` (no `__str__`) |
+| **OBS-UC08-01** (kept) | Leave-balance changelist rows read `LeaveBalance object (n)`, not the employee, so an administrator cannot identify whose entitlement to edit. **Observed in the UC-08 browser run on 29 November 2026.** | `backend/leave/admin.py:14` (no ModelAdmin), `models.py:29–43` (no `__str__`) |
 
 ## Coverage model
 
@@ -62,7 +62,7 @@ Evidence: [`docs/sqe/evidence/browser/b1/`](../evidence/browser/b1/) — `run-1/
 | [member2-review-2026-11-29/run-1](../evidence/browser/member2-review-2026-11-29/README.md) (owner rerun at `a6b631b`) | 10 / 10 (UC-01 ×5, UC-02 ×5) | OBJ-UC02-01 skipped (fixme) | 69.6 s | unchanged | 0 |
 | member2-review-2026-11-29/run-2 | 10 / 10 | OBJ-UC02-01 skipped (fixme) | 66.3 s | unchanged | 0 |
 
-**Mandatory flow coverage: 10 of 30 executed and passed (33.3%) in B1.** *Update 28 Nov 2026: Area 3 automated UC-04 and UC-09, giving 20 of 30 (18 of 30 without the baseline characterisations TC-UC04-E2 and TC-UC09-A2); see [AREA3-RESULTS](AREA3-RESULTS.md). UC-07 and UC-08 are registered but not yet automated by their owners.*
+**Mandatory flow coverage: 30 of 30 executed and passed (100%) in the completed member runs; 27 of 30 without the three characterisations TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2.** The earlier B1 result remains historical; see [AREA3-RESULTS](AREA3-RESULTS.md) and the Member 1 evidence.
 
 ## Runtime verification findings
 
