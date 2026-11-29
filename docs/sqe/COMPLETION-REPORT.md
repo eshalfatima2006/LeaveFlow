@@ -12,7 +12,7 @@ Final review of the SE3002 LeaveFlow testing project, 29 November 2026 (Asia/Kar
 | Member 2: Eshal Fatima (24i-3152) | `eshalfatima2006` | A2: API, functional, integration, generated tests, RTM | UC-01 Submit leave, UC-02 Decide request |
 | Member 3: Rana Hanan Shafique (24i-3169) | `ranahananshafique` | A3: browser harness, usability/accessibility, passive security, performance, recovery | UC-04 Review own record, UC-09 Change approving team |
 
-Course SE3002, section: _section to be added_. Package name: `Project_24i-3152_24i-3168_24i-3169_<section>`.
+Course SE3002, section BSE-5A. Package name: `Project_24i-3152_24i-3168_24i-3169_BSE-5A`.
 
 Allocation history: [TEAM-OWNERSHIP](planning/TEAM-OWNERSHIP.md). The early commits were made under one identity, so on 29 November the team moved UC-01 to Member 2 and UC-07 to Member 1; each member's two use cases are now the ones committed under their own identity. No history was rewritten.
 

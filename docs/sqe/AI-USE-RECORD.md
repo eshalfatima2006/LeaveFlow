@@ -503,4 +503,4 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Decisions adopted by the team at Member 2's instruction:** DR-001 critical module and the TCL7 API target; residual risk scores. No instructor approval is claimed.
 - **Not claimed:** actual effort hours (reported by the members); weekly metrics history (not kept); the SonarQube hotspot review (not in the evidence).
 - **Inputs from the members:** roll numbers and the approximate actual hours (Member 1 ~45, Member 2 ~44, Member 3 ~40) were supplied by Member 2 and entered as reported.
-- **Student review required:** add the section; all three members to check the report and rerun their own work before the viva.
+- **Student review required:** all three members to check the report and rerun their own work before the viva.

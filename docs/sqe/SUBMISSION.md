@@ -6,18 +6,17 @@ The final steps and checks for handing in the project, following the completion 
 
 1. **Release `dev` to `main`.** Open a pull request from `dev` to `main`, let the six required checks pass, get one approval and merge it with a merge commit. The package is built from `main`.
 2. **Close the finished work-item issues**, each owner by hand with a link to the PR that completed it: #5, #7 and #9 (Member 2, PR #10); #11 to #16 (Member 1, PR #17); #18 (Member 3, PR #20); #35 and #36 (Member 1, PR #37). Leave the open defects (#21, #23 to #26, #31, #38 to #40) open: they are the reasons for the Hold decision.
-3. **Add the section** in [section 1 of the completion report](COMPLETION-REPORT.md#1-team-and-areas) and in the file names below.
 
 ## 2. ZIP
 
-Name: `Project_24i-3152_24i-3168_24i-3169_<section>.zip`, with your section in place of `<section>`.
+Name: `Project_24i-3152_24i-3168_24i-3169_BSE-5A.zip`.
 
 Build it from a **fresh clone**, so the `.git` history is included and local files are not:
 
 ```bash
 git clone https://github.com/eshalfatima2006/LeaveFlow.git LeaveFlow
 cd LeaveFlow && git switch main && git log --oneline -1 && cd ..
-zip -r Project_24i-3152_24i-3168_24i-3169_<section>.zip LeaveFlow
+zip -r Project_24i-3152_24i-3168_24i-3169_BSE-5A.zip LeaveFlow
 ```
 
 A fresh clone contains the source, `.git`, the CI workflow, tests, scripts, evidence and documentation. It leaves out what must not be submitted: `node_modules/`, virtual environments, `backend/db.sqlite3`, local evidence runs and any untracked files such as `prompt.md`. Check the archive afterwards:
@@ -29,7 +28,7 @@ unzip -l Project_*.zip | grep -E "node_modules|db.sqlite3|\.venv|prompt.md" || e
 
 ## 3. PDF
 
-Name: `Project_24i-3152_24i-3168_24i-3169_<section>.pdf`. The roadmap requires these sections; each maps to a document in the repository.
+Name: `Project_24i-3152_24i-3168_24i-3169_BSE-5A.pdf`. The roadmap requires these sections; each maps to a document in the repository.
 
 | PDF section | Source |
 |---|---|
