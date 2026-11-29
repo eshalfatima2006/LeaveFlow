@@ -23,11 +23,11 @@ The plan asks for independent reproduction before a severity is final. Severitie
 
 | ID | Weakness | Decision | Rationale |
 |---|---|---|---|
-| DEF-A2-03 and DEF-A2-04 | Login and W2 return 500 for a non-object JSON body | **S3 / P2**, file as **one** issue | Same root cause (`request.data.get` on a non-object) in two views |
-| DEF-A2-05 | W1 returns 500 for `end_date` 9999-12-31 | **S3 / P3**, file | Recoverable error with nothing written; low exposure |
-| DEF-A2-06 | A teamless manager is notified of a request they cannot see | **S3 / P3**, file | Wrong recipient set for an edge configuration (GAP-08) |
+| DEF-A2-03 and DEF-A2-04 | Login and W2 return 500 for a non-object JSON body | **S3 / P2**, filed as **one** issue: [#38](https://github.com/eshalfatima2006/LeaveFlow/issues/38) | Same root cause (`request.data.get` on a non-object) in two views |
+| DEF-A2-05 | W1 returns 500 for `end_date` 9999-12-31 | **S3 / P3**, filed: [#39](https://github.com/eshalfatima2006/LeaveFlow/issues/39) | Recoverable error with nothing written; low exposure |
+| DEF-A2-06 | A teamless manager is notified of a request they cannot see | **S3 / P3**, filed: [#40](https://github.com/eshalfatima2006/LeaveFlow/issues/40) | Wrong recipient set for an edge configuration (GAP-08) |
 
-The issues are filed manually by the team.
+Filed manually by the team on 29 November 2026.
 
 ## Effect on release
 
