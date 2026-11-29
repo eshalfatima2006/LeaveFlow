@@ -8,7 +8,7 @@ import { attachJson, createScenario, expect, readBalance, readRequests, signIn, 
 
 const ADMIN_ERRORS = {
   negative: 'Assicurati che questo valore sia maggiore o uguale a 0.',
-  empty: 'Questo campo è obbligatorio.',
+  empty: 'Campo obbligatorio.',
 }
 
 async function token(user: FixtureUser) {

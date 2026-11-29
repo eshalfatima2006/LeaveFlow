@@ -32,10 +32,10 @@ Version 0.2 — 24 November 2026. Supersedes the Phase 1 candidate table in [WOR
 | UC-02 | Manager/admin decides a pending request (approve or reject) | Member 2 | W2 | 5 (+1 blocked objective) | 5 | 5 (same runs) | In scope |
 | UC-04 | Employee reviews own leave record and remaining entitlement | Member 3 | W1/W2 outcome (read-only) | 5 | 5 | 5 | In scope |
 | UC-07 | Recipient receives leave notifications | Member 1 | W1/W2 events | 5 | 5 | 5 ([member1 evidence](../evidence/browser/member1-uc07-uc08-2026-11-29/uc07/flow-coverage.md)) | In scope (D-2 decided) |
-| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 5 | 4 passed, 1 failed ([member1 evidence](../evidence/browser/member1-uc07-uc08-2026-11-29/uc08/flow-coverage.md)) | In scope (D-1 decided) |
+| UC-08 | Administrator maintains employee leave entitlement | Member 1 | Input to W1 balance rule | 5 | 5 | 5 passed ([member1 evidence](../evidence/browser/member1-uc07-uc08-2026-11-29/uc08/flow-coverage.md)) | In scope (D-1 decided) |
 | UC-09 | Administrator changes an employee's approving team | Member 3 | Input to W2 authorization | 5 | 5 | 5 | In scope (D-1 decided) |
 
-**Mandatory flow coverage:** 29 of 30 executed and passed (96.7%): UC-01, UC-02, UC-04, UC-07, UC-08 and UC-09, with TC-UC08-E1 currently failing its exact-message assertion. Without the two baseline characterisations TC-UC04-E2 and TC-UC09-A2, 27 of 28 executed mandatory flows pass (96.4%). Counting rules:
+**Mandatory flow coverage:** 30 of 30 executed and passed (100%): UC-01, UC-02, UC-04, UC-07, UC-08 and UC-09. Without the three characterisations TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2, 27 of 30 executed mandatory flows pass (90%). Counting rules:
 - **The 30 mandatory flows** (6 × 5) are the only denominator.
 - **OBJ-UC02-01** is a blocked regression objective. The approval-time error contract was agreed on 25 Nov 2026 (GAP-01). It joins the denominator (making 31) only if it is also specified as a UC-02 exception, which is not done.
 - **Included use cases** (INC-01, INC-02) are tested once and reported separately (Lecture 16 p16).
@@ -249,7 +249,7 @@ The machine-readable registry is [`tests/team/browser/flows.json`](../../../test
 - **A2 — reduce below approved use (TC-UC08-A2, characterisation).** Branches at step 3: allowance 2 with 3 approved days is saved without warning, and available becomes −1 [S]. The desired policy is undecided (GAP-05, BR-03).
 
 **Exception flows:**
-- **E1 — invalid entitlement value (TC-UC08-E1).** Branches at step 4: −1 → `Assicurati che questo valore sia maggiore o uguale a 0.`; empty is specified as `Questo campo è obbligatorio.` but the executed UI rendered `Campo obbligatorio.`; 0 accepted. The upper bound depends on the engine: 32767 on PostgreSQL, 2^63−1 on SQLite (Django `integer_field_range`) [O/S]. On error nothing is written.
+- **E1 — invalid entitlement value (TC-UC08-E1).** Branches at step 4: −1 → `Assicurati che questo valore sia maggiore o uguale a 0.`; empty → `Campo obbligatorio.`; 0 accepted. The upper bound depends on the engine: 32767 on PostgreSQL, 2^63−1 on SQLite (Django `integer_field_range`) [O]. The message was corrected on 29 November 2026 because the source-derived wording differed from Django 6.0.7's runtime Italian catalogue. On error nothing is written.
 - **E2 — duplicate entitlement (TC-UC08-E2).** Branches at step 2: Add a second balance for E → a uniqueness error and an unchanged count [S; P exact text].
 
 **Postconditions:** the allowance changed (success) or is unchanged (error); W1 and the dashboards use the stored value.

@@ -56,7 +56,7 @@
     {"id": "INC-02", "title": "Administrator signs in to Django Admin (staff allowed, non-staff refused)", "owner": "Member 1 / Member 3", "legacy_ids": [], "status": "Passed in Area 3 (tasks-and-access.spec.ts, 25 Nov 2026)"}
   ],
   "observations": [
-    {"id": "OBS-UC08-01", "uc": "UC-08", "title": "Leave-balance changelist identifies rows only as 'LeaveBalance object (n)', not by employee", "status": "Predicted from source (no __str__, no list_display); requires browser verification"},
+    {"id": "OBS-UC08-01", "uc": "UC-08", "title": "Leave-balance changelist identifies rows only as 'LeaveBalance object (n)', not by employee", "status": "Observed in the UC-08 browser run on 2026-11-29; rows displayed as 'LeaveBalance object (n)' without employee identification"},
     {"id": "OBS-UC02-01", "uc": "UC-02", "title": "Failed decisions (409/403) show no message; row stays Pending with actions until reload", "status": "Observed in browser on 2026-11-23 (console logs the unhandled error)"},
     {"id": "OBS-UC01-01", "uc": "UC-01", "title": "Closing the request form without submitting keeps the abandoned values; reopening shows them again", "status": "Observed in browser on 2026-11-23 (recorded in runs b1/run-1 and run-2; added to the registry after those runs' coverage reports were generated)"}
   ]

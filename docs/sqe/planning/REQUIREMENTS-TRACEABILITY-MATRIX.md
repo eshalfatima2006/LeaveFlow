@@ -214,7 +214,7 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | SUP-UC07-01 | UC-07 (M1) | supplementary | FR-NOTIF-01 | BR-05 | Passed (member 1 evidence; `uc07-receive-notifications.spec.ts`) | — |
 | SUP-UC09-01 | UC-09 (M3) | supplementary | FR-ADM-02, FR-W2-02 | BR-04 | Specified, not automated | — |
 
-Mandatory flow coverage: **29 of 30 executed and passed (96.7%)**. UC-07 is 5/5 passed; UC-08 is 4/5 passed because TC-UC08-E1 records the exact Italian validation-message mismatch above. The supplementary SUP-UC07-01 passed but is outside the 30-flow denominator. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
+Mandatory flow coverage: **30 of 30 executed and passed (100%)**. UC-07 is 5/5 passed and UC-08 is 5/5 passed. Without the three characterisations TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2, **27 of 30** mandatory flows pass (90%). The supplementary SUP-UC07-01 passed but is outside the 30-flow denominator. If OBJ-UC02-01 is approved as a UC-02 exception, the denominator becomes 31.
 
 ## Rule coverage cross-check (planned only)
 
