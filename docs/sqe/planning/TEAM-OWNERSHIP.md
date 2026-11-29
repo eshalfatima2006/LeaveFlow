@@ -10,9 +10,9 @@ Version0.1, 22 November 2026; **allocation NOT CONFIRMED**. Three members are re
 
 | Area / proposed member | Accountable outputs | Cross-review | Agreement |
 |---|---|---|---|
-| A1 / Member1, identity PENDING | SonarQube metrics, manual CFG/complexity comparison, unit/statement/branch coverage, MCC/MC/DC, mutation operators/survivors, strict PR CI gates | A2 reviews rule/coverage assertions; A3 reviews CI evidence | PROPOSED |
-| A2 / Member2, identity PENDING | Accurate OpenAPI, API EP/BVA/decision/state/integration tests, generator and two-constraint regeneration; returned-ID persistence readback | A1 reviews generator/rule combinations; A3 reviews HTTP/oracle evidence | PROPOSED |
-| A3 / Member3, identity PENDING | Playwright architecture/use cases, task/keyboard/accessibility, local passive security/dependency audit, k6 and recovery | A2 reviews persistence/load datasets; A1 reviews failure/transaction controls | PROPOSED |
+| A1 / Member 1, Muhammad Bilal (`Bilalmughal-07`) | SonarQube metrics, manual CFG/complexity comparison, unit/statement/branch coverage, MCC/MC/DC, mutation operators/survivors, strict PR CI gates | A2 reviews rule/coverage assertions; A3 reviews CI evidence | Agreed (29 Nov 2026) |
+| A2 / Member 2, Eshal Fatima (`eshalfatima2006`) | Accurate OpenAPI, API EP/BVA/decision/state/integration tests, generator and two-constraint regeneration; returned-ID persistence readback | A1 reviews generator/rule combinations; A3 reviews HTTP/oracle evidence | Agreed (29 Nov 2026) |
+| A3 / Member 3, Rana Hanan Shafique (`ranahananshafique`) | Playwright architecture/use cases, task/keyboard/accessibility, local passive security/dependency audit, k6 and recovery | A2 reviews persistence/load datasets; A1 reviews failure/transaction controls | Agreed (29 Nov 2026) |
 
 > **v0.1 allocation — superseded on 24 Nov 2026 (kept as record):** A3 coordinates browser infrastructure, **not all six UCs alone**. Proposed distribution preserving Phase1 candidates: Member1 UC-01/UC-04, Member2 UC-02/UC-05, Member3 UC-03/UC-06. UC-04–06 distinctness is unapproved; even UC-02/03 separation needs review under actor-goal interpretation. Allocation is conditional on six accepted goals and each member writing/automating two with main+≥2 alternatives+≥2 exceptions. Reallocate after scope/skill/capacity discussion without relabelling variations as new goals. Each author must explain their implementation and assertions in the viva; cross-area learning is mandatory.
 

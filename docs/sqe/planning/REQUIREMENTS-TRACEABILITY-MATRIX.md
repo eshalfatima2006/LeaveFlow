@@ -170,7 +170,7 @@ Status as of 24 Nov 2026. Only executed evidence is reported here; everything el
 - **SEC-001:** executed (Area 3, 25 Nov 2026): the dedicated access suite `tests/team/browser/specs/tasks-and-access.spec.ts` passed four browser decisions, two allowed and two denied, each with a persisted-state check ([access matrix](../testing/AREA3-RESULTS.md#access-matrix)); the earlier UC-02 decisions TC-UC02-M/A2/E2 also remain.
 - **SEC-002/003, ACC-001/002, PERF-001, REC-001/002:** executed in Area 3 (25 and 28 November 2026); results, open findings and issue links in [AREA3-RESULTS](../testing/AREA3-RESULTS.md); the W1 after-insert recovery gap is [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31).
 
-**Not started:** UT-*, UT-EVT-001, MUT-001, MCC-001 and REG-001. DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
+**Executed by 29 Nov 2026 (previously listed as not started):** UT-* (`tests/team/unit/`), UT-EVT-001 (`tests/team/unit/test_events.py`), MUT-001 (mutmut, 296/299 = 99.00%, [evidence](../evidence/area1/mutation/README.md)), MCC-001 ([MCC and MC/DC](../evidence/area1/mcc-mcdc/README.md)) and REG-001 (the required `Area1 quality gate` runs the full suite on every PR). Earlier note: DT-001's W2 half is implemented (27 Nov 2026); its R3 regression fails until DEF-A2-01 is fixed. *(MCC-001: feasibility evidence only — `docs/sqe/evidence/whitebox/critical-module-2026-11-24/`; no team white-box test exists yet.)*
 
 ## Browser use-case flow catalog (v0.2)
 

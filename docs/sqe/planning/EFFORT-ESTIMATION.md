@@ -6,35 +6,35 @@ For each package: E=(O+4M+P)/6; standard deviation SD=(P−O)/6. O assumes compa
 
 | Work package | Description | Proposed owner | O h | M h | P h | E h | SD h | Actual h | Variance h | Status | Dependencies |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| WP-01 | Scope/requirements and policy review | Shared | 4 | 6 | 10 | 6.33 | 1.00 | NOT MEASURED | NOT MEASURED | Draft review pending | None |
-| WP-02 | Strategy/test-plan/criteria and ownership review | Shared | 3 | 5 | 8 | 5.17 | 0.83 | NOT MEASURED | NOT MEASURED | Draft review pending | WP-01 |
-| WP-03 | Risk register, matrix and prioritization | Shared | 2 | 4 | 7 | 4.17 | 0.83 | NOT MEASURED | NOT MEASURED | Draft review pending | WP-01 |
-| WP-04 | Forward/backward RTM and case catalog | A2 | 2 | 4 | 7 | 4.17 | 0.83 | NOT MEASURED | NOT MEASURED | v0.2 reconciliation drafted (24 Nov); review pending | WP-01, WP-03 |
-| WP-05 | Isolated environments, fixed fixtures and reset proof | A2 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Partly done: A2.0/B1 disposable profiles, PR #1 reproduction; PostgreSQL profile and reset proof outstanding | WP-02 |
-| WP-06 | Sonar deployment, scan and metric interpretation | A1 | 3 | 5 | 10 | 5.50 | 1.17 | NOT MEASURED | NOT MEASURED | Not started | WP-05 |
-| WP-07 | Manual CFG/cyclomatic comparison | A1 | 2 | 3 | 5 | 3.17 | 0.50 | NOT MEASURED | NOT MEASURED | Not started | WP-06 |
-| WP-08 | Team unit/white-box tests, full coverage and assertions | A1 | 8 | 14 | 24 | 14.67 | 2.67 | NOT MEASURED | NOT MEASURED | Not started | WP-05 |
-| WP-09 | Complete critical-module MCC and derived MC/DC | A1 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Not started | WP-07, WP-08 |
-| WP-10 | API tests and cross-workflow integration | A2 | 8 | 14 | 24 | 14.67 | 2.67 | NOT MEASURED | NOT MEASURED | Partly done: A2.1 API 40/40 passed; integration API-INT-001/002 not started | WP-05, WP-11 |
-| WP-11 | Accurate OpenAPI and rule-manifest repair | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-01 |
-| WP-12 | EP/BVA generator, API consumption and two-constraint demo | A2 | 6 | 10 | 18 | 10.67 | 2.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-11 |
-| WP-13 | Decision tables and feasible/infeasible row tests | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
-| WP-14 | State transitions, repeated decisions and duplicates | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-10 |
-| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | 30/30 mandatory flows executed and passed; 27/30 without TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2 characterisations | WP-10, WP-11 |
-| WP-16 | Mutation tool, custom operators and survivor analysis | A1 | 6 | 11 | 20 | 11.67 | 2.33 | NOT MEASURED | NOT MEASURED | Not started | WP-08, WP-09 |
-| WP-17 | Strict PR CI gates and real blocked/fix PR evidence | A1 | 5 | 8 | 15 | 8.67 | 1.67 | NOT MEASURED | NOT MEASURED | Not started | WP-06, WP-12, WP-15, WP-16 |
-| WP-18 | Task/keyboard, Lighthouse/axe and before/after improvement | A3 | 5 | 8 | 14 | 8.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-15 |
-| WP-19 | Role security, ZAP passive and dependency audit | A3 | 5 | 9 | 16 | 9.50 | 1.83 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-15 |
-| WP-20 | k6 fixture protocol and four steady-state runs | A3 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Not started | WP-05, WP-10 |
-| WP-21 | Controlled write failure/restoration/retry and readback | A3 | 4 | 7 | 13 | 7.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-10, WP-14 |
-| WP-22 | Genuine defect reporting, triage, fixes/retests and regression | Shared | 3 | 6 | 12 | 6.50 | 1.50 | NOT MEASURED | NOT MEASURED | Not started | WP-08, WP-10 |
-| WP-23 | Two verified major-defect RCAs, fishbones and Pareto | Shared | 4 | 7 | 14 | 7.67 | 1.67 | NOT MEASURED | NOT MEASURED | Unblocked 27 Nov 2026: both major defects independently verified (#25, #26) | WP-22 |
-| WP-24 | Session actual-effort logs and weekly GQM/control reports | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not measured | WP-02, WP-03 |
-| WP-25 | Completion, residual risk and release/hold report | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Not started | WP-17, WP-18, WP-19, WP-20, WP-21, WP-23, WP-24 |
-| WP-26 | Final PDF/ZIP, source/evidence/link checks | Shared | 3 | 5 | 8 | 5.17 | 0.83 | NOT MEASURED | NOT MEASURED | Not started | WP-25 |
-| WP-27 | Individual viva reruns and live-rule/spec rehearsal | Shared | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Not started | WP-26 |
+| WP-01 | Scope/requirements and policy review | Shared | 4 | 6 | 10 | 6.33 | 1.00 | NOT MEASURED | NOT MEASURED | Done: scope and requirements docs (PR #2) | None |
+| WP-02 | Strategy/test-plan/criteria and ownership review | Shared | 3 | 5 | 8 | 5.17 | 0.83 | NOT MEASURED | NOT MEASURED | Done: strategy, plan, criteria, ownership (PR #2) | WP-01 |
+| WP-03 | Risk register, matrix and prioritization | Shared | 2 | 4 | 7 | 4.17 | 0.83 | NOT MEASURED | NOT MEASURED | Done: risk register; residual review 29 Nov | WP-01 |
+| WP-04 | Forward/backward RTM and case catalog | A2 | 2 | 4 | 7 | 4.17 | 0.83 | NOT MEASURED | NOT MEASURED | Done: RTM maintained to 30/30 | WP-01, WP-03 |
+| WP-05 | Isolated environments, fixed fixtures and reset proof | A2 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Done: disposable SQLite, browser and PostgreSQL profiles | WP-02 |
+| WP-06 | Sonar deployment, scan and metric interpretation | A1 | 3 | 5 | 10 | 5.50 | 1.17 | NOT MEASURED | NOT MEASURED | Done: SonarQube scan and gate (PR #17) | WP-05 |
+| WP-07 | Manual CFG/cyclomatic comparison | A1 | 2 | 3 | 5 | 3.17 | 0.50 | NOT MEASURED | NOT MEASURED | Done: CFG/radon vs Sonar (PR #17) | WP-06 |
+| WP-08 | Team unit/white-box tests, full coverage and assertions | A1 | 8 | 14 | 24 | 14.67 | 2.67 | NOT MEASURED | NOT MEASURED | Done: critical modules 100% statement and branch (PR #17) | WP-05 |
+| WP-09 | Complete critical-module MCC and derived MC/DC | A1 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Done: MCC and MC/DC (PR #17) | WP-07, WP-08 |
+| WP-10 | API tests and cross-workflow integration | A2 | 8 | 14 | 24 | 14.67 | 2.67 | NOT MEASURED | NOT MEASURED | Done: API and W1→W2 integration (PR #10) | WP-05, WP-11 |
+| WP-11 | Accurate OpenAPI and rule-manifest repair | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Done: OpenAPI spec verified (PR #10) | WP-01 |
+| WP-12 | EP/BVA generator, API consumption and two-constraint demo | A2 | 6 | 10 | 18 | 10.67 | 2.00 | NOT MEASURED | NOT MEASURED | Done: 127 generated tests, three constraint changes (PR #10) | WP-10, WP-11 |
+| WP-13 | Decision tables and feasible/infeasible row tests | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Done: DT-001 to DT-005 | WP-10 |
+| WP-14 | State transitions, repeated decisions and duplicates | A2 | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Done: state transitions and concurrency | WP-10 |
+| WP-15 | Six accepted UCs and all Playwright flows | A3 (all implement two UCs) | 12 | 20 | 34 | 21.00 | 3.67 | NOT MEASURED | NOT MEASURED | Done: 30/30 flows (PRs #20, #30, #37) | WP-10, WP-11 |
+| WP-16 | Mutation tool, custom operators and survivor analysis | A1 | 6 | 11 | 20 | 11.67 | 2.33 | NOT MEASURED | NOT MEASURED | Done: 296/299, two custom operators, survivors analysed | WP-08, WP-09 |
+| WP-17 | Strict PR CI gates and real blocked/fix PR evidence | A1 | 5 | 8 | 15 | 8.67 | 1.67 | NOT MEASURED | NOT MEASURED | Done: blocked PR #27, fixed PR #17 | WP-06, WP-12, WP-15, WP-16 |
+| WP-18 | Task/keyboard, Lighthouse/axe and before/after improvement | A3 | 5 | 8 | 14 | 8.50 | 1.50 | NOT MEASURED | NOT MEASURED | Done: task tests, Lighthouse/axe, request-form repair (PR #20) | WP-15 |
+| WP-19 | Role security, ZAP passive and dependency audit | A3 | 5 | 9 | 16 | 9.50 | 1.83 | NOT MEASURED | NOT MEASURED | Done: access matrix, passive ZAP, dependency audit (PR #20) | WP-10, WP-15 |
+| WP-20 | k6 fixture protocol and four steady-state runs | A3 | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | Done: list and POST workloads (PR #20) | WP-05, WP-10 |
+| WP-21 | Controlled write failure/restoration/retry and readback | A3 | 4 | 7 | 13 | 7.50 | 1.50 | NOT MEASURED | NOT MEASURED | Done: REC-001 and REC-002 | WP-10, WP-14 |
+| WP-22 | Genuine defect reporting, triage, fixes/retests and regression | Shared | 3 | 6 | 12 | 6.50 | 1.50 | NOT MEASURED | NOT MEASURED | Done: 11 issues triaged and reproduced; fixes outside scope (PR #34) | WP-08, WP-10 |
+| WP-23 | Two verified major-defect RCAs, fishbones and Pareto | Shared | 4 | 7 | 14 | 7.67 | 1.67 | NOT MEASURED | NOT MEASURED | Done: two RCAs with 5 Whys, fishbone, Pareto | WP-22 |
+| WP-24 | Session actual-effort logs and weekly GQM/control reports | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Partly done: end-of-project snapshot only; weekly reports not kept | WP-02, WP-03 |
+| WP-25 | Completion, residual risk and release/hold report | Shared | 3 | 5 | 9 | 5.33 | 1.00 | NOT MEASURED | NOT MEASURED | Done: completion report | WP-17, WP-18, WP-19, WP-20, WP-21, WP-23, WP-24 |
+| WP-26 | Final PDF/ZIP, source/evidence/link checks | Shared | 3 | 5 | 8 | 5.17 | 0.83 | NOT MEASURED | NOT MEASURED | At submission: PDF and ZIP ([SUBMISSION](../SUBMISSION.md)) | WP-25 |
+| WP-27 | Individual viva reruns and live-rule/spec rehearsal | Shared | 4 | 7 | 12 | 7.33 | 1.33 | NOT MEASURED | NOT MEASURED | At submission: each member's viva rerun | WP-26 |
 
-Total proposed expected effort: **210.67 person-hours**. Sum O=116h, M=199h, P=352h. No actual-total or variance number exists. This is effort, not calendar duration; capacity, deadline, confirmed ownership and dependency bottlenecks must be supplied before forecasting dates. A notional independent-package aggregate SD is 8.38h (sqrt(sum(SD²))); shared tool/approval risks correlate packages, so do **not** treat that as a confidence interval or promised finish date.
+Total proposed expected effort: **210.67 person-hours**. Sum O=116h, M=199h, P=352h. No actual-total or variance number exists. *29 Nov 2026: statuses updated; actual effort per member is in the [completion report](../COMPLETION-REPORT.md#8-effort).* This is effort, not calendar duration; capacity, deadline, confirmed ownership and dependency bottlenecks must be supplied before forecasting dates. A notional independent-package aggregate SD is 8.38h (sqrt(sum(SD²))); shared tool/approval risks correlate packages, so do **not** treat that as a confidence interval or promised finish date.
 
 ## Estimate assumptions and change control
 

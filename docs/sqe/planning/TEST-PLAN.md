@@ -78,7 +78,7 @@ Authoritative IDs/tools/evidence thresholds are in [ENTRY-EXIT-CRITERIA](ENTRY-E
 
 - Suspend the affected experiment when fixture/reset proof fails, a test target may be valuable/live, unsafe secret exposure occurs, oracle/scope conflict invalidates assertions, dependency failure prevents meaningful execution or highest-risk corruption makes load/browser results unreliable (SU-01–05). Preserve logs/failed state and mark blocked rather than pass; unaffected source analysis can continue.
 - Resume only after the exact cause is resolved with a recorded verification, reset/health/oracle checks pass and affected cases rerun on the known SHA (RS-01–05). Time passing or rerunning blindly is not recovery evidence.
-- Completion requires all EC-01–10 measured and satisfied or an explicit assignment-permitted, documented instructor-approved exception. Current future-test status is **NOT MEASURED**; release readiness is **HOLD — unevaluated**, not a finding that all tests failed.
+- Completion requires all EC-01–10 measured and satisfied or an explicit assignment-permitted, documented instructor-approved exception. *29 Nov 2026: evaluated — release readiness is **HOLD** with three open S2 defects; see the [completion report](../COMPLETION-REPORT.md).* Original text: current future-test status is **NOT MEASURED**; release readiness is **HOLD — unevaluated**, not a finding that all tests failed.
 
 ## Deliverables, evidence and trace updates
 

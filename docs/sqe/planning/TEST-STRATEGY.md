@@ -84,7 +84,7 @@ Provisional team thresholds for **each** load level: p95≤500ms and unexpected 
 
 REC-001 injects a controlled DB/ORM failure **before a W1 insert completes**, using a local test double at the create seam; ensure nothing persisted, restore dependency, retry same payload, assert exactly one pending k, caller ownership, null audit, unchanged balance, correct response and no failed-attempt event. Add W2 atomic rollback/restore/retry assertions at its save/event boundary and after-commit Redis outage distinction: swallowed publish failure does not undo an already committed decision. Lost response retries must read state to avoid duplicates; do not pretend Redis loss before callback prevents a write. Fault injection is later test work, with no live infrastructure outage in Phase 2.
 
-All numeric targets are proposed decisions pending review. Execution and evidence status for all future areas is **NOT MEASURED**. Follow [TEST-PLAN](TEST-PLAN.md), [RTM](REQUIREMENTS-TRACEABILITY-MATRIX.md) and [metrics](QUALITY-METRICS-PLAN.md) to update evidence rather than rewriting plans as retrospective success claims.
+All numeric targets are proposed decisions pending review. Execution and evidence status for all future areas is **NOT MEASURED**. *29 Nov 2026: all areas executed; results in the [completion report](../COMPLETION-REPORT.md).* Follow [TEST-PLAN](TEST-PLAN.md), [RTM](REQUIREMENTS-TRACEABILITY-MATRIX.md) and [metrics](QUALITY-METRICS-PLAN.md) to update evidence rather than rewriting plans as retrospective success claims.
 
 
 ## Coverage terminology (v0.2)
