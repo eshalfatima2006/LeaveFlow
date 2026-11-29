@@ -494,3 +494,13 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Not claimed:** no GitHub issue was created or edited.
 - **Confirmation checks:** Member 2 ran the reproduction checks; the AI wrote the #31 characterisation test, `check_zero_recipient_events.py`, the two k6 runner fixes and the #21 applicability worksheet, and recorded the results.
 - **Student review required:** owners to accept their assignments; close #19 and #22 on GitHub with the evidence links. DEF-A2-03/04, 05 and 06 were filed manually by Member 2 as #38, #39 and #40.
+
+# Member 2: completion report and submission readiness (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction to fill the remaining completion gaps.
+- **Checked:** reran the full suite at `dev` `8ec84ee`: pytest 387 passed (184 subtests), critical modules 100% statement and branch, Django team runner 387/387, upstream 9/9, development database unchanged.
+- **Written:** `COMPLETION-REPORT.md` (exit criteria actual vs target, tested and not tested, defects, residual risk per risk, metrics snapshot) and `SUBMISSION.md`; updated EN-01 to EN-05, EC-02, EC-04, EC-05 and EC-10, the RTM's "not started" list, DR-001's status, member identities in TEAM-OWNERSHIP, the effort statuses and pointers in the plan, strategy, roadmap, metrics plan and risk register; README links.
+- **Decisions adopted by the team at Member 2's instruction:** DR-001 critical module and the TCL7 API target; residual risk scores. No instructor approval is claimed.
+- **Not claimed:** actual effort hours (reported by the members); weekly metrics history (not kept); the SonarQube hotspot review (not in the evidence).
+- **Inputs from the members:** roll numbers and the approximate actual hours (Member 1 ~45, Member 2 ~44, Member 3 ~40) were supplied by Member 2 and entered as reported.
+- **Student review required:** all three members to check the report and rerun their own work before the viva.

@@ -46,6 +46,8 @@ Each cell gives score and risk IDs initially placed there; rows likelihood, colu
 
 **Area 3 defect links (29 Nov 2026):** PR-08 [#23](https://github.com/eshalfatima2006/LeaveFlow/issues/23); PR-09 [#21](https://github.com/eshalfatima2006/LeaveFlow/issues/21); PR-10 [#31](https://github.com/eshalfatima2006/LeaveFlow/issues/31); PR-12 [#19](https://github.com/eshalfatima2006/LeaveFlow/issues/19), [#24](https://github.com/eshalfatima2006/LeaveFlow/issues/24); JR-01/PR-03 [#22](https://github.com/eshalfatima2006/LeaveFlow/issues/22). Records: [DEFECT-RECORDS](../defects/DEFECT-RECORDS.md#area-3-defects-filed-by-member-3). Triaged 29 Nov 2026 ([triage](../defects/TRIAGE-SHEET.md)): PR-01, PR-03 and PR-09 carry open S2 defects (#25, #26, #21); the defects linked to PR-08, PR-10 and PR-12 are S3; #19 is closed and #22 rejected.
 
+**Residual review, 29 Nov 2026:** residual scores for every risk, against the executed evidence, are in the [completion report](../COMPLETION-REPORT.md#6-residual-risk) (total 238 → 154).
+
 ## Risk evidence, treatment and residual review
 
 All verification IDs below are **planned** objectives defined in [REQUIREMENTS-TRACEABILITY-MATRIX](REQUIREMENTS-TRACEABILITY-MATRIX.md), not implemented tests. All test/mitigation results remain NOT MEASURED. [ENTRY-EXIT-CRITERIA](ENTRY-EXIT-CRITERIA.md) defines release blockers. Default contingency is to preserve genuine evidence, keep unresolved outcomes explicit and avoid valuable-data mutations.

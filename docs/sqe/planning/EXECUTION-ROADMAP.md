@@ -50,7 +50,7 @@ All E values are proposed aggregate person-hours (including all participants), n
 - **WP-10 partly done:** A2.1 API functional tests, 40/40 passed. API-INT-001/002 are not started.
 - **WP-15 measured:** 30/30 mandatory flows executed and passed; 27/30 without the three characterisations TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2.
 - **WP-04:** RTM reconciled to v0.2.
-- **Not started:** white-box, Sonar, generator, mutation, CI gates, usability, security, performance, recovery and management reporting.
+- **Not started:** white-box, Sonar, generator, mutation, CI gates, usability, security, performance, recovery and management reporting. *29 Nov 2026: all completed; see the [completion report](../COMPLETION-REPORT.md).*
 
 Total E across packages **210.67 person-hours**, counted once. This includes completion/reporting/review, not just test coding. Use actual availability and package dependencies to set later calendar commitments. Individual phases may overlap; do not add parallel-lane durations as calendar time. Weekly reviews compare real effort and blockers with the original baseline, revise remaining forecasts with rationale and retain prior estimates.
 

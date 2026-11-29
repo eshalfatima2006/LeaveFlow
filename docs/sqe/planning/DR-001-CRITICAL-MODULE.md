@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **PROPOSED** — the team's recommendation; instructor confirmation of the critical module is still required (SCOPE open decision 2) |
+| Status | **ADOPTED by the team, 29 Nov 2026** (no instructor confirmation is claimed). Originally PROPOSED pending instructor confirmation (SCOPE open decision 2) |
 | Date | 24 November 2026 |
 | Origin | PR #2 review (reviewer Bilalmughal-07, changes requested before the 22 Nov merge of `docs/test-planning` into `docs/requirements-and-scope`): *"The plan proposes LeaveRequestSerializer.validate as the critical module but also says that the MCC/MC-DC feasibility is uncertain because of the missing-balance path. It then proposes visible_requests as an alternative. Please document the decision process for selecting one critical module."* |
 | Supersedes | The "alternative focal function" wording in [COVERAGE-BOUNDARY.md](../requirements/COVERAGE-BOUNDARY.md#critical-module-for-mcc-and-derived-mcdc), [TEST-STRATEGY.md](TEST-STRATEGY.md#white-box-and-critical-module-proposal) and the D1/D2 note in [BUSINESS-RULES.md](../requirements/BUSINESS-RULES.md#compound-decision-inventory-and-feasibility) (kept as history, marked superseded) |

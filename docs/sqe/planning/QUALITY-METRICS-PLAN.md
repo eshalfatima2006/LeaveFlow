@@ -1,6 +1,6 @@
 # GQM, weekly control and completion measurements
 
-Version0.1 — 22 November 2026; proposed definitions, not measured results. Goal–Question–Metric chains below support decisions rather than reward a large test count. Targets not mandated numerically by the assignment are **provisional team choices**. Mandatory100% coverage/counts are not negotiable reductions. All current future-execution metrics are **NOT MEASURED**; no zero placeholder, fake Sonar score, vulnerability count, performance figure or PR evidence is supplied.
+Version0.1 — 22 November 2026; proposed definitions, not measured results. *29 Nov 2026: an end-of-project metrics snapshot is in the [completion report](../COMPLETION-REPORT.md#7-metrics-snapshot-quality-metrics-plan); weekly reports were not kept.* Goal–Question–Metric chains below support decisions rather than reward a large test count. Targets not mandated numerically by the assignment are **provisional team choices**. Mandatory100% coverage/counts are not negotiable reductions. All current future-execution metrics are **NOT MEASURED**; no zero placeholder, fake Sonar score, vulnerability count, performance figure or PR evidence is supplied.
 
 ## Measurement rules
 
