@@ -12,7 +12,11 @@ conflict.
   approval still pending
 - Hosted run: [46202753050](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46202753050)
 
-The merge-box state was captured from the PR Overview after the refreshed
-hosted run. The PR remains draft, open, labeled `do-not-merge`, and must not be
-merged because the branch intentionally contains the documented overlap-rule
-regression.
+The merge-box state was captured from the PR Overview after the PR was marked
+ready for review and approval was present. The two displayed failures are the
+pull-request and push workflow variants of the same required gate.
+
+![PR #27 blocked merge box](merge-box.png)
+
+The PR remains open, labeled `do-not-merge`, and must not be merged because the
+branch intentionally contains the documented overlap-rule regression.
