@@ -38,6 +38,8 @@ the final evidence:
    step after the correction; the latest full run also passed.
 
 Record the PR URLs, commit SHAs, check summaries, and before/after result in
-the final report. PR #27 still carries the older synthetic failing test; the
-revised real-regression evidence is local and has not been pushed. Its merge
-box should be captured while `Area1 quality gate` is failing and required.
+the final report. PR #27 now carries the real regression (`b9fdcac`: the inclusive-overlap
+comparison changed to exclusive). Its hosted Area1 gate failed at the test step,
+2 failed and 66 passed ([run 46077587405](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46077587405)),
+while `Area1 quality gate` is a required check on `dev`. Its merge box should be
+captured in that failing state.

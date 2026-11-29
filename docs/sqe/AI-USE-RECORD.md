@@ -486,3 +486,11 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Verification:** Playwright dependencies, Chromium, the notification gateway and the disposable Redis compose project were started. The harness gained a safe external-server mode for Windows teardown and permits only the loopback Redis endpoint `redis://127.0.0.1:16386/0`. The specification was corrected to the Django 6.0.7 runtime message `Campo obbligatorio.`; the clean rerun records 30/30 mandatory flows passed and 27/30 without the three characterisations TC-UC04-E2, TC-UC09-A2 and TC-UC08-A2. Flow-coverage reports and database fingerprints are in `docs/sqe/evidence/browser/member1-uc07-uc08-2026-11-29/clean-rerun/`.
 - **Not changed:** application code, `backend/db.sqlite3`, `prompt.md`, or remote GitHub refs. The local pre-existing untracked artifacts were not staged.
 - **Student review required:** review the corrected specification and clean-run evidence. No application code was changed and no GitHub issue was created by the AI.
+
+# Member 2: defect triage (29 November 2026)
+
+- **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction.
+- **Use:** the team asked the AI to propose the triage decisions and adopted them; no meeting was held. The AI drafted `docs/sqe/defects/TRIAGE-SHEET.md` and updated DEFECT-RECORDS, the risk register and the release decision to match.
+- **Not claimed:** no GitHub issue was created or edited.
+- **Confirmation checks:** Member 2 ran the reproduction checks; the AI wrote the #31 characterisation test, `check_zero_recipient_events.py`, the two k6 runner fixes and the #21 applicability worksheet, and recorded the results.
+- **Student review required:** owners to accept their assignments; close #19 and #22 on GitHub with the evidence links. DEF-A2-03/04, 05 and 06 were filed manually by Member 2 as #38, #39 and #40.

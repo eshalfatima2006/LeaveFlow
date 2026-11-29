@@ -1,0 +1,38 @@
+[
+  {
+    "run": "1vu-run-1",
+    "vus": 1,
+    "exit_code": 0,
+    "p95_ms": 51.337847,
+    "requests_per_second": 4.152468580284664,
+    "unexpected_failure_percent": 0,
+    "dataset_unchanged": true
+  },
+  {
+    "run": "1vu-run-2",
+    "vus": 1,
+    "exit_code": 0,
+    "p95_ms": 50.35702325,
+    "requests_per_second": 4.159953304995993,
+    "unexpected_failure_percent": 0,
+    "dataset_unchanged": true
+  },
+  {
+    "run": "5vu-run-1",
+    "vus": 5,
+    "exit_code": 0,
+    "p95_ms": 278.8576225,
+    "requests_per_second": 16.73594065713874,
+    "unexpected_failure_percent": 0,
+    "dataset_unchanged": true
+  },
+  {
+    "run": "5vu-run-2",
+    "vus": 5,
+    "exit_code": 0,
+    "p95_ms": 286.93957509999984,
+    "requests_per_second": 16.418983608439593,
+    "unexpected_failure_percent": 0,
+    "dataset_unchanged": true
+  }
+]
