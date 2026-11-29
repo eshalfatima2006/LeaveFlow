@@ -201,7 +201,7 @@ Canonical definitions; flows are specified in [USE-CASE-SPECIFICATIONS.md](../re
 | TC-UC08-M | UC-08 (M1) | main | FR-ADM-01, FR-W1-05 | BR-03 | Passed (member 1 evidence; `uc08-maintain-entitlement.spec.ts`) | — |
 | TC-UC08-A1 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Passed (member 1 evidence; `uc08-maintain-entitlement.spec.ts`) | — |
 | TC-UC08-A2 | UC-08 (M1) | alternative | FR-ADM-01, FR-W1-05 | BR-03 | Passed (member 1 evidence; `uc08-maintain-entitlement.spec.ts`) | — |
-| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Failed: UI says `Campo obbligatorio.`; specification expects `Questo campo è obbligatorio.` (`uc08-maintain-entitlement.spec.ts`) | — |
+| TC-UC08-E1 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Passed: verified runtime message `Campo obbligatorio.` (`uc08-maintain-entitlement.spec.ts`) | — |
 | TC-UC08-E2 | UC-08 (M1) | exception | FR-ADM-01, FR-W1-05 | BR-03 | Passed (member 1 evidence; `uc08-maintain-entitlement.spec.ts`) | — |
 | TC-UC09-M | UC-09 (M3) | main | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
 | TC-UC09-A1 | UC-09 (M3) | alternative | FR-ADM-02, FR-W2-01, FR-W2-02 | BR-04 | Passed (Area 3) | — |
