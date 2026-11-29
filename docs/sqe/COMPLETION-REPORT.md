@@ -8,11 +8,11 @@ Final review of the SE3002 LeaveFlow testing project, 29 November 2026 (Asia/Kar
 
 | Member | GitHub | Area | Use cases (final allocation) |
 |---|---|---|---|
-| Member 1: Muhammad Bilal | `Bilalmughal-07` | A1: static analysis, white-box, MCC/MC/DC, mutation, SonarQube, CI gates | UC-07 Receive notifications, UC-08 Maintain entitlement |
-| Member 2: Eshal Fatima | `eshalfatima2006` | A2: API, functional, integration, generated tests, RTM | UC-01 Submit leave, UC-02 Decide request |
-| Member 3: Rana Hanan Shafique | `ranahananshafique` | A3: browser harness, usability/accessibility, passive security, performance, recovery | UC-04 Review own record, UC-09 Change approving team |
+| Member 1: Muhammad Bilal (24i-3168) | `Bilalmughal-07` | A1: static analysis, white-box, MCC/MC/DC, mutation, SonarQube, CI gates | UC-07 Receive notifications, UC-08 Maintain entitlement |
+| Member 2: Eshal Fatima (24i-3152) | `eshalfatima2006` | A2: API, functional, integration, generated tests, RTM | UC-01 Submit leave, UC-02 Decide request |
+| Member 3: Rana Hanan Shafique (24i-3169) | `ranahananshafique` | A3: browser harness, usability/accessibility, passive security, performance, recovery | UC-04 Review own record, UC-09 Change approving team |
 
-Roll numbers and section: {{ROLLS}}.
+Course SE3002, section: _section to be added_. Package name: `Project_24i-3152_24i-3168_24i-3169_<section>`.
 
 Allocation history: [TEAM-OWNERSHIP](planning/TEAM-OWNERSHIP.md). The early commits were made under one identity, so on 29 November the team moved UC-01 to Member 2 and UC-07 to Member 1; each member's two use cases are now the ones committed under their own identity. No history was rewritten.
 
@@ -121,7 +121,14 @@ One end-of-project snapshot; weekly reports were not kept during the project, so
 
 Estimates are in [EFFORT-ESTIMATION](planning/EFFORT-ESTIMATION.md) (PERT, total expected 210.67 h). Actual effort, reported by each member:
 
-{{EFFORT}}
+| Member | Work | Estimate share (h) | Actual (h, approx.) | Variance (h) |
+|---|---|---:|---:|---:|
+| Member 1: Muhammad Bilal | A1 work packages, UC-07 and UC-08 | 75.7 | ~45 | −30.7 |
+| Member 2: Eshal Fatima | A2 work packages, UC-01 and UC-02, management records | 77.5 | ~44 | −33.5 |
+| Member 3: Rana Hanan Shafique | A3 work packages, UC-04 and UC-09 | 57.5 | ~40 | −17.5 |
+| **Total** | | **210.7** | **~129** | **−81.7 (−38.8%)** |
+
+Estimate share = the member's area work packages (A1 51.0 h, A2 52.8 h, A3 32.8 h) plus one third of WP-15 (21.0 h) and of the shared packages (53.0 h). Actual hours were reported by each member at the end of the project as approximate totals; per-package actuals were not logged, so the variance cannot be attributed to individual work packages. The estimates assumed manual work; the recorded AI assistance and the shared browser harness are the likely main reasons actual effort was lower.
 
 ## 9. AI use
 

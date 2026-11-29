@@ -502,4 +502,5 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Written:** `COMPLETION-REPORT.md` (exit criteria actual vs target, tested and not tested, defects, residual risk per risk, metrics snapshot) and `SUBMISSION.md`; updated EN-01 to EN-05, EC-02, EC-04, EC-05 and EC-10, the RTM's "not started" list, DR-001's status, member identities in TEAM-OWNERSHIP, the effort statuses and pointers in the plan, strategy, roadmap, metrics plan and risk register; README links.
 - **Decisions adopted by the team at Member 2's instruction:** DR-001 critical module and the TCL7 API target; residual risk scores. No instructor approval is claimed.
 - **Not claimed:** actual effort hours (reported by the members); weekly metrics history (not kept); the SonarQube hotspot review (not in the evidence).
-- **Student review required:** all three members to check the report, supply actual hours and roll numbers, and rerun their own work before the viva.
+- **Inputs from the members:** roll numbers and the approximate actual hours (Member 1 ~45, Member 2 ~44, Member 3 ~40) were supplied by Member 2 and entered as reported.
+- **Student review required:** add the section; all three members to check the report and rerun their own work before the viva.
