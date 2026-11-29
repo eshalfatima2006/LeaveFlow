@@ -1,16 +1,26 @@
 # Blocked pull-request evidence
 
-This record demonstrates the fail-before state for the Area 1 quality gate.
+PR [#27](https://github.com/eshalfatima2006/LeaveFlow/pull/27) targets `dev`
+from `evidence/blocked-quality-gate`. Keep it open and unmerged as the
+deliberately failing CI example.
+
+## Hosted blocked-PR evidence
 
 - Pull request: [PR #27](https://github.com/eshalfatima2006/LeaveFlow/pull/27)
 - Base branch: `dev`
 - Head branch: `evidence/blocked-quality-gate`
-- Failing commit: `8d3f3d9f826e983f3a438c63db486bbe68d00dae`
-- Workflow run: [CI run 40](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/45657735906)
+- Failing commit: `fe120b0dc9bec84f42b0dcaf26c8324ac1a54224`
+- Workflow run: [CI run 46202753050](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46202753050)
+- Failed check: `Area1 quality gate`
+- Merge-box evidence: [merge-box.md](merge-box.md)
 
-The regular repository checks passed, but the `Area1 quality gate` failed on
-the intentional evidence-only test
-`tests/team/unit/test_quality_gate_block_demo.py`. The test reported
-`AssertionError: Intentional failure for the blocked-PR evidence`, so the
-required quality check failed before SonarQube and mutation testing could run.
-PR #27 remains open and must not be merged into `dev` or `main`.
+The branch contains a deliberate inclusive-overlap regression: `start_date__lte`
+becomes `start_date__lt` in `LeaveRequest.clean`. A request touching an
+existing request's first day is wrongly accepted. The existing API test
+`OverlapTests.test_inclusive_boundaries_against_pending_request` detects the
+regression because the API returns 201 instead of the expected 400. No test is
+weakened.
+
+The hosted run confirms that the required `Area1 quality gate` fails while the
+other repository checks pass. The branch remains open and must not be merged
+into `dev` or `main`; the regression must never enter either branch.

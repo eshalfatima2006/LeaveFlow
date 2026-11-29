@@ -22,6 +22,7 @@ from pathlib import Path
 import secrets
 import sys
 import tempfile
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / "backend")]
@@ -41,8 +42,20 @@ def setup_django():
     from tests.team.browser_safety import assert_browser_database, run_dir_from_environment
 
     run_dir_from_environment()
-    for name in ("POSTGRES_DB", "REDIS_URL"):
-        os.environ.pop(name, None)
+    # The browser profile may use only its disposable loopback Redis service
+    # for notification-flow tests. Never allow a remote or caller-selected
+    # Redis endpoint to leak into the harness process.
+    redis_url = os.environ.get("REDIS_URL", "")
+    parsed_redis = urlparse(redis_url) if redis_url else None
+    if not (
+        parsed_redis
+        and parsed_redis.scheme == "redis"
+        and parsed_redis.hostname in {"127.0.0.1", "localhost"}
+        and parsed_redis.port == 16386
+        and parsed_redis.path in {"", "/0"}
+    ):
+        os.environ.pop("REDIS_URL", None)
+    os.environ.pop("POSTGRES_DB", None)
     os.environ["DJANGO_SETTINGS_MODULE"] = "tests.team.browser_settings"
     import django
 
@@ -112,6 +125,11 @@ def fixture(action, payload):
             Session.objects.all().delete()
             User.objects.all().delete()
             Team.objects.all().delete()
+        # A fault fixture is intentionally scoped to one test. Clearing its
+        # marker during reset keeps a failed/retried test from poisoning the
+        # next test in the same disposable run.
+        run_dir = run_dir_from_environment()
+        (run_dir / "notification-publish-fault").unlink(missing_ok=True)
         return {"reset": True}
     if action == "sentinel":
         username = f"sqe-sentinel-{secrets.token_hex(4)}"
@@ -138,7 +156,7 @@ def fixture(action, payload):
         return Team.objects.filter(pk=payload["id"]).delete()[0]
     if action == "delete-user":
         return User.objects.filter(pk=payload["id"]).delete()[0]
-    if action in {"notification-fault", "notification-state"}:
+    if action in {"notification-fault", "notification-state", "notification-replay"}:
         if not settings.REDIS_URL:
             raise SystemExit("The isolated notification profile is required.")
         run_dir = run_dir_from_environment()
@@ -151,6 +169,19 @@ def fixture(action, payload):
         stream = "leaveflow:events"
         group_name = "leaveflow-notifications"
         with Redis.from_url(settings.REDIS_URL, decode_responses=True) as client:
+            if action == "notification-replay":
+                event = next(
+                    (
+                        fields["payload"]
+                        for _, fields in client.xrange(stream)
+                        if json.loads(fields["payload"])["request"]["id"] == payload["id"]
+                    ),
+                    None,
+                )
+                if event is None:
+                    raise SystemExit("No notification event exists for the requested leave request.")
+                client.xadd(stream, {"payload": event})
+                return True
             events = [
                 (entry_id, json.loads(fields["payload"]))
                 for entry_id, fields in client.xrange(stream)

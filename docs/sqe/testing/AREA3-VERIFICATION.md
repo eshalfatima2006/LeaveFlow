@@ -1,6 +1,6 @@
 # Area 3 verification
 
-Member 3 owns the 10 browser flows for UC-04 and UC-09 (v0.2 allocation). UC-07 and UC-08 (both Member 1 since 29 November 2026) are automated by their owner; the notification profile and admin helpers below are shared infrastructure for them. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
+Member 3 owns the 10 browser flows for UC-04 and UC-09 (v0.2 allocation). UC-07 and UC-08 (both Member 1 since 29 November 2026) are implemented by their owner; the notification profile and admin helpers below are shared infrastructure for them. Use the same fixed flow IDs in the Playwright registry and the traceability matrix. UC-01 and UC-02 are the original workflows whose submission and decision screens are used for the two usability tasks. Run the baseline browser regressions alongside Area 3.
 
 ## Local setup and browser evidence
 
@@ -19,7 +19,27 @@ docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compos
 
 Use a fresh Redis project for each full browser run. It prevents consecutive harness databases with independent primary-key sequences from sharing notification feeds. Keep operational logs and test evidence in a fresh directory. Playwright includes the JSON and HTML reports and the development database fingerprints.
 
-When the UC-07 owner adds the flows, an isolated run also lets them verify the whole group’s pending count with `docker compose -p leaveflow-sqe-area3 -f tests/team/browser/notifications.compose.yml exec -T redis redis-cli XINFO GROUPS leaveflow:events`. The browser cases verify delivery and acknowledgement of the specific stream entries they create.
+The Member 1 verification on 29 November 2026 used the isolated compose project `sqe-uc07-20261129-local`, loopback Redis port 16386, and evidence in [clean-rerun](../evidence/browser/member1-uc07-uc08-2026-11-29/clean-rerun/). UC-07 and UC-08 passed 5/5 mandatory flows each, plus SUP-UC07-01; OBS-UC08-01 recorded the changelist label. The UC-08 specification now records Django 6.0.7's observed `Campo obbligatorio.` message. The browser cases verify delivery and acknowledgement of the specific stream entries they create.
+
+### External-server mode
+
+When `SQE_EXTERNAL_SERVERS=1` is set, start the disposable backend and frontend explicitly before invoking Playwright. From the repository root, use separate terminals:
+
+```powershell
+$env:SQE_EXTERNAL_SERVERS = '1'
+python scripts/sqe/browser_harness.py serve --backend-port 18000
+```
+
+In another terminal, build and serve the frontend against that backend:
+
+```powershell
+$env:SQE_EXTERNAL_SERVERS = '1'
+$env:VITE_API_URL = 'http://127.0.0.1:18000'
+npm --prefix frontend run build
+npm --prefix frontend run preview -- --host 127.0.0.1 --port 15173
+```
+
+Run the browser suite with the same `SQE_EXTERNAL_SERVERS=1` environment and matching URLs. This mode skips Playwright's automatic "port already in use" guard because the services are intentionally started outside the harness. The harness sentinel identity check still verifies that the backend uses the disposable database and fails if it detects the development database.
 
 ## Accessibility and usability
 

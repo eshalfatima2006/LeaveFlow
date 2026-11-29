@@ -1,6 +1,6 @@
 import { expect, test as base, type APIRequestContext, type Locator, type Page, type TestInfo } from '@playwright/test'
 
-import { BACKEND_URL, FRONTEND_URL, NOTIFICATIONS_URL, fixture } from './harness'
+import { BACKEND_URL, FRONTEND_URL, NOTIFICATIONS_ENABLED, NOTIFICATIONS_URL, fixture } from './harness'
 
 export { expect }
 
@@ -27,6 +27,11 @@ export const test = base.extend<{ resetDatabase: void; consoleLog: string[] }>({
     await testInfo.attach('browser-console.json', { body: JSON.stringify(log, null, 2), contentType: 'application/json' })
   }, { auto: true }],
   page: async ({ page }, use) => {
+    if (!NOTIFICATIONS_ENABLED) {
+      // NotificationCenter is mounted on every signed-in page. Abort optional
+      // loopback calls when notifications are disabled so teardown is bounded.
+      await page.route(`${NOTIFICATIONS_URL}/**`, (route) => route.abort())
+    }
     if (process.env.SQE_ZAP_PROXY) {
       const origins = new Set([BACKEND_URL, FRONTEND_URL, NOTIFICATIONS_URL])
       await page.route('**/*', route => (
@@ -67,8 +72,12 @@ export async function apiDecide(request: APIRequestContext, token: string, id: n
 // ---------- UI helpers (selectors are accessible names from the English locale) ----------
 export async function signIn(page: Page, user: FixtureUser) {
   await page.goto(FRONTEND_URL)
-  await page.getByLabel('Username').fill(user.username)
-  await page.getByLabel('Password').fill(user.password)
+  const username = page.getByLabel('Username')
+  const password = page.getByLabel('Password')
+  await expect(username).toBeVisible()
+  await expect(password).toBeEditable()
+  await username.fill(user.username)
+  await password.fill(user.password)
   await page.getByRole('button', { name: 'Enter the dashboard' }).click()
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
 }
