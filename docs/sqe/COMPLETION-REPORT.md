@@ -100,8 +100,8 @@ Initial scores from the [risk register](planning/RISK-REGISTER.md) (likelihood �
 | JR-02 tooling and CI readiness | 16 | 9 | Gate enforced; SonarQube host availability caused reruns |
 | JR-03 scope feasibility | 20 | 10 | 30/30 flows; scope decided by the team, not the instructor |
 | JR-04 ownership, review, evidence | 12 | 8 | Reallocation; PR reviews; AI record |
-| JR-05 release and CI side effects | 9 | 3 | No release workflow; `do-not-merge` evidence PR closed unmerged |
-| **Total** | **238** | **154** | Reduction index 35.3% |
+| JR-05 release and CI side effects | 9 | 9 | Occurred: on the merge to `main` (29 Nov), the upstream Auto Patch Release workflow published release v1.0.0 on `e06349c`; the `do-not-merge` evidence PR #27 was closed unmerged |
+| **Total** | **238** | **160** | Reduction index 32.8% |
 
 ## 7. Metrics snapshot ([quality metrics plan](planning/QUALITY-METRICS-PLAN.md))
 
@@ -115,7 +115,7 @@ One end-of-project snapshot; weekly reports were not kept during the project, so
 - **Defects:** 11 issues filed; 10 confirmed (3 S2, 7 S3) and 1 rejected; 1 fixed and closed; reopen rate 0%.
 - **Defect density:** 6 confirmed server-side defects (#25, #26, #31, #38, #39, #40) in 279 non-blank lines of server business logic = 21.5 per KLOC.
 - **Performance:** W1 POST p95 15–34 ms at 1 and 5 users; 0% failures.
-- **Risk reduction index:** 35.3% (238 → 154).
+- **Risk reduction index:** 32.8% (238 → 160).
 
 ## 8. Effort
 

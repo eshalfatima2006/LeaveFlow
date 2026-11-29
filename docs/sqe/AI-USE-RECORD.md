@@ -510,3 +510,14 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 - **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction.
 - **Basis:** Member 1's SonarQube screenshots taken for the final report: no security hotspots in any state, 0 open security issues and 0 `former-hotspot` issues, the project's quality gate "Area1 quality gate" (same four conditions as Sonar way, assigned 29 Nov 2026), and the CI analysis of PR #42 (run 46265453635) passing it. The analyses carry the version label `c45342b` only because CI sets no `sonar.projectVersion` and SonarQube keeps the last label from an earlier local scan.
 - **Changed:** EC-07 in ENTRY-EXIT-CRITERIA and the completion report from partly met to met; static-analysis metrics line.
+
+# Member 1: Area 1, PR #17 (recorded 29 November 2026)
+
+Supplied by Member 1 and recorded by Member 2.
+
+- **AI tool:** OpenAI Codex.
+- **Purpose:** SonarQube setup guidance, static-analysis documentation, CFG and cyclomatic-complexity comparison, white-box test planning, MCC/MC/DC documentation, mutmut configuration and survivor analysis, CI quality-gate documentation, evidence organisation and PR review preparation.
+- **AI output used:** drafted documentation, test-analysis guidance, mutation-analysis classifications, CI evidence descriptions, review comments and implementation suggestions.
+- **Human verification:** Member 1 reviewed the generated output, checked the repository files and GitHub Actions results, verified the SonarQube and mutation evidence, confirmed the test results and made the final decisions before committing and merging PR #17.
+- **Credentials:** no passwords, tokens or secret values were included in the repository or this record.
+
