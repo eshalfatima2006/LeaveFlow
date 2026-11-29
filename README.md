@@ -152,8 +152,6 @@ npm run dev
 
 ## Verification
 
-The course team's isolated Playwright, accessibility, passive security, and k6 checks are documented in [Area 3 verification](docs/sqe/testing/AREA3-VERIFICATION.md). The software quality engineering results, release decision and submission steps are in the [completion report](docs/sqe/COMPLETION-REPORT.md) and [submission guide](docs/sqe/SUBMISSION.md).
-
 ```powershell
 .venv\Scripts\python backend\manage.py test leave
 cd frontend

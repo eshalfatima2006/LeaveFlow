@@ -1,13 +1,8 @@
 .venv/
-.venv-linux/
 __pycache__/
 *.py[cod]
 *.sqlite3
 .env
-.coverage
-coverage.json
-coverage.xml
-mutants/
 
 node_modules/
 dist/
@@ -18,5 +13,3 @@ dist/
 
 notification_worker/_build/
 notification_worker/deps/
-
-SQE_Final_Project Fall 2026.pdf
