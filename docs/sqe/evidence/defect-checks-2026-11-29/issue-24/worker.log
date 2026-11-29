@@ -1,0 +1,2 @@
+worker-1  | 
+worker-1  | 22:13:13.155 [error] Unable to process Redis entry 1795903993155-0: :invalid_recipients
