@@ -12,9 +12,12 @@ conflict.
   approval still pending
 - Hosted run: [46202753050](https://github.com/eshalfatima2006/LeaveFlow/actions/runs/46202753050)
 
-The text above records the merge-box state previously observed on PR #27. A
-PNG is deliberately not fabricated or added in this local-only pass: marking
-PR #27 ready, obtaining Hanan's approval, and capturing a fresh screenshot are
-GitHub actions that still require the student's account. The PR remains draft,
-open, labeled `do-not-merge`, and must not be merged because the branch
-intentionally contains the documented overlap-rule regression.
+The screenshot below records the merge-box state after PR #27 was marked ready
+for review and approval was present. It shows the PR open and conflict-free,
+with the required `Area1 quality gate` failing. The two displayed failures are
+the pull-request and push workflow variants of that same required gate.
+
+![PR #27 blocked merge box](merge-box.png)
+
+The PR remains open, labeled `do-not-merge`, and must not be merged because the
+branch intentionally contains the documented overlap-rule regression.
