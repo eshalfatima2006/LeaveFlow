@@ -482,5 +482,6 @@ Git and the authenticated GitHub CLI were verified as `ranahananshafique` before
 
 - **Date/tool:** 29 November 2026 (Asia/Karachi), Claude Code (Claude Opus 5.5) at Member 2's instruction.
 - **Use:** the team asked the AI to propose the triage decisions and adopted them; no meeting was held. The AI drafted `docs/sqe/defects/TRIAGE-SHEET.md` and updated DEFECT-RECORDS, the risk register and the release decision to match.
-- **Not claimed:** no independent reproduction of the Area 3 defects; their severities stay provisional until the named reproducer confirms them. No GitHub issue was created or edited.
-- **Student review required:** owners to accept their assignments; reproducers to confirm or change the provisional severities; file DEF-A2-03/04 (one issue), DEF-A2-05 and DEF-A2-06 manually.
+- **Not claimed:** no GitHub issue was created or edited.
+- **Confirmation checks:** Member 2 ran the reproduction checks; the AI wrote the #31 characterisation test, `check_zero_recipient_events.py`, the two k6 runner fixes and the #21 applicability worksheet, and recorded the results.
+- **Student review required:** owners to accept their assignments; close #19 and #22 on GitHub with the evidence links; file DEF-A2-03/04 (one issue), DEF-A2-05 and DEF-A2-06 manually.
